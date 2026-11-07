@@ -1,0 +1,26 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "BInOne",
+
+  "navHome": "Home",
+  "navClients": "Clients",
+  "navPolicies": "Policies",
+  "navDues": "Dues",
+  "navMore": "More",
+
+  "dashboardEmptyTitle": "Welcome to BInOne",
+  "dashboardEmptyMessage": "Your dues, renewals and commissions will appear here once you add clients and policies.",
+
+  "clientsEmptyTitle": "No clients yet",
+  "clientsEmptyMessage": "Clients and their families will appear here.",
+
+  "policiesEmptyTitle": "No policies yet",
+  "policiesEmptyMessage": "Policies from every insurance company will appear here in one list.",
+
+  "duesEmptyTitle": "Nothing due",
+  "duesEmptyMessage": "Upcoming premium dues and renewals will appear here.",
+
+  "moreEmptyTitle": "More is on the way",
+  "moreEmptyMessage": "Your profile, agency codes, insurer quick links and settings will live here."
+}
