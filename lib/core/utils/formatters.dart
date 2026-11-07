@@ -21,6 +21,12 @@ String formatRupees(int paise) {
   return '$sign₹$rupees$decimals';
 }
 
+/// "+919876543210" → "+91 98765 43210", the way Indian numbers are read out.
+String formatMobile(String mobile) {
+  if (!mobile.startsWith('+91') || mobile.length != 13) return mobile;
+  return '+91 ${mobile.substring(3, 8)} ${mobile.substring(8)}';
+}
+
 /// Formats a moment as an Indian calendar date (DD-MM-YYYY) in IST,
 /// whatever time zone the device or the stored value is in.
 String formatDate(DateTime moment) {

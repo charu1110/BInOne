@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../core/router/app_router.dart';
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/empty_state.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -12,10 +13,16 @@ class MoreScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navMore)),
-      body: EmptyState(
-        icon: Icons.more_horiz,
-        title: l10n.moreEmptyTitle,
-        message: l10n.moreEmptyMessage,
+      body: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.badge_outlined),
+            title: Text(l10n.moreMyCodes),
+            subtitle: Text(l10n.moreMyCodesSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go(AppRoutes.codes),
+          ),
+        ],
       ),
     );
   }

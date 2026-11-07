@@ -9,11 +9,143 @@
   "navDues": "Dues",
   "navMore": "More",
 
+  "actionCancel": "Cancel",
+  "actionDelete": "Delete",
+  "actionRetry": "Try again",
+  "actionSave": "Save",
+  "validationRequired": "Required",
+  "errorNoConnection": "Couldn't reach the server. Check your internet connection and try again.",
+
   "dashboardEmptyTitle": "Welcome to BInOne",
   "dashboardEmptyMessage": "Your dues, renewals and commissions will appear here once you add clients and policies.",
+  "dashboardFirstCodeTitle": "Start with your codes",
+  "dashboardFirstCodeMessage": "Add the agency, partner or POSP codes you sell under. Clients and policies come next.",
+  "dashboardFirstCodeAction": "Add your first code",
+
+  "actionOk": "OK",
 
   "clientsEmptyTitle": "No clients yet",
-  "clientsEmptyMessage": "Clients and their families will appear here.",
+  "clientsEmptyMessage": "Add your first client. Their family and policies will show together.",
+  "clientsNeedCodeTitle": "Add a code first",
+  "clientsNeedCodeMessage": "Every client is linked to a code you sell under. Add your codes, then come back to add clients.",
+  "clientsAdd": "Add client",
+  "clientsSearch": "Search name or mobile",
+  "clientsAllCodes": "All codes",
+  "clientsNoMatch": "No clients match your search.",
+  "clientFamilyOf": "Family of {name}",
+  "@clientFamilyOf": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+
+  "clientFormAddTitle": "Add client",
+  "clientFormEditTitle": "Edit client",
+  "clientFormName": "Full name",
+  "clientFormMobile": "Mobile number",
+  "clientFormMobileInvalid": "Enter a 10-digit mobile number",
+  "clientFormDob": "Date of birth",
+  "clientFormDobHint": "DD-MM-YYYY",
+  "clientFormDobInvalid": "Enter a real date of birth as DD-MM-YYYY",
+  "clientFormDobPick": "Pick from calendar",
+  "clientFormCodes": "Codes this client is under",
+  "clientFormCodesRequired": "Choose at least one code",
+  "clientFormJoiningFamily": "Joining the family of {name}",
+  "@clientFormJoiningFamily": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "clientFormRelation": "Relation to {name}",
+  "@clientFormRelation": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "clientFormMoreDetails": "More details (optional)",
+  "clientFormEmail": "Email",
+  "clientFormEmailInvalid": "Enter a valid email",
+  "clientFormAddress": "Address (house, street, area)",
+  "clientFormCity": "City",
+  "clientFormPinCode": "PIN code",
+  "clientFormPinCodeInvalid": "Enter a 6-digit PIN code",
+  "clientFormOccupation": "Occupation",
+  "clientFormIncome": "Yearly income (₹)",
+  "clientFormPan": "PAN",
+  "clientFormPanInvalid": "Enter PAN like ABCDE1234F",
+  "clientFormAadhaar": "Aadhaar number",
+  "clientFormAadhaarInvalid": "Enter the 12-digit Aadhaar number",
+  "clientFormChange": "Change",
+  "clientFormConsent": "The client agreed to share these details and have them stored in BInOne",
+  "clientFormConsentRequired": "The client's consent is needed to save their details",
+  "clientFormConsentRecorded": "Consent recorded on {date}",
+  "@clientFormConsentRecorded": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "clientFormDelete": "Delete client",
+  "clientFormDeleteTitle": "Delete this client?",
+  "clientFormDeleteMessage": "{name} and their details will be removed.",
+  "@clientFormDeleteMessage": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "clientFormDeleteBlocked": "{name} is the head of a family. Make someone else the head, or remove the members, before deleting.",
+  "@clientFormDeleteBlocked": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "clientNotFound": "This client no longer exists.",
+
+  "clientDetailsCall": "Call",
+  "clientDetailsWhatsApp": "WhatsApp",
+  "clientDetailsCouldNotOpen": "Couldn't open that app on this phone.",
+  "clientDetailsAge": "Age {age} · Born {date}",
+  "@clientDetailsAge": {
+    "placeholders": {
+      "age": {"type": "int"},
+      "date": {"type": "String"}
+    }
+  },
+  "clientDetailsCodes": "Codes",
+  "clientDetailsDetails": "Details",
+  "clientDetailsEdit": "Edit client",
+
+  "familyTitle": "Family",
+  "familyNone": "Not part of a family yet. Add family members to see a household's policies together.",
+  "familyHead": "Head of family",
+  "familyRelationNotSet": "Relation not set",
+  "familyAddMember": "Add family member",
+  "familyAddNew": "Add a new client",
+  "familyChooseExisting": "Or choose an existing client",
+  "familyNoneFree": "All your other clients are already in a family.",
+  "familyChangeRelation": "Change relation",
+  "familyMakeHead": "Make head of family",
+  "familyRemove": "Remove from family",
+  "familyRelationTitle": "How is {name} related to {head}?",
+  "@familyRelationTitle": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "head": {"type": "String"}
+    }
+  },
+  "familyRelationSkip": "Skip",
+
+  "relationSpouse": "Spouse (husband/wife)",
+  "relationSon": "Son",
+  "relationDaughter": "Daughter",
+  "relationFather": "Father",
+  "relationMother": "Mother",
+  "relationBrother": "Brother",
+  "relationSister": "Sister",
+  "relationDaughterInLaw": "Daughter-in-law",
+  "relationSonInLaw": "Son-in-law",
+  "relationGrandson": "Grandson",
+  "relationGranddaughter": "Granddaughter",
+  "relationOther": "Other",
 
   "policiesEmptyTitle": "No policies yet",
   "policiesEmptyMessage": "Policies from every insurance company will appear here in one list.",
@@ -21,6 +153,82 @@
   "duesEmptyTitle": "Nothing due",
   "duesEmptyMessage": "Upcoming premium dues and renewals will appear here.",
 
-  "moreEmptyTitle": "More is on the way",
-  "moreEmptyMessage": "Your profile, agency codes, insurer quick links and settings will live here."
+  "moreMyCodes": "My codes",
+  "moreMyCodesSubtitle": "Agency, partner and POSP codes you sell under",
+
+  "codesEmptyTitle": "No codes yet",
+  "codesEmptyMessage": "Add the agency, partner or POSP codes you sell policies under.",
+  "codesAdd": "Add code",
+
+  "codeTypeAgent": "Agent",
+  "codeTypePartner": "Partner",
+  "codeTypePosp": "POSP",
+  "codeTypeOther": "Other",
+  "codeHolderSelf": "Me",
+  "codeHolderFamily": "Family member",
+  "codeTitle": "{type} · {number}",
+  "@codeTitle": {
+    "placeholders": {
+      "type": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
+  "codeHolderFamilyLabel": "{name} ({relation})",
+  "@codeHolderFamilyLabel": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "relation": {"type": "String"}
+    }
+  },
+
+  "codeFormAddTitle": "Add code",
+  "codeFormEditTitle": "Edit code",
+  "codeFormCompany": "Company",
+  "codeFormCompanyHint": "Choose company",
+  "codeFormCompanyRequired": "Choose a company",
+  "codeFormType": "Type of code",
+  "codeFormNumber": "Code number",
+  "codeFormHolder": "Whose code is this?",
+  "codeFormHolderName": "Family member's name",
+  "codeFormHolderRelation": "Relation (e.g. Wife, Son)",
+  "codeFormNote": "Note (optional)",
+  "codeFormNoteHint": "e.g. Under XYZ broker",
+  "codeFormDuplicate": "You already have this code for {company}.",
+  "@codeFormDuplicate": {
+    "placeholders": {
+      "company": {"type": "String"}
+    }
+  },
+  "codeFormDelete": "Delete code",
+  "codeFormDeleteTitle": "Delete this code?",
+  "codeFormDeleteMessage": "{company} · {number} will be removed.",
+  "@codeFormDeleteMessage": {
+    "placeholders": {
+      "company": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
+  "codeFormDeleteBlocked": "{count, plural, =1{1 client is} other{{count} clients are}} under this code. Remove the code from them before deleting it.",
+  "@codeFormDeleteBlocked": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "codeNotFound": "This code no longer exists.",
+  "codeShortLabel": "{company} · {number}",
+  "@codeShortLabel": {
+    "placeholders": {
+      "company": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
+
+  "companyPickerSearch": "Search company",
+  "companyPickerUseTyped": "Use \"{name}\"",
+  "@companyPickerUseTyped": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "companyPickerNoResults": "No matching company. Type the full name to add it."
 }
