@@ -26,12 +26,19 @@
 
   "clientsEmptyTitle": "No clients yet",
   "clientsEmptyMessage": "Add your first client. Their family and policies will show together.",
-  "clientsNeedCodeTitle": "Add a code first",
-  "clientsNeedCodeMessage": "Every client is linked to a code you sell under. Add your codes, then come back to add clients.",
   "clientsAdd": "Add client",
   "clientsSearch": "Search name or mobile",
-  "clientsAllCodes": "All codes",
+  "clientsAllCodes": "All sources",
+  "clientsAllClasses": "All classes",
+  "clientClassLabel": "Class {name}",
+  "@clientClassLabel": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "clientsNoMatch": "No clients match your search.",
+  "sourceOnline": "Online",
+  "sourceOtherAgent": "Another agent",
   "clientFamilyOf": "Family of {name}",
   "@clientFamilyOf": {
     "placeholders": {
@@ -48,8 +55,6 @@
   "clientFormDobHint": "DD-MM-YYYY",
   "clientFormDobInvalid": "Enter a real date of birth as DD-MM-YYYY",
   "clientFormDobPick": "Pick from calendar",
-  "clientFormCodes": "Codes this client is under",
-  "clientFormCodesRequired": "Choose at least one code",
   "clientFormJoiningFamily": "Joining the family of {name}",
   "@clientFormJoiningFamily": {
     "placeholders": {
@@ -62,6 +67,17 @@
       "name": {"type": "String"}
     }
   },
+  "clientFormGender": "Gender",
+  "clientFormGenderRequired": "Choose a gender",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "clientFormClass": "Client class (optional)",
+  "clientFormRemarks": "Remarks (only you can see these)",
+  "clientFormRemarksHint": "e.g. Prefers calls after 6 pm; planning child's education policy",
+  "clientFormFatherName": "Father's name",
+  "clientFormMotherName": "Mother's name",
+  "clientFormSpouseName": "Husband/Wife's name",
   "clientFormMoreDetails": "More details (optional)",
   "clientFormEmail": "Email",
   "clientFormEmailInvalid": "Enter a valid email",
@@ -98,6 +114,12 @@
       "name": {"type": "String"}
     }
   },
+  "clientFormDeleteHasPolicies": "{name} has policies. Delete those policies before deleting the client.",
+  "@clientFormDeleteHasPolicies": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
   "clientNotFound": "This client no longer exists.",
 
   "clientDetailsCall": "Call",
@@ -110,7 +132,6 @@
       "date": {"type": "String"}
     }
   },
-  "clientDetailsCodes": "Codes",
   "clientDetailsDetails": "Details",
   "clientDetailsEdit": "Edit client",
 
@@ -148,10 +169,395 @@
   "relationOther": "Other",
 
   "policiesEmptyTitle": "No policies yet",
-  "policiesEmptyMessage": "Policies from every insurance company will appear here in one list.",
+  "policiesEmptyMessage": "Open a client and tap \"Add policy\". Policies from every company will appear here in one list.",
+  "policiesGoToClients": "Go to clients",
+  "policiesSearch": "Search policy no., client or company",
+  "policiesAllTypes": "All types",
+  "policiesNoMatch": "No policies match your search.",
+  "policyTileTitle": "{company} · {number}",
+  "@policyTileTitle": {
+    "placeholders": {
+      "company": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
+  "policyNextDue": "Next due {date}",
+  "@policyNextDue": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "policyPremiumEvery": "{amount} {mode}",
+  "@policyPremiumEvery": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "mode": {"type": "String"}
+    }
+  },
+  "policyYears": "{count, plural, =1{1 year} other{{count} years}}",
+  "@policyYears": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
 
-  "duesEmptyTitle": "Nothing due",
-  "duesEmptyMessage": "Upcoming premium dues and renewals will appear here.",
+  "policyTypeLife": "Life",
+  "policyTypeHealth": "Health",
+  "policyTypeMotor": "Motor",
+  "policyTypeOther": "Other",
+  "payTypeRegular": "Regular pay",
+  "payTypeLimited": "Limited pay",
+  "payTypeSingle": "Single pay",
+  "modeYearly": "Yearly",
+  "modeHalfYearly": "Half-yearly",
+  "modeQuarterly": "Quarterly",
+  "modeMonthly": "Monthly",
+  "statusInForce": "In force",
+  "statusLapsed": "Lapsed",
+  "statusPaidUp": "Paid-up",
+  "statusMatured": "Matured",
+  "statusSurrendered": "Surrendered",
+  "statusClaimed": "Claimed",
+
+  "policyFormAddTitle": "Add policy",
+  "policyFormEditTitle": "Edit policy",
+  "policyFormProposer": "Proposer (pays the premium): {name}",
+  "@policyFormProposer": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "policyFormNumber": "Policy number *",
+  "policyFormPlan": "Plan name / number (optional)",
+  "policyFormType": "Policy type",
+  "policyFormInsured": "Insured person",
+  "policyFormInsuredSame": "Same as proposer",
+  "policyFormInsuredOther": "Someone else",
+  "policyFormInsuredPick": "Insured person *",
+  "policyFormStartDate": "Start date (DOC) *",
+  "policyFormSumAssured": "Sum assured (₹, optional)",
+  "policyFormSumInsured": "Sum insured (₹, optional)",
+  "policyFormCurrentValues": "Current values (from statement)",
+  "policyFormBonus": "Bonus accrued (₹)",
+  "policyFormLoan": "Loan taken (₹)",
+  "policyFormSurrenderValue": "Surrender value (₹)",
+  "payoutPatternButton": "Fill by pattern",
+  "payoutPatternTitle": "Fill payouts by pattern",
+  "payoutPatternHelp": "For example: after 5 years, then every 5 years, 15% of sum assured. You can still edit each payout afterwards.",
+  "payoutPatternFirst": "First payout after (years)",
+  "payoutPatternEvery": "Then every (years)",
+  "payoutPatternPercent": "% of sum assured each time",
+  "payoutPatternNeeds": "Enter the start date, policy term and sum assured first.",
+  "policyDetailsSumInsured": "Sum insured",
+  "policyDetailsValuesAsOn": "Values as on",
+  "policyFormPremium": "Premium per instalment (₹) *",
+  "policyFormPremiumSingle": "Single premium (₹) *",
+  "policyFormAmountInvalid": "Enter an amount like 25000 or 4962.50",
+  "policyFormPayType": "Premium payment",
+  "policyFormMode": "Pays every",
+  "policyFormModeRequired": "Choose how often premiums are paid",
+  "policyFormPpt": "Premium paying term (years) *",
+  "policyFormTerm": "Policy term (years)",
+  "policyFormYearsInvalid": "Enter years from 1 to 100",
+  "policyFormPptTooLong": "Can't be longer than the policy term",
+  "policyFormMaturityType": "Maturity amount",
+  "maturityGuaranteed": "Guaranteed",
+  "maturityNonGuaranteed": "Non-guaranteed",
+  "policyFormMaturityGuaranteed": "Guaranteed maturity amount (₹, optional)",
+  "policyFormMaturityAt4": "At 4% a year (₹, from the illustration)",
+  "policyFormMaturityAt8": "At 8% a year (₹, from the illustration)",
+  "policyFormPensionAmount": "Pension amount (₹, optional)",
+  "policyFormPensionFrequency": "Pension paid every",
+  "policyFormPensionStart": "Pension starts on (optional)",
+  "policyFormCompany": "Company *",
+  "policyFormKind": "Plan kind *",
+  "policyFormKindRequired": "Choose the plan kind",
+  "policyFormKindSearch": "Search or type a plan kind",
+  "policyFormProposerLabel": "Proposer (pays the premium) *",
+  "policyFormChooseClient": "Choose a client",
+  "policyFormRequiredHint": "Fields marked * are required.",
+  "policyFormDuplicateNumber": "This policy number already exists for {company}.",
+  "@policyFormDuplicateNumber": {
+    "placeholders": {
+      "company": {"type": "String"}
+    }
+  },
+  "clientPickerSearch": "Search clients",
+  "clientPickerAddNew": "Add new client",
+  "policyFormMaturesOn": "Matures on {date}",
+  "@policyFormMaturesOn": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "policyFormBenefits": "Survival benefits (money-back payouts)",
+  "policyFormAddBenefit": "Add payout",
+  "benefitDate": "Payout date",
+  "benefitAmount": "Amount (₹)",
+  "policyFormNominees": "Nominees",
+  "policyFormAddNominee": "Add nominee",
+  "nomineeName": "Nominee's name",
+  "nomineeRelation": "Relation to insured (optional)",
+  "nomineeDob": "Nominee's date of birth (optional)",
+  "nomineeShare": "Share (%)",
+  "nomineeShareInvalid": "Enter a share from 1 to 100",
+  "nomineeAppointee": "Appointee's name (nominee is under 18)",
+  "nomineeSharesInvalid": "Nominee shares add up to {total}%. They must total 100%.",
+  "@nomineeSharesInvalid": {
+    "placeholders": {
+      "total": {"type": "int"}
+    }
+  },
+  "nomineeSummary": "{share}%",
+  "@nomineeSummary": {
+    "placeholders": {
+      "share": {"type": "int"}
+    }
+  },
+  "nomineeAppointeeSummary": "Appointee: {name}",
+  "@nomineeAppointeeSummary": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "policyFormRiders": "Riders",
+  "policyFormAddRider": "Add rider",
+  "riderName": "Rider name",
+  "riderCover": "Cover (₹, optional)",
+  "riderPremium": "Premium (₹, optional)",
+  "policyFormStatus": "Status",
+  "policyFormNote": "Note (optional)",
+  "policyFormSource": "Sold by",
+  "policyFormDelete": "Delete policy",
+  "policyFormDeleteTitle": "Delete this policy?",
+  "policyFormDeleteMessage": "{company} · {number} will be removed.",
+  "@policyFormDeleteMessage": {
+    "placeholders": {
+      "company": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
+  "policyNotFound": "This policy no longer exists.",
+  "actionAdd": "Add",
+  "actionRemove": "Remove",
+
+  "sourceSheetTitle": "Who sold this policy?",
+  "sourceSheetOnlineHint": "PolicyBazaar, insurer's website…",
+  "sourceSheetAgentHint": "Policy sold by another agent; you service it",
+  "sourcePlatform": "Website / app (optional)",
+  "sourceAgentName": "Agent's name",
+  "sourceAgentPhone": "Agent's mobile (optional)",
+  "sourceAgentCode": "Agent's code (optional)",
+  "sourceOnlineWith": "Online · {platform}",
+  "@sourceOnlineWith": {
+    "placeholders": {
+      "platform": {"type": "String"}
+    }
+  },
+  "sourceAgentLabel": "Agent: {name}",
+  "@sourceAgentLabel": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "sourceUnknownCode": "A deleted code",
+
+  "policyDetailsEdit": "Edit policy",
+  "policyDetailsPeople": "People",
+  "policyDetailsProposer": "Proposer",
+  "policyDetailsInsured": "Insured",
+  "policyDetailsPremium": "Premium",
+  "policyDetailsPayment": "Payment",
+  "policyDetailsStart": "Start date",
+  "policyDetailsTerm": "Policy term",
+  "policyDetailsPpt": "Pays premiums for",
+  "policyDetailsMaturityDate": "Maturity date",
+  "policyDetailsMaturityGuaranteed": "Maturity (guaranteed)",
+  "policyDetailsMaturityAt4": "Maturity at 4% (not guaranteed)",
+  "policyDetailsMaturityAt8": "Maturity at 8% (not guaranteed)",
+  "policyDetailsPension": "Pension",
+  "policyDetailsPensionStart": "Pension starts",
+  "policyDetailsKind": "Plan kind",
+  "policyDetailsBenefits": "Benefits",
+  "policyDetailsPayoutOn": "Payout on {date}",
+  "@policyDetailsPayoutOn": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "policyDetailsSumAssured": "Sum assured",
+  "policyDetailsPlan": "Plan",
+
+  "clientPoliciesTitle": "Policies",
+  "clientPoliciesEmpty": "No policies yet.",
+  "clientAddPolicy": "Add policy",
+
+  "statusAuto": "Auto (in force / grace / lapsed)",
+  "statusInGrace": "In grace",
+  "policyFormPaidUpTo": "Premiums paid up to (optional)",
+  "policyFormPaidUpToHint": "Empty = paid every premium so far",
+
+  "bannerNextDue": "Next premium due on {date}",
+  "@bannerNextDue": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "bannerNothingDue": "No premium due",
+  "bannerInGrace": "Premium of {date} unpaid · {days, plural, =0{last day of grace} =1{1 day of grace left} other{{days} days of grace left}}",
+  "@bannerInGrace": {
+    "placeholders": {
+      "date": {"type": "String"},
+      "days": {"type": "int"}
+    }
+  },
+  "bannerLapsed": "Premium of {date} not paid; grace ended {end}",
+  "@bannerLapsed": {
+    "placeholders": {
+      "date": {"type": "String"},
+      "end": {"type": "String"}
+    }
+  },
+  "bannerMatured": "This policy has matured",
+  "bannerClosed": "Set by you; no premiums tracked",
+  "markPaid": "Mark paid",
+  "remindWhatsApp": "Remind",
+
+  "markPaidTitle": "Premium paid",
+  "markPaidFor": "For the premium due on {date}",
+  "@markPaidFor": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "markPaidOn": "Paid on *",
+  "markPaidAmount": "Amount (₹) *",
+  "markPaidMethod": "How was it paid?",
+  "methodCash": "Cash",
+  "methodCheque": "Cheque",
+  "methodOnline": "Online / UPI",
+  "methodAutoDebit": "Auto-debit",
+  "markPaidReceipt": "Receipt number (optional)",
+  "markPaidDone": "Premium recorded ✓  Next due {date}",
+  "@markPaidDone": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "markPaidDoneNoMore": "Premium recorded ✓  All premiums paid!",
+
+  "paymentsTitle": "Payments",
+  "paymentsEmpty": "No payments recorded yet.",
+  "paymentDetails": "Due {due} · paid {paid} · {method}",
+  "@paymentDetails": {
+    "placeholders": {
+      "due": {"type": "String"},
+      "paid": {"type": "String"},
+      "method": {"type": "String"}
+    }
+  },
+  "paymentRemove": "Remove this payment",
+  "paymentRemoveTitle": "Remove this payment?",
+  "paymentRemoveMessage": "The premium due on {date} will show as unpaid again.",
+  "@paymentRemoveMessage": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+
+  "duesOverdue": "Overdue · in grace",
+  "duesToday": "Due today",
+  "duesThisWeek": "This week",
+  "duesThisMonth": "This month",
+  "duesLapsed": "Lapsed · needs revival",
+  "duesToCollect": "To collect in the next 30 days",
+  "duesAllClearTitle": "All clear! 🎉",
+  "duesAllClearMessage": "No premiums are due in the next 30 days.",
+  "duesInDays": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",
+  "@duesInDays": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "duesGraceLeft": "{days, plural, =0{Last day of grace!} =1{1 day of grace left} other{{days} days of grace left}}",
+  "@duesGraceLeft": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "duesWasDue": "Was due {date}",
+  "@duesWasDue": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+
+  "reminderLanguageTitle": "Send the reminder in",
+  "reminderEnglish": "English",
+  "reminderHindi": "हिंदी (Hindi)",
+  "reminderDueEn": "Namaste {name} ji, your {company} policy {number} premium of {amount} is due on {date}. Please pay on time to keep your policy active. Thank you.",
+  "@reminderDueEn": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "company": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "reminderOverdueEn": "Namaste {name} ji, your {company} policy {number} premium of {amount} was due on {date}. Please pay by {graceEnd} (last day of the grace period) to keep your policy active. Thank you.",
+  "@reminderOverdueEn": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "company": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "date": {"type": "String"},
+      "graceEnd": {"type": "String"}
+    }
+  },
+  "reminderLapsedEn": "Namaste {name} ji, your {company} policy {number} has lapsed because the premium of {amount} due on {date} was not paid. Please contact me to revive it. Thank you.",
+  "@reminderLapsedEn": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "company": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "reminderDueHi": "नमस्ते {name} जी, आपकी {company} पॉलिसी {number} का {amount} प्रीमियम {date} को देय है। पॉलिसी चालू रखने के लिए कृपया समय पर भुगतान करें। धन्यवाद।",
+  "@reminderDueHi": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "company": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "reminderOverdueHi": "नमस्ते {name} जी, आपकी {company} पॉलिसी {number} का {amount} प्रीमियम {date} को देय था। पॉलिसी चालू रखने के लिए कृपया {graceEnd} (ग्रेस अवधि का अंतिम दिन) तक भुगतान करें। धन्यवाद।",
+  "@reminderOverdueHi": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "company": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "date": {"type": "String"},
+      "graceEnd": {"type": "String"}
+    }
+  },
+  "reminderLapsedHi": "नमस्ते {name} जी, {date} को देय {amount} प्रीमियम न भरने के कारण आपकी {company} पॉलिसी {number} लैप्स हो गई है। इसे फिर से चालू करने के लिए कृपया मुझसे संपर्क करें। धन्यवाद।",
+  "@reminderLapsedHi": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "company": {"type": "String"},
+      "number": {"type": "String"},
+      "amount": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+
 
   "moreMyCodes": "My codes",
   "moreMyCodesSubtitle": "Agency, partner and POSP codes you sell under",
@@ -208,7 +614,7 @@
       "number": {"type": "String"}
     }
   },
-  "codeFormDeleteBlocked": "{count, plural, =1{1 client is} other{{count} clients are}} under this code. Remove the code from them before deleting it.",
+  "codeFormDeleteBlocked": "{count, plural, =1{1 policy is} other{{count} policies are}} sold under this code, so it can't be deleted.",
   "@codeFormDeleteBlocked": {
     "placeholders": {
       "count": {"type": "int"}

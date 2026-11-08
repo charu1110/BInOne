@@ -55,11 +55,13 @@ String maskAadhaar(String aadhaar) =>
     'XXXX-XXXX-${aadhaar.substring(aadhaar.length - 4)}';
 
 /// Clients matching [query] (part of the name, or 3+ digits of the mobile)
-/// and, if given, under [codeId] — sorted A–Z by name.
+/// and, if given, of [clientClass] and among [onlyIds] (e.g. clients with an
+/// online policy) — sorted A–Z by name.
 List<Client> searchClients(
   List<Client> clients, {
   String query = '',
-  String? codeId,
+  String? clientClass,
+  Set<String>? onlyIds,
 }) {
   final text = query.trim().toLowerCase();
   final digits = text.replaceAll(_nonDigits, '');
@@ -72,13 +74,9 @@ List<Client> searchClients(
 
   return [
     for (final client in clients)
-      if ((codeId == null || client.codeIds.contains(codeId)) &&
+      if ((onlyIds == null || onlyIds.contains(client.id)) &&
+          (clientClass == null || client.clientClass == clientClass) &&
           matchesQuery(client))
         client,
   ]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-}
-
-/// How many clients are under the code with [codeId].
-int countClientsUsingCode(List<Client> clients, String codeId) {
-  return clients.where((client) => client.codeIds.contains(codeId)).length;
 }

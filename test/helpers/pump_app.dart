@@ -1,18 +1,27 @@
 import 'package:binone/app.dart';
 import 'package:binone/features/clients/data/clients_repository.dart';
 import 'package:binone/features/codes/data/codes_repository.dart';
+import 'package:binone/features/policies/data/policies_repository.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_clients_repository.dart';
 import 'fake_codes_repository.dart';
+import 'fake_policies_repository.dart';
+
+typedef FakeData = ({
+  FakeCodesRepository codes,
+  FakeClientsRepository clients,
+  FakePoliciesRepository policies,
+});
 
 /// Starts the whole app with fake data sources instead of Firebase.
-Future<({FakeCodesRepository codes, FakeClientsRepository clients})> pumpApp(
+Future<FakeData> pumpApp(
   WidgetTester tester, {
   FakeCodesRepository? codes,
   FakeClientsRepository? clients,
+  FakePoliciesRepository? policies,
 }) async {
   // A real phone-sized screen (Galaxy A34: 1080×2400 px at 2.625x) so long
   // forms lay out the way they do on a device.
@@ -23,12 +32,14 @@ Future<({FakeCodesRepository codes, FakeClientsRepository clients})> pumpApp(
   final fakes = (
     codes: codes ?? FakeCodesRepository(),
     clients: clients ?? FakeClientsRepository(),
+    policies: policies ?? FakePoliciesRepository(),
   );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         codesRepositoryProvider.overrideWith((ref) => fakes.codes),
         clientsRepositoryProvider.overrideWith((ref) => fakes.clients),
+        policiesRepositoryProvider.overrideWith((ref) => fakes.policies),
       ],
       child: const BinOneApp(),
     ),

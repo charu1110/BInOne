@@ -4,8 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/error_state.dart';
-import '../../clients/data/clients_repository.dart';
-import '../../clients/domain/client_rules.dart';
+import '../../../shared/widgets/form_helpers.dart';
+import '../../policies/data/policies_repository.dart';
+import '../../policies/domain/policy_rules.dart';
 import '../data/codes_repository.dart';
 import '../domain/agency_code.dart';
 import '../domain/code_rules.dart';
@@ -100,7 +101,7 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!validateAndShowFirstError(_formKey)) return;
 
     final code = AgencyCode(
       id: widget.initial?.id,
@@ -121,12 +122,12 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
     final l10n = AppLocalizations.of(context);
     final code = widget.initial!;
 
-    // Every client must stay under at least one code, so a code in use
+    // Policies point to the code they were sold under, so a code in use
     // can't be deleted.
-    final int clientsUsingCode;
+    final int policiesUsingCode;
     try {
-      final clients = await ref.read(clientsProvider.future);
-      clientsUsingCode = countClientsUsingCode(clients, code.id!);
+      final policies = await ref.read(policiesProvider.future);
+      policiesUsingCode = countPoliciesUsingCode(policies, code.id!);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context)
@@ -135,11 +136,11 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
       return;
     }
     if (!mounted) return;
-    if (clientsUsingCode > 0) {
+    if (policiesUsingCode > 0) {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          content: Text(l10n.codeFormDeleteBlocked(clientsUsingCode)),
+          content: Text(l10n.codeFormDeleteBlocked(policiesUsingCode)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -211,9 +212,9 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // Keeps the client list loading while this form is open: Riverpod pauses
+    // Keeps the policy list loading while this form is open: Riverpod pauses
     // providers nobody watches, so delete's check would otherwise wait forever.
-    ref.watch(clientsProvider);
+    ref.watch(policiesProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -229,117 +230,122 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
       ),
       body: Form(
         key: _formKey,
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          children: [
-            FormField<CompanyChoice>(
-              initialValue: _company,
-              validator: (value) =>
-                  value == null ? l10n.codeFormCompanyRequired : null,
-              builder: (field) => InkWell(
-                onTap: () async {
-                  final choice = await showCompanyPicker(context);
-                  if (choice == null) return;
-                  setState(() => _company = choice);
-                  field.didChange(choice);
-                },
-                child: InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: l10n.codeFormCompany,
-                    errorText: field.errorText,
-                    suffixIcon: const Icon(Icons.arrow_drop_down),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              FormField<CompanyChoice>(
+                initialValue: _company,
+                validator: (value) =>
+                    value == null ? l10n.codeFormCompanyRequired : null,
+                builder: (field) => InkWell(
+                  onTap: () async {
+                    final choice = await showCompanyPicker(context);
+                    if (choice == null) return;
+                    setState(() => _company = choice);
+                    field.didChange(choice);
+                  },
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: l10n.codeFormCompany,
+                      errorText: field.errorText,
+                      suffixIcon: const Icon(Icons.arrow_drop_down),
+                    ),
+                    isEmpty: field.value == null,
+                    child: Text(field.value?.name ?? ''),
                   ),
-                  isEmpty: field.value == null,
-                  child: Text(field.value?.name ?? ''),
                 ),
               ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              l10n.codeFormType,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final type in CodeType.values)
-                  ChoiceChip(
-                    label: Text(type.label(l10n)),
-                    selected: _type == type,
-                    onSelected: (_) => setState(() => _type = type),
+              const SizedBox(height: 24),
+              Text(
+                l10n.codeFormType,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final type in CodeType.values)
+                    ChoiceChip(
+                      label: Text(type.label(l10n)),
+                      selected: _type == type,
+                      onSelected: (_) => setState(() => _type = type),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              TextFormField(
+                controller: _numberController,
+                decoration: InputDecoration(labelText: l10n.codeFormNumber),
+                textCapitalization: TextCapitalization.characters,
+                maxLength: 40,
+                validator: _validateNumber,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.codeFormHolder,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              SegmentedButton<CodeHolder>(
+                segments: [
+                  ButtonSegment(
+                    value: CodeHolder.self,
+                    label: Text(l10n.codeHolderSelf),
                   ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            TextFormField(
-              controller: _numberController,
-              decoration: InputDecoration(labelText: l10n.codeFormNumber),
-              textCapitalization: TextCapitalization.characters,
-              maxLength: 40,
-              validator: _validateNumber,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.codeFormHolder,
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-            const SizedBox(height: 8),
-            SegmentedButton<CodeHolder>(
-              segments: [
-                ButtonSegment(
-                  value: CodeHolder.self,
-                  label: Text(l10n.codeHolderSelf),
+                  ButtonSegment(
+                    value: CodeHolder.family,
+                    label: Text(l10n.codeHolderFamily),
+                  ),
+                ],
+                selected: {_holder},
+                onSelectionChanged: (selection) =>
+                    setState(() => _holder = selection.single),
+              ),
+              if (_holder == CodeHolder.family) ...[
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _holderNameController,
+                  decoration: InputDecoration(
+                    labelText: l10n.codeFormHolderName,
+                  ),
+                  textCapitalization: TextCapitalization.words,
+                  maxLength: 100,
+                  validator: (value) => (value == null || value.trim().isEmpty)
+                      ? l10n.validationRequired
+                      : null,
                 ),
-                ButtonSegment(
-                  value: CodeHolder.family,
-                  label: Text(l10n.codeHolderFamily),
+                TextFormField(
+                  controller: _holderRelationController,
+                  decoration: InputDecoration(
+                    labelText: l10n.codeFormHolderRelation,
+                  ),
+                  textCapitalization: TextCapitalization.words,
+                  maxLength: 50,
                 ),
               ],
-              selected: {_holder},
-              onSelectionChanged: (selection) =>
-                  setState(() => _holder = selection.single),
-            ),
-            if (_holder == CodeHolder.family) ...[
               const SizedBox(height: 16),
               TextFormField(
-                controller: _holderNameController,
-                decoration: InputDecoration(labelText: l10n.codeFormHolderName),
-                textCapitalization: TextCapitalization.words,
-                maxLength: 100,
-                validator: (value) => (value == null || value.trim().isEmpty)
-                    ? l10n.validationRequired
-                    : null,
-              ),
-              TextFormField(
-                controller: _holderRelationController,
+                controller: _noteController,
                 decoration: InputDecoration(
-                  labelText: l10n.codeFormHolderRelation,
+                  labelText: l10n.codeFormNote,
+                  hintText: l10n.codeFormNoteHint,
                 ),
-                textCapitalization: TextCapitalization.words,
-                maxLength: 50,
+                maxLength: 300,
+              ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.actionSave),
               ),
             ],
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _noteController,
-              decoration: InputDecoration(
-                labelText: l10n.codeFormNote,
-                hintText: l10n.codeFormNoteHint,
-              ),
-              maxLength: 300,
-            ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: _saving
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.actionSave),
-            ),
-          ],
+          ),
         ),
       ),
     );

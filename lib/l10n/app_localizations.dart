@@ -214,18 +214,6 @@ abstract class AppLocalizations {
   /// **'Add your first client. Their family and policies will show together.'**
   String get clientsEmptyMessage;
 
-  /// No description provided for @clientsNeedCodeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a code first'**
-  String get clientsNeedCodeTitle;
-
-  /// No description provided for @clientsNeedCodeMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Every client is linked to a code you sell under. Add your codes, then come back to add clients.'**
-  String get clientsNeedCodeMessage;
-
   /// No description provided for @clientsAdd.
   ///
   /// In en, this message translates to:
@@ -241,14 +229,38 @@ abstract class AppLocalizations {
   /// No description provided for @clientsAllCodes.
   ///
   /// In en, this message translates to:
-  /// **'All codes'**
+  /// **'All sources'**
   String get clientsAllCodes;
+
+  /// No description provided for @clientsAllClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes'**
+  String get clientsAllClasses;
+
+  /// No description provided for @clientClassLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {name}'**
+  String clientClassLabel(String name);
 
   /// No description provided for @clientsNoMatch.
   ///
   /// In en, this message translates to:
   /// **'No clients match your search.'**
   String get clientsNoMatch;
+
+  /// No description provided for @sourceOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get sourceOnline;
+
+  /// No description provided for @sourceOtherAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Another agent'**
+  String get sourceOtherAgent;
 
   /// No description provided for @clientFamilyOf.
   ///
@@ -310,18 +322,6 @@ abstract class AppLocalizations {
   /// **'Pick from calendar'**
   String get clientFormDobPick;
 
-  /// No description provided for @clientFormCodes.
-  ///
-  /// In en, this message translates to:
-  /// **'Codes this client is under'**
-  String get clientFormCodes;
-
-  /// No description provided for @clientFormCodesRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose at least one code'**
-  String get clientFormCodesRequired;
-
   /// No description provided for @clientFormJoiningFamily.
   ///
   /// In en, this message translates to:
@@ -333,6 +333,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Relation to {name}'**
   String clientFormRelation(String name);
+
+  /// No description provided for @clientFormGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get clientFormGender;
+
+  /// No description provided for @clientFormGenderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a gender'**
+  String get clientFormGenderRequired;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
+
+  /// No description provided for @clientFormClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Client class (optional)'**
+  String get clientFormClass;
+
+  /// No description provided for @clientFormRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks (only you can see these)'**
+  String get clientFormRemarks;
+
+  /// No description provided for @clientFormRemarksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Prefers calls after 6 pm; planning child\'s education policy'**
+  String get clientFormRemarksHint;
+
+  /// No description provided for @clientFormFatherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Father\'s name'**
+  String get clientFormFatherName;
+
+  /// No description provided for @clientFormMotherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mother\'s name'**
+  String get clientFormMotherName;
+
+  /// No description provided for @clientFormSpouseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Husband/Wife\'s name'**
+  String get clientFormSpouseName;
 
   /// No description provided for @clientFormMoreDetails.
   ///
@@ -460,6 +526,12 @@ abstract class AppLocalizations {
   /// **'{name} is the head of a family. Make someone else the head, or remove the members, before deleting.'**
   String clientFormDeleteBlocked(String name);
 
+  /// No description provided for @clientFormDeleteHasPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has policies. Delete those policies before deleting the client.'**
+  String clientFormDeleteHasPolicies(String name);
+
   /// No description provided for @clientNotFound.
   ///
   /// In en, this message translates to:
@@ -489,12 +561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Age {age} · Born {date}'**
   String clientDetailsAge(int age, String date);
-
-  /// No description provided for @clientDetailsCodes.
-  ///
-  /// In en, this message translates to:
-  /// **'Codes'**
-  String get clientDetailsCodes;
 
   /// No description provided for @clientDetailsDetails.
   ///
@@ -667,20 +733,1204 @@ abstract class AppLocalizations {
   /// No description provided for @policiesEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'Policies from every insurance company will appear here in one list.'**
+  /// **'Open a client and tap \"Add policy\". Policies from every company will appear here in one list.'**
   String get policiesEmptyMessage;
 
-  /// No description provided for @duesEmptyTitle.
+  /// No description provided for @policiesGoToClients.
   ///
   /// In en, this message translates to:
-  /// **'Nothing due'**
-  String get duesEmptyTitle;
+  /// **'Go to clients'**
+  String get policiesGoToClients;
 
-  /// No description provided for @duesEmptyMessage.
+  /// No description provided for @policiesSearch.
   ///
   /// In en, this message translates to:
-  /// **'Upcoming premium dues and renewals will appear here.'**
-  String get duesEmptyMessage;
+  /// **'Search policy no., client or company'**
+  String get policiesSearch;
+
+  /// No description provided for @policiesAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get policiesAllTypes;
+
+  /// No description provided for @policiesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No policies match your search.'**
+  String get policiesNoMatch;
+
+  /// No description provided for @policyTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} · {number}'**
+  String policyTileTitle(String company, String number);
+
+  /// No description provided for @policyNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due {date}'**
+  String policyNextDue(String date);
+
+  /// No description provided for @policyPremiumEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} {mode}'**
+  String policyPremiumEvery(String amount, String mode);
+
+  /// No description provided for @policyYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String policyYears(int count);
+
+  /// No description provided for @policyTypeLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Life'**
+  String get policyTypeLife;
+
+  /// No description provided for @policyTypeHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get policyTypeHealth;
+
+  /// No description provided for @policyTypeMotor.
+  ///
+  /// In en, this message translates to:
+  /// **'Motor'**
+  String get policyTypeMotor;
+
+  /// No description provided for @policyTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get policyTypeOther;
+
+  /// No description provided for @payTypeRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular pay'**
+  String get payTypeRegular;
+
+  /// No description provided for @payTypeLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited pay'**
+  String get payTypeLimited;
+
+  /// No description provided for @payTypeSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single pay'**
+  String get payTypeSingle;
+
+  /// No description provided for @modeYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get modeYearly;
+
+  /// No description provided for @modeHalfYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Half-yearly'**
+  String get modeHalfYearly;
+
+  /// No description provided for @modeQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get modeQuarterly;
+
+  /// No description provided for @modeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get modeMonthly;
+
+  /// No description provided for @statusInForce.
+  ///
+  /// In en, this message translates to:
+  /// **'In force'**
+  String get statusInForce;
+
+  /// No description provided for @statusLapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapsed'**
+  String get statusLapsed;
+
+  /// No description provided for @statusPaidUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid-up'**
+  String get statusPaidUp;
+
+  /// No description provided for @statusMatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Matured'**
+  String get statusMatured;
+
+  /// No description provided for @statusSurrendered.
+  ///
+  /// In en, this message translates to:
+  /// **'Surrendered'**
+  String get statusSurrendered;
+
+  /// No description provided for @statusClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get statusClaimed;
+
+  /// No description provided for @policyFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add policy'**
+  String get policyFormAddTitle;
+
+  /// No description provided for @policyFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit policy'**
+  String get policyFormEditTitle;
+
+  /// No description provided for @policyFormProposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposer (pays the premium): {name}'**
+  String policyFormProposer(String name);
+
+  /// No description provided for @policyFormNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy number *'**
+  String get policyFormNumber;
+
+  /// No description provided for @policyFormPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan name / number (optional)'**
+  String get policyFormPlan;
+
+  /// No description provided for @policyFormType.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy type'**
+  String get policyFormType;
+
+  /// No description provided for @policyFormInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Insured person'**
+  String get policyFormInsured;
+
+  /// No description provided for @policyFormInsuredSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as proposer'**
+  String get policyFormInsuredSame;
+
+  /// No description provided for @policyFormInsuredOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get policyFormInsuredOther;
+
+  /// No description provided for @policyFormInsuredPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Insured person *'**
+  String get policyFormInsuredPick;
+
+  /// No description provided for @policyFormStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date (DOC) *'**
+  String get policyFormStartDate;
+
+  /// No description provided for @policyFormSumAssured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum assured (₹, optional)'**
+  String get policyFormSumAssured;
+
+  /// No description provided for @policyFormSumInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum insured (₹, optional)'**
+  String get policyFormSumInsured;
+
+  /// No description provided for @policyFormCurrentValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Current values (from statement)'**
+  String get policyFormCurrentValues;
+
+  /// No description provided for @policyFormBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus accrued (₹)'**
+  String get policyFormBonus;
+
+  /// No description provided for @policyFormLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan taken (₹)'**
+  String get policyFormLoan;
+
+  /// No description provided for @policyFormSurrenderValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Surrender value (₹)'**
+  String get policyFormSurrenderValue;
+
+  /// No description provided for @payoutPatternButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill by pattern'**
+  String get payoutPatternButton;
+
+  /// No description provided for @payoutPatternTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill payouts by pattern'**
+  String get payoutPatternTitle;
+
+  /// No description provided for @payoutPatternHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: after 5 years, then every 5 years, 15% of sum assured. You can still edit each payout afterwards.'**
+  String get payoutPatternHelp;
+
+  /// No description provided for @payoutPatternFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'First payout after (years)'**
+  String get payoutPatternFirst;
+
+  /// No description provided for @payoutPatternEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Then every (years)'**
+  String get payoutPatternEvery;
+
+  /// No description provided for @payoutPatternPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'% of sum assured each time'**
+  String get payoutPatternPercent;
+
+  /// No description provided for @payoutPatternNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the start date, policy term and sum assured first.'**
+  String get payoutPatternNeeds;
+
+  /// No description provided for @policyDetailsSumInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum insured'**
+  String get policyDetailsSumInsured;
+
+  /// No description provided for @policyDetailsValuesAsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Values as on'**
+  String get policyDetailsValuesAsOn;
+
+  /// No description provided for @policyFormPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium per instalment (₹) *'**
+  String get policyFormPremium;
+
+  /// No description provided for @policyFormPremiumSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single premium (₹) *'**
+  String get policyFormPremiumSingle;
+
+  /// No description provided for @policyFormAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 25000 or 4962.50'**
+  String get policyFormAmountInvalid;
+
+  /// No description provided for @policyFormPayType.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium payment'**
+  String get policyFormPayType;
+
+  /// No description provided for @policyFormMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays every'**
+  String get policyFormMode;
+
+  /// No description provided for @policyFormModeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how often premiums are paid'**
+  String get policyFormModeRequired;
+
+  /// No description provided for @policyFormPpt.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium paying term (years) *'**
+  String get policyFormPpt;
+
+  /// No description provided for @policyFormTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy term (years)'**
+  String get policyFormTerm;
+
+  /// No description provided for @policyFormYearsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter years from 1 to 100'**
+  String get policyFormYearsInvalid;
+
+  /// No description provided for @policyFormPptTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be longer than the policy term'**
+  String get policyFormPptTooLong;
+
+  /// No description provided for @policyFormMaturityType.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity amount'**
+  String get policyFormMaturityType;
+
+  /// No description provided for @maturityGuaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'Guaranteed'**
+  String get maturityGuaranteed;
+
+  /// No description provided for @maturityNonGuaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-guaranteed'**
+  String get maturityNonGuaranteed;
+
+  /// No description provided for @policyFormMaturityGuaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'Guaranteed maturity amount (₹, optional)'**
+  String get policyFormMaturityGuaranteed;
+
+  /// No description provided for @policyFormMaturityAt4.
+  ///
+  /// In en, this message translates to:
+  /// **'At 4% a year (₹, from the illustration)'**
+  String get policyFormMaturityAt4;
+
+  /// No description provided for @policyFormMaturityAt8.
+  ///
+  /// In en, this message translates to:
+  /// **'At 8% a year (₹, from the illustration)'**
+  String get policyFormMaturityAt8;
+
+  /// No description provided for @policyFormPensionAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension amount (₹, optional)'**
+  String get policyFormPensionAmount;
+
+  /// No description provided for @policyFormPensionFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension paid every'**
+  String get policyFormPensionFrequency;
+
+  /// No description provided for @policyFormPensionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension starts on (optional)'**
+  String get policyFormPensionStart;
+
+  /// No description provided for @policyFormCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company *'**
+  String get policyFormCompany;
+
+  /// No description provided for @policyFormKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan kind *'**
+  String get policyFormKind;
+
+  /// No description provided for @policyFormKindRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the plan kind'**
+  String get policyFormKindRequired;
+
+  /// No description provided for @policyFormKindSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or type a plan kind'**
+  String get policyFormKindSearch;
+
+  /// No description provided for @policyFormProposerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposer (pays the premium) *'**
+  String get policyFormProposerLabel;
+
+  /// No description provided for @policyFormChooseClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a client'**
+  String get policyFormChooseClient;
+
+  /// No description provided for @policyFormRequiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields marked * are required.'**
+  String get policyFormRequiredHint;
+
+  /// No description provided for @policyFormDuplicateNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy number already exists for {company}.'**
+  String policyFormDuplicateNumber(String company);
+
+  /// No description provided for @clientPickerSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search clients'**
+  String get clientPickerSearch;
+
+  /// No description provided for @clientPickerAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add new client'**
+  String get clientPickerAddNew;
+
+  /// No description provided for @policyFormMaturesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures on {date}'**
+  String policyFormMaturesOn(String date);
+
+  /// No description provided for @policyFormBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Survival benefits (money-back payouts)'**
+  String get policyFormBenefits;
+
+  /// No description provided for @policyFormAddBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add payout'**
+  String get policyFormAddBenefit;
+
+  /// No description provided for @benefitDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout date'**
+  String get benefitDate;
+
+  /// No description provided for @benefitAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get benefitAmount;
+
+  /// No description provided for @policyFormNominees.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominees'**
+  String get policyFormNominees;
+
+  /// No description provided for @policyFormAddNominee.
+  ///
+  /// In en, this message translates to:
+  /// **'Add nominee'**
+  String get policyFormAddNominee;
+
+  /// No description provided for @nomineeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee\'s name'**
+  String get nomineeName;
+
+  /// No description provided for @nomineeRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation to insured (optional)'**
+  String get nomineeRelation;
+
+  /// No description provided for @nomineeDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee\'s date of birth (optional)'**
+  String get nomineeDob;
+
+  /// No description provided for @nomineeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share (%)'**
+  String get nomineeShare;
+
+  /// No description provided for @nomineeShareInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a share from 1 to 100'**
+  String get nomineeShareInvalid;
+
+  /// No description provided for @nomineeAppointee.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointee\'s name (nominee is under 18)'**
+  String get nomineeAppointee;
+
+  /// No description provided for @nomineeSharesInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee shares add up to {total}%. They must total 100%.'**
+  String nomineeSharesInvalid(int total);
+
+  /// No description provided for @nomineeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{share}%'**
+  String nomineeSummary(int share);
+
+  /// No description provided for @nomineeAppointeeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointee: {name}'**
+  String nomineeAppointeeSummary(String name);
+
+  /// No description provided for @policyFormRiders.
+  ///
+  /// In en, this message translates to:
+  /// **'Riders'**
+  String get policyFormRiders;
+
+  /// No description provided for @policyFormAddRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rider'**
+  String get policyFormAddRider;
+
+  /// No description provided for @riderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider name'**
+  String get riderName;
+
+  /// No description provided for @riderCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover (₹, optional)'**
+  String get riderCover;
+
+  /// No description provided for @riderPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium (₹, optional)'**
+  String get riderPremium;
+
+  /// No description provided for @policyFormStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get policyFormStatus;
+
+  /// No description provided for @policyFormNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get policyFormNote;
+
+  /// No description provided for @policyFormSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by'**
+  String get policyFormSource;
+
+  /// No description provided for @policyFormDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete policy'**
+  String get policyFormDelete;
+
+  /// No description provided for @policyFormDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this policy?'**
+  String get policyFormDeleteTitle;
+
+  /// No description provided for @policyFormDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} · {number} will be removed.'**
+  String policyFormDeleteMessage(String company, String number);
+
+  /// No description provided for @policyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy no longer exists.'**
+  String get policyNotFound;
+
+  /// No description provided for @actionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get actionAdd;
+
+  /// No description provided for @actionRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get actionRemove;
+
+  /// No description provided for @sourceSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sold this policy?'**
+  String get sourceSheetTitle;
+
+  /// No description provided for @sourceSheetOnlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PolicyBazaar, insurer\'s website…'**
+  String get sourceSheetOnlineHint;
+
+  /// No description provided for @sourceSheetAgentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy sold by another agent; you service it'**
+  String get sourceSheetAgentHint;
+
+  /// No description provided for @sourcePlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Website / app (optional)'**
+  String get sourcePlatform;
+
+  /// No description provided for @sourceAgentName.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent\'s name'**
+  String get sourceAgentName;
+
+  /// No description provided for @sourceAgentPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent\'s mobile (optional)'**
+  String get sourceAgentPhone;
+
+  /// No description provided for @sourceAgentCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent\'s code (optional)'**
+  String get sourceAgentCode;
+
+  /// No description provided for @sourceOnlineWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Online · {platform}'**
+  String sourceOnlineWith(String platform);
+
+  /// No description provided for @sourceAgentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent: {name}'**
+  String sourceAgentLabel(String name);
+
+  /// No description provided for @sourceUnknownCode.
+  ///
+  /// In en, this message translates to:
+  /// **'A deleted code'**
+  String get sourceUnknownCode;
+
+  /// No description provided for @policyDetailsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit policy'**
+  String get policyDetailsEdit;
+
+  /// No description provided for @policyDetailsPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get policyDetailsPeople;
+
+  /// No description provided for @policyDetailsProposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposer'**
+  String get policyDetailsProposer;
+
+  /// No description provided for @policyDetailsInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Insured'**
+  String get policyDetailsInsured;
+
+  /// No description provided for @policyDetailsPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get policyDetailsPremium;
+
+  /// No description provided for @policyDetailsPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get policyDetailsPayment;
+
+  /// No description provided for @policyDetailsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get policyDetailsStart;
+
+  /// No description provided for @policyDetailsTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy term'**
+  String get policyDetailsTerm;
+
+  /// No description provided for @policyDetailsPpt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pays premiums for'**
+  String get policyDetailsPpt;
+
+  /// No description provided for @policyDetailsMaturityDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity date'**
+  String get policyDetailsMaturityDate;
+
+  /// No description provided for @policyDetailsMaturityGuaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity (guaranteed)'**
+  String get policyDetailsMaturityGuaranteed;
+
+  /// No description provided for @policyDetailsMaturityAt4.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity at 4% (not guaranteed)'**
+  String get policyDetailsMaturityAt4;
+
+  /// No description provided for @policyDetailsMaturityAt8.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity at 8% (not guaranteed)'**
+  String get policyDetailsMaturityAt8;
+
+  /// No description provided for @policyDetailsPension.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension'**
+  String get policyDetailsPension;
+
+  /// No description provided for @policyDetailsPensionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Pension starts'**
+  String get policyDetailsPensionStart;
+
+  /// No description provided for @policyDetailsKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan kind'**
+  String get policyDetailsKind;
+
+  /// No description provided for @policyDetailsBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefits'**
+  String get policyDetailsBenefits;
+
+  /// No description provided for @policyDetailsPayoutOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout on {date}'**
+  String policyDetailsPayoutOn(String date);
+
+  /// No description provided for @policyDetailsSumAssured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum assured'**
+  String get policyDetailsSumAssured;
+
+  /// No description provided for @policyDetailsPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get policyDetailsPlan;
+
+  /// No description provided for @clientPoliciesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies'**
+  String get clientPoliciesTitle;
+
+  /// No description provided for @clientPoliciesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No policies yet.'**
+  String get clientPoliciesEmpty;
+
+  /// No description provided for @clientAddPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add policy'**
+  String get clientAddPolicy;
+
+  /// No description provided for @statusAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto (in force / grace / lapsed)'**
+  String get statusAuto;
+
+  /// No description provided for @statusInGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'In grace'**
+  String get statusInGrace;
+
+  /// No description provided for @policyFormPaidUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums paid up to (optional)'**
+  String get policyFormPaidUpTo;
+
+  /// No description provided for @policyFormPaidUpToHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty = paid every premium so far'**
+  String get policyFormPaidUpToHint;
+
+  /// No description provided for @bannerNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next premium due on {date}'**
+  String bannerNextDue(String date);
+
+  /// No description provided for @bannerNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No premium due'**
+  String get bannerNothingDue;
+
+  /// No description provided for @bannerInGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium of {date} unpaid · {days, plural, =0{last day of grace} =1{1 day of grace left} other{{days} days of grace left}}'**
+  String bannerInGrace(String date, int days);
+
+  /// No description provided for @bannerLapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium of {date} not paid; grace ended {end}'**
+  String bannerLapsed(String date, String end);
+
+  /// No description provided for @bannerMatured.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy has matured'**
+  String get bannerMatured;
+
+  /// No description provided for @bannerClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by you; no premiums tracked'**
+  String get bannerClosed;
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get markPaid;
+
+  /// No description provided for @remindWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get remindWhatsApp;
+
+  /// No description provided for @markPaidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium paid'**
+  String get markPaidTitle;
+
+  /// No description provided for @markPaidFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For the premium due on {date}'**
+  String markPaidFor(String date);
+
+  /// No description provided for @markPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on *'**
+  String get markPaidOn;
+
+  /// No description provided for @markPaidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹) *'**
+  String get markPaidAmount;
+
+  /// No description provided for @markPaidMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it paid?'**
+  String get markPaidMethod;
+
+  /// No description provided for @methodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get methodCash;
+
+  /// No description provided for @methodCheque.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheque'**
+  String get methodCheque;
+
+  /// No description provided for @methodOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online / UPI'**
+  String get methodOnline;
+
+  /// No description provided for @methodAutoDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-debit'**
+  String get methodAutoDebit;
+
+  /// No description provided for @markPaidReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt number (optional)'**
+  String get markPaidReceipt;
+
+  /// No description provided for @markPaidDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium recorded ✓  Next due {date}'**
+  String markPaidDone(String date);
+
+  /// No description provided for @markPaidDoneNoMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium recorded ✓  All premiums paid!'**
+  String get markPaidDoneNoMore;
+
+  /// No description provided for @paymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsTitle;
+
+  /// No description provided for @paymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments recorded yet.'**
+  String get paymentsEmpty;
+
+  /// No description provided for @paymentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {due} · paid {paid} · {method}'**
+  String paymentDetails(String due, String paid, String method);
+
+  /// No description provided for @paymentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this payment'**
+  String get paymentRemove;
+
+  /// No description provided for @paymentRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this payment?'**
+  String get paymentRemoveTitle;
+
+  /// No description provided for @paymentRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The premium due on {date} will show as unpaid again.'**
+  String paymentRemoveMessage(String date);
+
+  /// No description provided for @duesOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue · in grace'**
+  String get duesOverdue;
+
+  /// No description provided for @duesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get duesToday;
+
+  /// No description provided for @duesThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get duesThisWeek;
+
+  /// No description provided for @duesThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get duesThisMonth;
+
+  /// No description provided for @duesLapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapsed · needs revival'**
+  String get duesLapsed;
+
+  /// No description provided for @duesToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'To collect in the next 30 days'**
+  String get duesToCollect;
+
+  /// No description provided for @duesAllClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All clear! 🎉'**
+  String get duesAllClearTitle;
+
+  /// No description provided for @duesAllClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No premiums are due in the next 30 days.'**
+  String get duesAllClearMessage;
+
+  /// No description provided for @duesInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String duesInDays(int days);
+
+  /// No description provided for @duesGraceLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Last day of grace!} =1{1 day of grace left} other{{days} days of grace left}}'**
+  String duesGraceLeft(int days);
+
+  /// No description provided for @duesWasDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {date}'**
+  String duesWasDue(String date);
+
+  /// No description provided for @reminderLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the reminder in'**
+  String get reminderLanguageTitle;
+
+  /// No description provided for @reminderEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get reminderEnglish;
+
+  /// No description provided for @reminderHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'हिंदी (Hindi)'**
+  String get reminderHindi;
+
+  /// No description provided for @reminderDueEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste {name} ji, your {company} policy {number} premium of {amount} is due on {date}. Please pay on time to keep your policy active. Thank you.'**
+  String reminderDueEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @reminderOverdueEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste {name} ji, your {company} policy {number} premium of {amount} was due on {date}. Please pay by {graceEnd} (last day of the grace period) to keep your policy active. Thank you.'**
+  String reminderOverdueEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+    String graceEnd,
+  );
+
+  /// No description provided for @reminderLapsedEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste {name} ji, your {company} policy {number} has lapsed because the premium of {amount} due on {date} was not paid. Please contact me to revive it. Thank you.'**
+  String reminderLapsedEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @reminderDueHi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते {name} जी, आपकी {company} पॉलिसी {number} का {amount} प्रीमियम {date} को देय है। पॉलिसी चालू रखने के लिए कृपया समय पर भुगतान करें। धन्यवाद।'**
+  String reminderDueHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @reminderOverdueHi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते {name} जी, आपकी {company} पॉलिसी {number} का {amount} प्रीमियम {date} को देय था। पॉलिसी चालू रखने के लिए कृपया {graceEnd} (ग्रेस अवधि का अंतिम दिन) तक भुगतान करें। धन्यवाद।'**
+  String reminderOverdueHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+    String graceEnd,
+  );
+
+  /// No description provided for @reminderLapsedHi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते {name} जी, {date} को देय {amount} प्रीमियम न भरने के कारण आपकी {company} पॉलिसी {number} लैप्स हो गई है। इसे फिर से चालू करने के लिए कृपया मुझसे संपर्क करें। धन्यवाद।'**
+  String reminderLapsedHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
 
   /// No description provided for @moreMyCodes.
   ///
@@ -859,7 +2109,7 @@ abstract class AppLocalizations {
   /// No description provided for @codeFormDeleteBlocked.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 client is} other{{count} clients are}} under this code. Remove the code from them before deleting it.'**
+  /// **'{count, plural, =1{1 policy is} other{{count} policies are}} sold under this code, so it can\'t be deleted.'**
   String codeFormDeleteBlocked(int count);
 
   /// No description provided for @codeNotFound.

@@ -16,16 +16,23 @@ enum FamilyRelation {
   other,
 }
 
-/// A person the agent serves. Every client is under at least one of the
-/// agent's codes, and may belong to one family (a head plus members).
+enum Gender { male, female, other }
+
+/// A person the agent serves. They may belong to one family (a head plus
+/// members). Which codes they are under comes from their policies.
 class Client {
   const Client({
     this.id,
     required this.name,
     required this.mobile,
     required this.dateOfBirth,
-    required this.codeIds,
     required this.consentAt,
+    this.gender,
+    this.clientClass,
+    this.remarks,
+    this.fatherName,
+    this.motherName,
+    this.spouseName,
     this.email,
     this.address,
     this.city,
@@ -48,12 +55,22 @@ class Client {
   /// Calendar date as UTC midnight.
   final DateTime dateOfBirth;
 
-  /// Ids of the agent's codes this client is under (at least one).
-  final List<String> codeIds;
-
   /// When the client agreed to their details being stored (DPDP Act).
   final DateTime consentAt;
 
+  /// Required by the form; null only on clients saved before it existed.
+  final Gender? gender;
+
+  /// Id from `clientClasses` (Super, A, B, C), or null if not ranked.
+  final String? clientClass;
+
+  /// The agent's private briefing about this client. Agent-only: must never
+  /// be shown to customers.
+  final String? remarks;
+
+  final String? fatherName;
+  final String? motherName;
+  final String? spouseName;
   final String? email;
   final String? address;
   final String? city;
@@ -89,8 +106,13 @@ class Client {
       name: name,
       mobile: mobile,
       dateOfBirth: dateOfBirth,
-      codeIds: codeIds,
       consentAt: consentAt,
+      gender: gender,
+      clientClass: clientClass,
+      remarks: remarks,
+      fatherName: fatherName,
+      motherName: motherName,
+      spouseName: spouseName,
       email: email,
       address: address,
       city: city,
@@ -111,8 +133,13 @@ class Client {
       'name': name,
       'mobile': mobile,
       'dateOfBirth': toIsoDate(dateOfBirth),
-      'codeIds': codeIds,
       'consentAt': consentAt,
+      'gender': ?gender?.name,
+      'clientClass': ?clientClass,
+      'remarks': ?remarks,
+      'fatherName': ?fatherName,
+      'motherName': ?motherName,
+      'spouseName': ?spouseName,
       'email': ?email,
       'address': ?address,
       'city': ?city,
@@ -129,14 +156,20 @@ class Client {
   /// [map] must hold `consentAt` as a [DateTime] (the repository converts
   /// Firestore's Timestamp), keeping this class free of Firebase types.
   factory Client.fromMap(String id, Map<String, dynamic> map) {
+    final gender = map['gender'] as String?;
     final relation = map['relation'] as String?;
     return Client(
       id: id,
       name: map['name'] as String,
       mobile: map['mobile'] as String,
       dateOfBirth: parseIsoDate(map['dateOfBirth'] as String),
-      codeIds: List<String>.from(map['codeIds'] as List),
       consentAt: map['consentAt'] as DateTime,
+      gender: gender == null ? null : Gender.values.byName(gender),
+      clientClass: map['clientClass'] as String?,
+      remarks: map['remarks'] as String?,
+      fatherName: map['fatherName'] as String?,
+      motherName: map['motherName'] as String?,
+      spouseName: map['spouseName'] as String?,
       email: map['email'] as String?,
       address: map['address'] as String?,
       city: map['city'] as String?,

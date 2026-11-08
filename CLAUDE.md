@@ -5,7 +5,8 @@ one place for every client, every policy, across all insurers (LIC, HDFC Life, N
 Full requirements: [BInOne_Project_Brief.md](BInOne_Project_Brief.md) — read it before starting any build step.
 
 ## Status
-- Stage: **step 3 (clients & families) done** — on top of step 2 "My Codes" (agency codes at `agents/{uid}/codes`): clients at `agents/{uid}/clients` with search, code filter, call/WhatsApp, masked PAN/Aadhaar, consent, and families (members point to the head via `familyHeadId`). Anonymous auth; `firestore.rules` deployed to `binone-dev` (Firestore `(default)` in asia-south1). Verified on the owner's Samsung Galaxy A34 (Android 16) on 2026-11-07. Next: step 4 (policies).
+- Stage: **step 5 (dues, computed status, Mark paid, WhatsApp reminders) done** and verified on the owner's Samsung Galaxy A34 on 2026-11-08 — payments at `agents/{uid}/payments`, policy `paidUpTo` moves forward on each payment; status computed in `policy_status.dart`; Dues tab buckets overdue/today/week/month/lapsed; reminders in English or Hindi via `wa.me`. Built on step 4A (policies at `agents/{uid}/policies`: plan kinds, "who sold it" source pop-up, nominees, riders, payouts with pattern fill, unique policy number, inline new client) and steps 2–3 (codes at `agents/{uid}/codes`, clients at `agents/{uid}/clients`, families via `familyHeadId`). Anonymous auth; `firestore.rules` deployed to `binone-dev` (Firestore `(default)` in asia-south1). Next: **design refresh** of the older screens (Home, Clients, client page, forms, My Codes, Policies) with `AppColors` / `SectionCard` / `ToneBadge` — owner feedback: "everything looks bland, one colour, not clearly separated". Then 4B (health/motor details), 4C (totals), step 6.
+- Design system: semantic colours in `lib/core/theme/app_colors.dart` (`AppColors` + `Tone.of(context, seed)` for container/onContainer tones); sections are `SectionCard`s with a coloured icon chip; statuses are `ToneBadge` pills; success actions show a green ✓ snackbar.
 - Riverpod 3 pauses providers nobody watches, so `ref.read(someStreamProvider.future)` can wait forever — `ref.watch` a provider in `build` if an action needs its data.
 - Open items: automated tests for `firestore.rules` (Firebase emulator, needs Java 21+, run outside Claude's sandbox) before real data goes in; review the insurer list in `lib/core/config/insurers.dart` with the owner's father.
 - Test on the real phone (`flutter run -d <device-id>`), not the emulator — the dev laptop (Core i3, 8 GB RAM) is too slow for the emulator.
@@ -49,8 +50,8 @@ Reordered by the owner on 2026-11-07: **features first, login later.** Until ste
 1. ✅ Project setup, folder structure, theme, navigation
 2. ✅ Agency codes ("My Codes" — the codes a person sells under). Team & Payoffs is a separate later step (see below).
 3. ✅ Clients and families
-4. Policies (all types), each linked to the code it was sold under
-5. Due dates, renewals, overdue lists, WhatsApp reminder link
+4. Policies (all types), each linked to the code it was sold under — 4A ✅; 4B health/motor details and 4C totals pending
+5. ✅ Due dates, renewals, overdue lists, WhatsApp reminder link
 6. Commission tracking
 7. Agent dashboard with charts
 8. Phone-OTP login (replaces anonymous auth), roles, app lock (PIN / biometric, auto-logout)
@@ -91,13 +92,34 @@ Design decision: keep these apart. **Part A "My Codes"** (step 2) = codes he sel
 ## Domain model (key points)
 - **Agent** → has many **AgencyCodes** (LIC code, HDFC Life code, POSP ID, family members' codes…).
 - **Client** belongs to one agent; clients are grouped into a **Family** (head + members).
-  - Every client is linked to **one or more of the agent's AgencyCodes (required)**; the client list filters by code; a code can't be deleted while clients use it. In step 4 a policy picks its code from the client's codes (adding a policy under a new code adds that code to the client).
+  - **Adding a client asks no code** (changed 2026-11-08 at the owner's request). A client's sources (agent's codes / Online / Another agent) are **derived from their policies**, so the client list's source filter and the "sold under" chips come from policies. A code can't be deleted while **policies** use it.
   - Decided with the owner 2026-11-07: required fields are **name + mobile + date of birth** (a child without a phone gets a parent's number); address = free text + city + 6-digit PIN; a client belongs to **at most one family** (can be moved); PAN and full Aadhaar number are optional, masked in the UI, saved only with the consent tick.
+  - Added 2026-11-07: **gender required** (male/female/other; the form enforces it, rules allow it missing on older test docs); optional father's, mother's and husband/wife name; optional **client class** Super/A/B/C (one config list `lib/core/config/client_classes.dart`, mirrored in `firestore.rules`) with a list filter; optional **remarks** = the agent's private briefing, shown at the top of the client page — agent-only, never shown to customers.
   - Client documents (Aadhaar/PAN PDFs, with consent, optional) are uploaded in step 10 with policy PDFs — Cloud Storage needs the Blaze plan. Suggest agents upload UIDAI's *masked* Aadhaar.
 - **Policy** belongs to a client and is linked to the **AgencyCode** it was sold under.
+  - Decided with the owner 2026-11-07 (step 4 split: **4A** core + life details, **4B** health/motor details, **4C** totals/benefit timeline):
+    - Proposer = the client the policy is added under; the **insured** may differ — pick a client (family first) or type name + DOB + relation.
+    - **Multiple nominees**: name, relation, DOB, share % (must total 100%), appointee if a nominee is a minor.
+    - **Riders**: name + optional cover + optional premium.
+    - Life details: policy term (years), **premium pay type regular / limited / single** (+ premium-paying term for limited), maturity date (start + term), expected maturity amount, **survival benefit schedule** (date/year → amount).
+    - Health members can be people who are not clients.
+    - **Policy source** ("who sold it", asked in a pop-up when a new policy is saved): one of the agent's codes, **Online** (platform name, e.g. PolicyBazaar), or **Another agent** (name, optional phone/code). Online/other-agent policies are servicing-only — no commission in step 6.
+    - Next due date is computed from the schedule (start date + payment mode, within the premium-paying term) until step 5 records actual payments.
+    - Owner feedback 2026-11-08: types are **Life, Health, Motor, Other** (travel/home removed). Life and Health open a searchable **plan kind** picker (config `lib/features/policies/domain/plan_kinds.dart`, plus custom typed kinds): Life = savings/term/pension/ULIP/child/whole life; Health = individual/family floater/personal accident/critical illness/super top-up/senior citizen. Fields follow type + kind (term: no maturity; pension: pension amount, frequency, start date). Maturity is **either guaranteed** (one amount) **or non-guaranteed** (amounts at 4% and 8% a year, copied from the IRDAI benefit illustration; ULIPs default to non-guaranteed). **Policy number is required and unique per company.** Proposer can be changed and proposer/insured can be **created as a new client inline** (top-level route `/client/new` returns the new id). Current values (bonus/loan/surrender) are **not typed** — they'll be filled by document scanning in step 10. Automatic status (in grace / lapsed / matured) + reminders = step 5, from recorded payments.
+    - **Form fields depend on the policy type** (one map in `lib/features/policies/domain/policy_type_fields.dart`): e.g. riders/maturity/payouts only for life-type policies, no riders on health. Hidden fields are not saved.
+    - **Payouts**: pattern quick-fill (first payout after N years, then every M years, X% of sum assured). Next: a **plan list** (agent's common plans with their payout rules, verified against brochures) to auto-fill by plan. **AI (Claude API) is for reading uploaded policy documents in step 10** — only via a server function (API key never in the app; needs Blaze), with the agent reviewing before save. Don't use AI to "look up" payout figures.
+    - Life extras: bonus accrued, loan taken, surrender value, with a "values as on" date (agent enters from statements).
+    - Policy screens are top-level routes (`/policy/...`) pushed over the tab shell, so they open the same way from Clients and Policies.
   - Common fields + type-specific fields for **life/endowment/ULIP**, **health**, **motor** (see brief §5.2). Model type-specific fields so new types can be added cleanly.
   - Status: in force / lapsed / paid-up / matured / surrendered / claimed.
   - Payment mode: yearly / half-yearly / quarterly / monthly → drives next due date and grace period.
+- **Step 5 decisions (owner, 2026-11-08):**
+  - Grace days: **30** for yearly / half-yearly / quarterly and health renewals, **15** for monthly, **0** for motor (keep in config, not literals).
+  - Status is **computed**: in force → in grace (due date passed, within grace) → lapsed (grace over, unpaid) → matured (maturity date reached). **Paid-up / surrendered / claimed** stay manual overrides; the form's status becomes Auto / Paid-up / Surrendered / Claimed.
+  - New/old policies ask **"Premiums paid up to"** (pre-filled with the latest due date ≤ today); later dues are tracked from there.
+  - "Mark paid" records **paid date, amount, how paid** (cash / cheque / online / auto-debit) and an optional receipt number; payments are kept as history (step 6 commissions build on them).
+  - Dues tab: overdue/in grace, today, this week, this month, lapsed; each row has **WhatsApp** and **Mark paid**.
+  - WhatsApp reminder: pre-filled `wa.me` message in **English or Hindi, the agent picks** each time.
 - **PremiumPayment** records each premium; **Commission** stores expected vs received per payment and flags mismatches.
 - **Customer user** is linked to a Client record via invite (SMS/WhatsApp link) + phone OTP.
 

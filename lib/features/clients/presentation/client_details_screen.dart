@@ -3,17 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/config/client_classes.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/contact_links.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/error_state.dart';
-import '../../codes/data/codes_repository.dart';
-import '../../codes/presentation/code_labels.dart';
+import '../../policies/presentation/client_policies_card.dart';
 import '../data/clients_repository.dart';
 import '../domain/client.dart';
 import '../domain/client_rules.dart';
+import 'client_labels.dart';
 import 'family_section.dart';
 
 class ClientDetailsScreen extends ConsumerWidget {
@@ -57,9 +58,14 @@ class ClientDetailsScreen extends ConsumerWidget {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              // The agent's briefing comes first, so it's read before a call.
+              if (client.remarks != null) ...[
+                _RemarksCard(remarks: client.remarks!),
+                const SizedBox(height: 16),
+              ],
               _Header(client: client),
               const SizedBox(height: 16),
-              _CodesCard(client: client),
+              ClientPoliciesCard(clientId: clientId),
               const SizedBox(height: 16),
               _DetailsCard(client: client),
               const SizedBox(height: 16),
@@ -94,14 +100,29 @@ class _Header extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final age = ageOn(client.dateOfBirth, todayInIndia());
+    final clientClass = clientClassById(client.clientClass);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(formatMobile(client.mobile), style: theme.textTheme.titleMedium),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                formatMobile(client.mobile),
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            if (clientClass != null)
+              Chip(label: Text(l10n.clientClassLabel(clientClass.name))),
+          ],
+        ),
         const SizedBox(height: 4),
         Text(
-          l10n.clientDetailsAge(age, formatDate(client.dateOfBirth)),
+          [
+            ?client.gender?.label(l10n),
+            l10n.clientDetailsAge(age, formatDate(client.dateOfBirth)),
+          ].join(' · '),
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -127,31 +148,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _CodesCard extends ConsumerWidget {
-  const _CodesCard({required this.client});
-
-  final Client client;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final codes = ref.watch(codesProvider).value ?? const [];
-
-    return _SectionCard(
-      title: l10n.clientDetailsCodes,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 4,
-        children: [
-          for (final code in codes)
-            if (client.codeIds.contains(code.id))
-              Chip(label: Text(code.shortLabel(l10n))),
-        ],
-      ),
-    );
-  }
-}
-
 class _DetailsCard extends StatelessWidget {
   const _DetailsCard({required this.client});
 
@@ -167,6 +163,12 @@ class _DetailsCard extends StatelessWidget {
     ].whereType<String>().join(', ');
 
     final rows = <(String, String)>[
+      if (client.fatherName != null)
+        (l10n.clientFormFatherName, client.fatherName!),
+      if (client.motherName != null)
+        (l10n.clientFormMotherName, client.motherName!),
+      if (client.spouseName != null)
+        (l10n.clientFormSpouseName, client.spouseName!),
       if (client.email != null) (l10n.clientFormEmail, client.email!),
       if (address.isNotEmpty) (l10n.clientFormAddress, address),
       if (client.occupation != null)
@@ -195,6 +197,41 @@ class _DetailsCard extends StatelessWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The agent's private briefing, highlighted at the top of the page.
+class _RemarksCard extends StatelessWidget {
+  const _RemarksCard({required this.remarks});
+
+  final String remarks;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      color: colors.tertiaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              Icons.sticky_note_2_outlined,
+              color: colors.onTertiaryContainer,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                remarks,
+                style: TextStyle(color: colors.onTertiaryContainer),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

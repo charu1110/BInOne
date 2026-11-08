@@ -62,12 +62,7 @@ void main() {
   group('searchClients', () {
     final clients = [
       sampleClient('1', 'Ravi Test', mobile: '+919811111111'),
-      sampleClient(
-        '2',
-        'asha test',
-        mobile: '+919822222222',
-        codeIds: ['code-hdfc'],
-      ),
+      sampleClient('2', 'asha test', mobile: '+919822222222'),
       sampleClient('3', 'Mohan Sample', mobile: '+919833333333'),
     ];
 
@@ -93,19 +88,25 @@ void main() {
       expect(searchClients(clients, query: '98'), isEmpty);
     });
 
-    test('filters by code', () {
-      expect(names(searchClients(clients, codeId: 'code-hdfc')), ['asha test']);
+    test('keeps only the given client ids (e.g. online customers)', () {
+      expect(names(searchClients(clients, onlyIds: {'2'})), ['asha test']);
     });
-  });
 
-  test('countClientsUsingCode', () {
-    final clients = [
-      sampleClient('1', 'A', codeIds: ['code-lic', 'code-hdfc']),
-      sampleClient('2', 'B', codeIds: ['code-lic']),
-    ];
-    expect(countClientsUsingCode(clients, 'code-lic'), 2);
-    expect(countClientsUsingCode(clients, 'code-hdfc'), 1);
-    expect(countClientsUsingCode(clients, 'other'), 0);
+    test('filters by client class, together with the search text', () {
+      final ranked = [
+        sampleClient('1', 'Ravi Test', clientClass: 'super'),
+        sampleClient('2', 'Rani Test', clientClass: 'a'),
+        sampleClient('3', 'Raju Sample', clientClass: 'super'),
+      ];
+      expect(names(searchClients(ranked, clientClass: 'super')), [
+        'Raju Sample',
+        'Ravi Test',
+      ]);
+      expect(
+        names(searchClients(ranked, clientClass: 'super', query: 'test')),
+        ['Ravi Test'],
+      );
+    });
   });
 
   test('formatMobile and contact links', () {
@@ -126,9 +127,13 @@ void main() {
         relation: FamilyRelation.son,
         pan: 'ABCDE1234F',
         aadhaar: '234567890123',
+        clientClass: 'super',
+        remarks: 'Prefers evening calls',
       );
 
       final copy = Client.fromMap('x', client.toMap());
+      expect(copy.gender, Gender.male);
+      expect(copy.remarks, 'Prefers evening calls');
 
       expect(copy.toMap(), client.toMap());
       expect(client.toMap()['dateOfBirth'], '1980-08-15');
@@ -140,9 +145,14 @@ void main() {
         'name',
         'mobile',
         'dateOfBirth',
-        'codeIds',
         'consentAt',
+        'gender',
       ]);
+    });
+
+    test('reads older clients saved without a gender', () {
+      final map = sampleClient('x', 'Ravi Test').toMap()..remove('gender');
+      expect(Client.fromMap('x', map).gender, isNull);
     });
 
     test('copyWith keeps the family link', () {

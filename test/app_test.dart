@@ -35,9 +35,9 @@ void main() {
     await pumpApp(tester);
 
     final tabs = {
-      'Clients': 'Add a code first',
+      'Clients': 'No clients yet',
       'Policies': 'No policies yet',
-      'Dues': 'Nothing due',
+      'Dues': 'All clear! 🎉',
       'More': 'My codes',
       'Home': 'Start with your codes',
     };

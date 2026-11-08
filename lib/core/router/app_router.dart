@@ -11,6 +11,8 @@ import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/dues/dues_screen.dart';
 import '../../features/more/more_screen.dart';
 import '../../features/policies/policies_screen.dart';
+import '../../features/policies/presentation/policy_details_screen.dart';
+import '../../features/policies/presentation/policy_form_screen.dart';
 import '../../features/shell/agent_shell.dart';
 
 abstract final class AppRoutes {
@@ -21,6 +23,15 @@ abstract final class AppRoutes {
       '/clients/add?familyHead=$headId';
   static String clientDetails(String clientId) => '/clients/$clientId';
   static String clientEdit(String clientId) => '/clients/$clientId/edit';
+
+  /// Pushed over any screen; pops with the new client's id.
+  static const clientNewForResult = '/client/new';
+
+  // Policy screens sit outside the tabs (pushed over them), so they open the
+  // same way from a client's page and from the Policies tab.
+  static String policyAdd(String clientId) => '/policy/add?client=$clientId';
+  static String policyDetails(String policyId) => '/policy/$policyId';
+  static String policyEdit(String policyId) => '/policy/$policyId/edit';
   static const policies = '/policies';
   static const dues = '/dues';
   static const more = '/more';
@@ -35,6 +46,29 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.dashboard,
     routes: [
+      // Adds a client from inside another form and returns their id.
+      GoRoute(
+        path: AppRoutes.clientNewForResult,
+        builder: (context, state) => const ClientFormScreen(returnNewId: true),
+      ),
+      // 'add' must come before ':policyId' so it isn't read as an id.
+      GoRoute(
+        path: '/policy/add',
+        builder: (context, state) =>
+            PolicyFormScreen(clientId: state.uri.queryParameters['client']),
+      ),
+      GoRoute(
+        path: '/policy/:policyId',
+        builder: (context, state) =>
+            PolicyDetailsScreen(policyId: state.pathParameters['policyId']!),
+        routes: [
+          GoRoute(
+            path: 'edit',
+            builder: (context, state) =>
+                PolicyFormScreen(policyId: state.pathParameters['policyId']),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AgentShell(navigationShell: navigationShell),

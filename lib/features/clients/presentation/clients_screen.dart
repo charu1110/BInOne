@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/client_classes.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
@@ -10,6 +11,9 @@ import '../../../shared/widgets/error_state.dart';
 import '../../codes/data/codes_repository.dart';
 import '../../codes/domain/agency_code.dart';
 import '../../codes/presentation/code_labels.dart';
+import '../../policies/data/policies_repository.dart';
+import '../../policies/domain/policy.dart';
+import '../../policies/domain/policy_rules.dart';
 import '../data/clients_repository.dart';
 import '../domain/client.dart';
 import '../domain/client_rules.dart';
@@ -23,25 +27,18 @@ class ClientsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final codes = ref.watch(codesProvider);
     final clients = ref.watch(clientsProvider);
+    final policies = ref.watch(policiesProvider);
     final hasClients = clients.value?.isNotEmpty ?? false;
 
     Widget body;
-    if (codes.isLoading || clients.isLoading) {
+    if (codes.isLoading || clients.isLoading || policies.isLoading) {
       body = const Center(child: CircularProgressIndicator());
-    } else if (codes.hasError || clients.hasError) {
+    } else if (codes.hasError || clients.hasError || policies.hasError) {
       body = ErrorState(
         onRetry: () => ref
           ..invalidate(codesProvider)
-          ..invalidate(clientsProvider),
-      );
-    } else if (codes.requireValue.isEmpty) {
-      // Every client must sit under a code, so codes come first.
-      body = EmptyState(
-        icon: Icons.badge_outlined,
-        title: l10n.clientsNeedCodeTitle,
-        message: l10n.clientsNeedCodeMessage,
-        actionLabel: l10n.codesAdd,
-        onAction: () => context.go(AppRoutes.codesAdd),
+          ..invalidate(clientsProvider)
+          ..invalidate(policiesProvider),
       );
     } else if (!hasClients) {
       body = EmptyState(
@@ -55,6 +52,7 @@ class ClientsScreen extends ConsumerWidget {
       body = _ClientsList(
         clients: clients.requireValue,
         codes: codes.requireValue,
+        policies: policies.requireValue,
       );
     }
 
@@ -73,10 +71,17 @@ class ClientsScreen extends ConsumerWidget {
 }
 
 class _ClientsList extends StatefulWidget {
-  const _ClientsList({required this.clients, required this.codes});
+  const _ClientsList({
+    required this.clients,
+    required this.codes,
+    required this.policies,
+  });
 
   final List<Client> clients;
   final List<AgencyCode> codes;
+
+  /// A client's sources (codes / online / other agent) come from these.
+  final List<Policy> policies;
 
   @override
   State<_ClientsList> createState() => _ClientsListState();
@@ -84,14 +89,38 @@ class _ClientsList extends StatefulWidget {
 
 class _ClientsListState extends State<_ClientsList> {
   String _query = '';
-  String? _codeId;
+
+  /// `code:<id>`, `online` or `otherAgent`; null for all sources.
+  String? _source;
+  String? _clientClass;
+
+  /// Clients with a policy from the selected source, or null for everyone.
+  Set<String>? _clientIdsFor(String? source) {
+    if (source == null) return null;
+    return source.startsWith('code:')
+        ? clientIdsWithSource(widget.policies, codeId: source.substring(5))
+        : clientIdsWithSource(
+            widget.policies,
+            kind: SourceKind.values.byName(source),
+          );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final sources = {
+      for (final code in widget.codes) 'code:${code.id}': code.shortLabel(l10n),
+      SourceKind.online.name: l10n.sourceOnline,
+      SourceKind.otherAgent.name: l10n.sourceOtherAgent,
+    };
     // A deleted code can't stay selected as a filter.
-    final codeId = widget.codes.any((c) => c.id == _codeId) ? _codeId : null;
-    final shown = searchClients(widget.clients, query: _query, codeId: codeId);
+    final source = sources.containsKey(_source) ? _source : null;
+    final shown = searchClients(
+      widget.clients,
+      query: _query,
+      clientClass: _clientClass,
+      onlyIds: _clientIdsFor(source),
+    );
 
     return Column(
       children: [
@@ -104,28 +133,18 @@ class _ClientsListState extends State<_ClientsList> {
             onChanged: (value) => setState(() => _query = value),
           ),
         ),
-        if (widget.codes.length > 1)
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Row(
-              children: [
-                ChoiceChip(
-                  label: Text(l10n.clientsAllCodes),
-                  selected: codeId == null,
-                  onSelected: (_) => setState(() => _codeId = null),
-                ),
-                for (final code in widget.codes) ...[
-                  const SizedBox(width: 8),
-                  ChoiceChip(
-                    label: Text(code.shortLabel(l10n)),
-                    selected: codeId == code.id,
-                    onSelected: (_) => setState(() => _codeId = code.id),
-                  ),
-                ],
-              ],
-            ),
-          ),
+        _FilterRow(
+          allLabel: l10n.clientsAllClasses,
+          options: {for (final c in clientClasses) c.id: c.name},
+          selected: _clientClass,
+          onSelected: (id) => setState(() => _clientClass = id),
+        ),
+        _FilterRow(
+          allLabel: l10n.clientsAllCodes,
+          options: sources,
+          selected: source,
+          onSelected: (key) => setState(() => _source = key),
+        ),
         Expanded(
           child: shown.isEmpty
               ? Center(child: Text(l10n.clientsNoMatch))
@@ -142,6 +161,48 @@ class _ClientsListState extends State<_ClientsList> {
   }
 }
 
+/// A sideways-scrolling row of chips: "All …" plus one chip per option.
+class _FilterRow extends StatelessWidget {
+  const _FilterRow({
+    required this.allLabel,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String allLabel;
+
+  /// id → label.
+  final Map<String, String> options;
+  final String? selected;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          ChoiceChip(
+            label: Text(allLabel),
+            selected: selected == null,
+            onSelected: (_) => onSelected(null),
+          ),
+          for (final MapEntry(key: id, value: label) in options.entries) ...[
+            const SizedBox(width: 8),
+            ChoiceChip(
+              label: Text(label),
+              selected: selected == id,
+              onSelected: (_) => onSelected(id),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 class _ClientTile extends StatelessWidget {
   const _ClientTile({required this.client, required this.all});
 
@@ -152,9 +213,11 @@ class _ClientTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final family = familyOf(client, all);
+    final clientClass = clientClassById(client.clientClass);
 
     return ListTile(
       leading: CircleAvatar(child: Text(client.name.characters.first)),
+      trailing: clientClass == null ? null : Text(clientClass.name),
       title: Text(client.name),
       subtitle: Text(
         [

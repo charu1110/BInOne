@@ -74,23 +74,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add your first client. Their family and policies will show together.';
 
   @override
-  String get clientsNeedCodeTitle => 'Add a code first';
-
-  @override
-  String get clientsNeedCodeMessage =>
-      'Every client is linked to a code you sell under. Add your codes, then come back to add clients.';
-
-  @override
   String get clientsAdd => 'Add client';
 
   @override
   String get clientsSearch => 'Search name or mobile';
 
   @override
-  String get clientsAllCodes => 'All codes';
+  String get clientsAllCodes => 'All sources';
+
+  @override
+  String get clientsAllClasses => 'All classes';
+
+  @override
+  String clientClassLabel(String name) {
+    return 'Class $name';
+  }
 
   @override
   String get clientsNoMatch => 'No clients match your search.';
+
+  @override
+  String get sourceOnline => 'Online';
+
+  @override
+  String get sourceOtherAgent => 'Another agent';
 
   @override
   String clientFamilyOf(String name) {
@@ -125,12 +132,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientFormDobPick => 'Pick from calendar';
 
   @override
-  String get clientFormCodes => 'Codes this client is under';
-
-  @override
-  String get clientFormCodesRequired => 'Choose at least one code';
-
-  @override
   String clientFormJoiningFamily(String name) {
     return 'Joining the family of $name';
   }
@@ -139,6 +140,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String clientFormRelation(String name) {
     return 'Relation to $name';
   }
+
+  @override
+  String get clientFormGender => 'Gender';
+
+  @override
+  String get clientFormGenderRequired => 'Choose a gender';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get genderOther => 'Other';
+
+  @override
+  String get clientFormClass => 'Client class (optional)';
+
+  @override
+  String get clientFormRemarks => 'Remarks (only you can see these)';
+
+  @override
+  String get clientFormRemarksHint =>
+      'e.g. Prefers calls after 6 pm; planning child\'s education policy';
+
+  @override
+  String get clientFormFatherName => 'Father\'s name';
+
+  @override
+  String get clientFormMotherName => 'Mother\'s name';
+
+  @override
+  String get clientFormSpouseName => 'Husband/Wife\'s name';
 
   @override
   String get clientFormMoreDetails => 'More details (optional)';
@@ -212,6 +247,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String clientFormDeleteHasPolicies(String name) {
+    return '$name has policies. Delete those policies before deleting the client.';
+  }
+
+  @override
   String get clientNotFound => 'This client no longer exists.';
 
   @override
@@ -228,9 +268,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String clientDetailsAge(int age, String date) {
     return 'Age $age · Born $date';
   }
-
-  @override
-  String get clientDetailsCodes => 'Codes';
 
   @override
   String get clientDetailsDetails => 'Details';
@@ -322,14 +359,715 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get policiesEmptyMessage =>
-      'Policies from every insurance company will appear here in one list.';
+      'Open a client and tap \"Add policy\". Policies from every company will appear here in one list.';
 
   @override
-  String get duesEmptyTitle => 'Nothing due';
+  String get policiesGoToClients => 'Go to clients';
 
   @override
-  String get duesEmptyMessage =>
-      'Upcoming premium dues and renewals will appear here.';
+  String get policiesSearch => 'Search policy no., client or company';
+
+  @override
+  String get policiesAllTypes => 'All types';
+
+  @override
+  String get policiesNoMatch => 'No policies match your search.';
+
+  @override
+  String policyTileTitle(String company, String number) {
+    return '$company · $number';
+  }
+
+  @override
+  String policyNextDue(String date) {
+    return 'Next due $date';
+  }
+
+  @override
+  String policyPremiumEvery(String amount, String mode) {
+    return '$amount $mode';
+  }
+
+  @override
+  String policyYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get policyTypeLife => 'Life';
+
+  @override
+  String get policyTypeHealth => 'Health';
+
+  @override
+  String get policyTypeMotor => 'Motor';
+
+  @override
+  String get policyTypeOther => 'Other';
+
+  @override
+  String get payTypeRegular => 'Regular pay';
+
+  @override
+  String get payTypeLimited => 'Limited pay';
+
+  @override
+  String get payTypeSingle => 'Single pay';
+
+  @override
+  String get modeYearly => 'Yearly';
+
+  @override
+  String get modeHalfYearly => 'Half-yearly';
+
+  @override
+  String get modeQuarterly => 'Quarterly';
+
+  @override
+  String get modeMonthly => 'Monthly';
+
+  @override
+  String get statusInForce => 'In force';
+
+  @override
+  String get statusLapsed => 'Lapsed';
+
+  @override
+  String get statusPaidUp => 'Paid-up';
+
+  @override
+  String get statusMatured => 'Matured';
+
+  @override
+  String get statusSurrendered => 'Surrendered';
+
+  @override
+  String get statusClaimed => 'Claimed';
+
+  @override
+  String get policyFormAddTitle => 'Add policy';
+
+  @override
+  String get policyFormEditTitle => 'Edit policy';
+
+  @override
+  String policyFormProposer(String name) {
+    return 'Proposer (pays the premium): $name';
+  }
+
+  @override
+  String get policyFormNumber => 'Policy number *';
+
+  @override
+  String get policyFormPlan => 'Plan name / number (optional)';
+
+  @override
+  String get policyFormType => 'Policy type';
+
+  @override
+  String get policyFormInsured => 'Insured person';
+
+  @override
+  String get policyFormInsuredSame => 'Same as proposer';
+
+  @override
+  String get policyFormInsuredOther => 'Someone else';
+
+  @override
+  String get policyFormInsuredPick => 'Insured person *';
+
+  @override
+  String get policyFormStartDate => 'Start date (DOC) *';
+
+  @override
+  String get policyFormSumAssured => 'Sum assured (₹, optional)';
+
+  @override
+  String get policyFormSumInsured => 'Sum insured (₹, optional)';
+
+  @override
+  String get policyFormCurrentValues => 'Current values (from statement)';
+
+  @override
+  String get policyFormBonus => 'Bonus accrued (₹)';
+
+  @override
+  String get policyFormLoan => 'Loan taken (₹)';
+
+  @override
+  String get policyFormSurrenderValue => 'Surrender value (₹)';
+
+  @override
+  String get payoutPatternButton => 'Fill by pattern';
+
+  @override
+  String get payoutPatternTitle => 'Fill payouts by pattern';
+
+  @override
+  String get payoutPatternHelp =>
+      'For example: after 5 years, then every 5 years, 15% of sum assured. You can still edit each payout afterwards.';
+
+  @override
+  String get payoutPatternFirst => 'First payout after (years)';
+
+  @override
+  String get payoutPatternEvery => 'Then every (years)';
+
+  @override
+  String get payoutPatternPercent => '% of sum assured each time';
+
+  @override
+  String get payoutPatternNeeds =>
+      'Enter the start date, policy term and sum assured first.';
+
+  @override
+  String get policyDetailsSumInsured => 'Sum insured';
+
+  @override
+  String get policyDetailsValuesAsOn => 'Values as on';
+
+  @override
+  String get policyFormPremium => 'Premium per instalment (₹) *';
+
+  @override
+  String get policyFormPremiumSingle => 'Single premium (₹) *';
+
+  @override
+  String get policyFormAmountInvalid => 'Enter an amount like 25000 or 4962.50';
+
+  @override
+  String get policyFormPayType => 'Premium payment';
+
+  @override
+  String get policyFormMode => 'Pays every';
+
+  @override
+  String get policyFormModeRequired => 'Choose how often premiums are paid';
+
+  @override
+  String get policyFormPpt => 'Premium paying term (years) *';
+
+  @override
+  String get policyFormTerm => 'Policy term (years)';
+
+  @override
+  String get policyFormYearsInvalid => 'Enter years from 1 to 100';
+
+  @override
+  String get policyFormPptTooLong => 'Can\'t be longer than the policy term';
+
+  @override
+  String get policyFormMaturityType => 'Maturity amount';
+
+  @override
+  String get maturityGuaranteed => 'Guaranteed';
+
+  @override
+  String get maturityNonGuaranteed => 'Non-guaranteed';
+
+  @override
+  String get policyFormMaturityGuaranteed =>
+      'Guaranteed maturity amount (₹, optional)';
+
+  @override
+  String get policyFormMaturityAt4 => 'At 4% a year (₹, from the illustration)';
+
+  @override
+  String get policyFormMaturityAt8 => 'At 8% a year (₹, from the illustration)';
+
+  @override
+  String get policyFormPensionAmount => 'Pension amount (₹, optional)';
+
+  @override
+  String get policyFormPensionFrequency => 'Pension paid every';
+
+  @override
+  String get policyFormPensionStart => 'Pension starts on (optional)';
+
+  @override
+  String get policyFormCompany => 'Company *';
+
+  @override
+  String get policyFormKind => 'Plan kind *';
+
+  @override
+  String get policyFormKindRequired => 'Choose the plan kind';
+
+  @override
+  String get policyFormKindSearch => 'Search or type a plan kind';
+
+  @override
+  String get policyFormProposerLabel => 'Proposer (pays the premium) *';
+
+  @override
+  String get policyFormChooseClient => 'Choose a client';
+
+  @override
+  String get policyFormRequiredHint => 'Fields marked * are required.';
+
+  @override
+  String policyFormDuplicateNumber(String company) {
+    return 'This policy number already exists for $company.';
+  }
+
+  @override
+  String get clientPickerSearch => 'Search clients';
+
+  @override
+  String get clientPickerAddNew => 'Add new client';
+
+  @override
+  String policyFormMaturesOn(String date) {
+    return 'Matures on $date';
+  }
+
+  @override
+  String get policyFormBenefits => 'Survival benefits (money-back payouts)';
+
+  @override
+  String get policyFormAddBenefit => 'Add payout';
+
+  @override
+  String get benefitDate => 'Payout date';
+
+  @override
+  String get benefitAmount => 'Amount (₹)';
+
+  @override
+  String get policyFormNominees => 'Nominees';
+
+  @override
+  String get policyFormAddNominee => 'Add nominee';
+
+  @override
+  String get nomineeName => 'Nominee\'s name';
+
+  @override
+  String get nomineeRelation => 'Relation to insured (optional)';
+
+  @override
+  String get nomineeDob => 'Nominee\'s date of birth (optional)';
+
+  @override
+  String get nomineeShare => 'Share (%)';
+
+  @override
+  String get nomineeShareInvalid => 'Enter a share from 1 to 100';
+
+  @override
+  String get nomineeAppointee => 'Appointee\'s name (nominee is under 18)';
+
+  @override
+  String nomineeSharesInvalid(int total) {
+    return 'Nominee shares add up to $total%. They must total 100%.';
+  }
+
+  @override
+  String nomineeSummary(int share) {
+    return '$share%';
+  }
+
+  @override
+  String nomineeAppointeeSummary(String name) {
+    return 'Appointee: $name';
+  }
+
+  @override
+  String get policyFormRiders => 'Riders';
+
+  @override
+  String get policyFormAddRider => 'Add rider';
+
+  @override
+  String get riderName => 'Rider name';
+
+  @override
+  String get riderCover => 'Cover (₹, optional)';
+
+  @override
+  String get riderPremium => 'Premium (₹, optional)';
+
+  @override
+  String get policyFormStatus => 'Status';
+
+  @override
+  String get policyFormNote => 'Note (optional)';
+
+  @override
+  String get policyFormSource => 'Sold by';
+
+  @override
+  String get policyFormDelete => 'Delete policy';
+
+  @override
+  String get policyFormDeleteTitle => 'Delete this policy?';
+
+  @override
+  String policyFormDeleteMessage(String company, String number) {
+    return '$company · $number will be removed.';
+  }
+
+  @override
+  String get policyNotFound => 'This policy no longer exists.';
+
+  @override
+  String get actionAdd => 'Add';
+
+  @override
+  String get actionRemove => 'Remove';
+
+  @override
+  String get sourceSheetTitle => 'Who sold this policy?';
+
+  @override
+  String get sourceSheetOnlineHint => 'PolicyBazaar, insurer\'s website…';
+
+  @override
+  String get sourceSheetAgentHint =>
+      'Policy sold by another agent; you service it';
+
+  @override
+  String get sourcePlatform => 'Website / app (optional)';
+
+  @override
+  String get sourceAgentName => 'Agent\'s name';
+
+  @override
+  String get sourceAgentPhone => 'Agent\'s mobile (optional)';
+
+  @override
+  String get sourceAgentCode => 'Agent\'s code (optional)';
+
+  @override
+  String sourceOnlineWith(String platform) {
+    return 'Online · $platform';
+  }
+
+  @override
+  String sourceAgentLabel(String name) {
+    return 'Agent: $name';
+  }
+
+  @override
+  String get sourceUnknownCode => 'A deleted code';
+
+  @override
+  String get policyDetailsEdit => 'Edit policy';
+
+  @override
+  String get policyDetailsPeople => 'People';
+
+  @override
+  String get policyDetailsProposer => 'Proposer';
+
+  @override
+  String get policyDetailsInsured => 'Insured';
+
+  @override
+  String get policyDetailsPremium => 'Premium';
+
+  @override
+  String get policyDetailsPayment => 'Payment';
+
+  @override
+  String get policyDetailsStart => 'Start date';
+
+  @override
+  String get policyDetailsTerm => 'Policy term';
+
+  @override
+  String get policyDetailsPpt => 'Pays premiums for';
+
+  @override
+  String get policyDetailsMaturityDate => 'Maturity date';
+
+  @override
+  String get policyDetailsMaturityGuaranteed => 'Maturity (guaranteed)';
+
+  @override
+  String get policyDetailsMaturityAt4 => 'Maturity at 4% (not guaranteed)';
+
+  @override
+  String get policyDetailsMaturityAt8 => 'Maturity at 8% (not guaranteed)';
+
+  @override
+  String get policyDetailsPension => 'Pension';
+
+  @override
+  String get policyDetailsPensionStart => 'Pension starts';
+
+  @override
+  String get policyDetailsKind => 'Plan kind';
+
+  @override
+  String get policyDetailsBenefits => 'Benefits';
+
+  @override
+  String policyDetailsPayoutOn(String date) {
+    return 'Payout on $date';
+  }
+
+  @override
+  String get policyDetailsSumAssured => 'Sum assured';
+
+  @override
+  String get policyDetailsPlan => 'Plan';
+
+  @override
+  String get clientPoliciesTitle => 'Policies';
+
+  @override
+  String get clientPoliciesEmpty => 'No policies yet.';
+
+  @override
+  String get clientAddPolicy => 'Add policy';
+
+  @override
+  String get statusAuto => 'Auto (in force / grace / lapsed)';
+
+  @override
+  String get statusInGrace => 'In grace';
+
+  @override
+  String get policyFormPaidUpTo => 'Premiums paid up to (optional)';
+
+  @override
+  String get policyFormPaidUpToHint => 'Empty = paid every premium so far';
+
+  @override
+  String bannerNextDue(String date) {
+    return 'Next premium due on $date';
+  }
+
+  @override
+  String get bannerNothingDue => 'No premium due';
+
+  @override
+  String bannerInGrace(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days of grace left',
+      one: '1 day of grace left',
+      zero: 'last day of grace',
+    );
+    return 'Premium of $date unpaid · $_temp0';
+  }
+
+  @override
+  String bannerLapsed(String date, String end) {
+    return 'Premium of $date not paid; grace ended $end';
+  }
+
+  @override
+  String get bannerMatured => 'This policy has matured';
+
+  @override
+  String get bannerClosed => 'Set by you; no premiums tracked';
+
+  @override
+  String get markPaid => 'Mark paid';
+
+  @override
+  String get remindWhatsApp => 'Remind';
+
+  @override
+  String get markPaidTitle => 'Premium paid';
+
+  @override
+  String markPaidFor(String date) {
+    return 'For the premium due on $date';
+  }
+
+  @override
+  String get markPaidOn => 'Paid on *';
+
+  @override
+  String get markPaidAmount => 'Amount (₹) *';
+
+  @override
+  String get markPaidMethod => 'How was it paid?';
+
+  @override
+  String get methodCash => 'Cash';
+
+  @override
+  String get methodCheque => 'Cheque';
+
+  @override
+  String get methodOnline => 'Online / UPI';
+
+  @override
+  String get methodAutoDebit => 'Auto-debit';
+
+  @override
+  String get markPaidReceipt => 'Receipt number (optional)';
+
+  @override
+  String markPaidDone(String date) {
+    return 'Premium recorded ✓  Next due $date';
+  }
+
+  @override
+  String get markPaidDoneNoMore => 'Premium recorded ✓  All premiums paid!';
+
+  @override
+  String get paymentsTitle => 'Payments';
+
+  @override
+  String get paymentsEmpty => 'No payments recorded yet.';
+
+  @override
+  String paymentDetails(String due, String paid, String method) {
+    return 'Due $due · paid $paid · $method';
+  }
+
+  @override
+  String get paymentRemove => 'Remove this payment';
+
+  @override
+  String get paymentRemoveTitle => 'Remove this payment?';
+
+  @override
+  String paymentRemoveMessage(String date) {
+    return 'The premium due on $date will show as unpaid again.';
+  }
+
+  @override
+  String get duesOverdue => 'Overdue · in grace';
+
+  @override
+  String get duesToday => 'Due today';
+
+  @override
+  String get duesThisWeek => 'This week';
+
+  @override
+  String get duesThisMonth => 'This month';
+
+  @override
+  String get duesLapsed => 'Lapsed · needs revival';
+
+  @override
+  String get duesToCollect => 'To collect in the next 30 days';
+
+  @override
+  String get duesAllClearTitle => 'All clear! 🎉';
+
+  @override
+  String get duesAllClearMessage => 'No premiums are due in the next 30 days.';
+
+  @override
+  String duesInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String duesGraceLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days of grace left',
+      one: '1 day of grace left',
+      zero: 'Last day of grace!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String duesWasDue(String date) {
+    return 'Was due $date';
+  }
+
+  @override
+  String get reminderLanguageTitle => 'Send the reminder in';
+
+  @override
+  String get reminderEnglish => 'English';
+
+  @override
+  String get reminderHindi => 'हिंदी (Hindi)';
+
+  @override
+  String reminderDueEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'Namaste $name ji, your $company policy $number premium of $amount is due on $date. Please pay on time to keep your policy active. Thank you.';
+  }
+
+  @override
+  String reminderOverdueEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+    String graceEnd,
+  ) {
+    return 'Namaste $name ji, your $company policy $number premium of $amount was due on $date. Please pay by $graceEnd (last day of the grace period) to keep your policy active. Thank you.';
+  }
+
+  @override
+  String reminderLapsedEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'Namaste $name ji, your $company policy $number has lapsed because the premium of $amount due on $date was not paid. Please contact me to revive it. Thank you.';
+  }
+
+  @override
+  String reminderDueHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'नमस्ते $name जी, आपकी $company पॉलिसी $number का $amount प्रीमियम $date को देय है। पॉलिसी चालू रखने के लिए कृपया समय पर भुगतान करें। धन्यवाद।';
+  }
+
+  @override
+  String reminderOverdueHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+    String graceEnd,
+  ) {
+    return 'नमस्ते $name जी, आपकी $company पॉलिसी $number का $amount प्रीमियम $date को देय था। पॉलिसी चालू रखने के लिए कृपया $graceEnd (ग्रेस अवधि का अंतिम दिन) तक भुगतान करें। धन्यवाद।';
+  }
+
+  @override
+  String reminderLapsedHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'नमस्ते $name जी, $date को देय $amount प्रीमियम न भरने के कारण आपकी $company पॉलिसी $number लैप्स हो गई है। इसे फिर से चालू करने के लिए कृपया मुझसे संपर्क करें। धन्यवाद।';
+  }
 
   @override
   String get moreMyCodes => 'My codes';
@@ -433,10 +1171,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count clients are',
-      one: '1 client is',
+      other: '$count policies are',
+      one: '1 policy is',
     );
-    return '$_temp0 under this code. Remove the code from them before deleting it.';
+    return '$_temp0 sold under this code, so it can\'t be deleted.';
   }
 
   @override

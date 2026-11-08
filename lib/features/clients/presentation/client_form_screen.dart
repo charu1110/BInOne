@@ -3,16 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/client_classes.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/date_form_field.dart';
 import '../../../shared/widgets/error_state.dart';
-import '../../codes/data/codes_repository.dart';
-import '../../codes/domain/agency_code.dart';
+import '../../../shared/widgets/form_helpers.dart';
 import '../../codes/domain/code_rules.dart';
-import '../../codes/presentation/code_labels.dart';
+import '../../policies/data/policies_repository.dart';
+import '../../policies/domain/policy_rules.dart';
 import '../data/clients_repository.dart';
 import '../domain/client.dart';
 import '../domain/client_rules.dart';
@@ -22,10 +23,20 @@ import 'client_labels.dart';
 /// Adds a client, edits the client with [clientId], or adds a new member
 /// to the family headed by [familyHeadId].
 class ClientFormScreen extends ConsumerWidget {
-  const ClientFormScreen({super.key, this.clientId, this.familyHeadId});
+  const ClientFormScreen({
+    super.key,
+    this.clientId,
+    this.familyHeadId,
+    this.returnNewId = false,
+  });
 
   final String? clientId;
   final String? familyHeadId;
+
+  /// Adding a client from inside another form (e.g. a policy's proposer):
+  /// saving returns the new client's id to that form instead of opening
+  /// the client's page.
+  final bool returnNewId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,23 +45,21 @@ class ClientFormScreen extends ConsumerWidget {
         ? l10n.clientFormAddTitle
         : l10n.clientFormEditTitle;
     final clients = ref.watch(clientsProvider);
-    final codes = ref.watch(codesProvider);
+    // Kept loading so delete can check for policies (Riverpod pauses
+    // providers nobody watches).
+    ref.watch(policiesProvider);
 
     Widget message(Widget body) => Scaffold(
       appBar: AppBar(title: Text(title)),
       body: body,
     );
 
-    if (clients.isLoading || codes.isLoading) {
+    if (clients.isLoading) {
       return message(const Center(child: CircularProgressIndicator()));
     }
-    if (clients.hasError || codes.hasError) {
+    if (clients.hasError) {
       return message(
-        ErrorState(
-          onRetry: () => ref
-            ..invalidate(clientsProvider)
-            ..invalidate(codesProvider),
-        ),
+        ErrorState(onRetry: () => ref..invalidate(clientsProvider)),
       );
     }
 
@@ -67,7 +76,7 @@ class ClientFormScreen extends ConsumerWidget {
       title: title,
       initial: initial,
       familyHead: find(familyHeadId),
-      codes: codes.requireValue,
+      returnNewId: returnNewId,
     );
   }
 }
@@ -76,15 +85,15 @@ class _ClientForm extends ConsumerStatefulWidget {
   const _ClientForm({
     super.key,
     required this.title,
-    required this.codes,
     this.initial,
     this.familyHead,
+    this.returnNewId = false,
   });
 
   final String title;
-  final List<AgencyCode> codes;
   final Client? initial;
   final Client? familyHead;
+  final bool returnNewId;
 
   @override
   ConsumerState<_ClientForm> createState() => _ClientFormState();
@@ -102,6 +111,10 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
   late final _dateOfBirth = TextEditingController(
     text: _initial == null ? null : formatDate(_initial.dateOfBirth),
   );
+  late final _remarks = TextEditingController(text: _initial?.remarks);
+  late final _fatherName = TextEditingController(text: _initial?.fatherName);
+  late final _motherName = TextEditingController(text: _initial?.motherName);
+  late final _spouseName = TextEditingController(text: _initial?.spouseName);
   late final _email = TextEditingController(text: _initial?.email);
   late final _address = TextEditingController(text: _initial?.address);
   late final _city = TextEditingController(text: _initial?.city);
@@ -117,16 +130,16 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
   final _pan = TextEditingController();
   final _aadhaar = TextEditingController();
 
-  late final Set<String> _codeIds = {
-    ...?_initial?.codeIds,
-    if (_initial == null) ...?widget.familyHead?.codeIds,
-    if (_initial == null && widget.codes.length == 1) widget.codes.single.id!,
-  };
   FamilyRelation? _relation;
+  late Gender? _gender = _initial?.gender;
+  late String? _clientClass = _initial?.clientClass;
   bool _consent = false;
   late bool _showMore =
       _initial != null &&
       [
+        _initial.fatherName,
+        _initial.motherName,
+        _initial.spouseName,
         _initial.email,
         _initial.address,
         _initial.city,
@@ -148,6 +161,10 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
       _name,
       _mobile,
       _dateOfBirth,
+      _remarks,
+      _fatherName,
+      _motherName,
+      _spouseName,
       _email,
       _address,
       _city,
@@ -172,12 +189,13 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
       name: _name.text.trim(),
       mobile: normalizeMobile(_mobile.text)!,
       dateOfBirth: parseIndianDate(_dateOfBirth.text)!,
-      // Keeps the order of the agent's code list.
-      codeIds: [
-        for (final code in widget.codes)
-          if (_codeIds.contains(code.id)) code.id!,
-      ],
       consentAt: _initial?.consentAt ?? DateTime.now().toUtc(),
+      gender: _gender,
+      clientClass: _clientClass,
+      remarks: cleanOptional(_remarks.text),
+      fatherName: cleanOptional(_fatherName.text),
+      motherName: cleanOptional(_motherName.text),
+      spouseName: cleanOptional(_spouseName.text),
       email: cleanOptional(_email.text),
       address: cleanOptional(_address.text),
       city: cleanOptional(_city.text),
@@ -196,18 +214,22 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (!validateAndShowFirstError(_formKey)) return;
     final client = _buildClient();
-    final opensDetails = !_isEditing && widget.familyHead == null;
+    final opensDetails =
+        !_isEditing && widget.familyHead == null && !widget.returnNewId;
 
     await _run((repository) async {
       final id = await repository.save(client);
       if (!mounted) return;
       // A brand-new client opens on their details; edits and new family
-      // members go back to the screen they came from.
-      opensDetails
-          ? context.pushReplacement(AppRoutes.clientDetails(id))
-          : context.pop();
+      // members go back to the screen they came from (with the new id, for
+      // forms that asked for it).
+      if (opensDetails) {
+        context.pushReplacement(AppRoutes.clientDetails(id));
+      } else {
+        context.pop(id);
+      }
     });
   }
 
@@ -215,11 +237,23 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
     final l10n = AppLocalizations.of(context);
     final client = _initial!;
 
-    if (!canDeleteClient(client, ref.read(clientsProvider).value ?? [])) {
+    final isFamilyHead = !canDeleteClient(
+      client,
+      ref.read(clientsProvider).value ?? [],
+    );
+    final hasPolicies = policiesOfClient(
+      ref.read(policiesProvider).value ?? [],
+      client.id!,
+    ).isNotEmpty;
+    if (isFamilyHead || hasPolicies) {
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
-          content: Text(l10n.clientFormDeleteBlocked(client.name)),
+          content: Text(
+            isFamilyHead
+                ? l10n.clientFormDeleteBlocked(client.name)
+                : l10n.clientFormDeleteHasPolicies(client.name),
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -315,265 +349,314 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
       ),
       body: Form(
         key: _formKey,
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          children: [
-            if (head != null && !_isEditing) ...[
-              Text(
-                l10n.clientFormJoiningFamily(head.name),
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              gap,
-            ],
-            TextFormField(
-              controller: _name,
-              decoration: InputDecoration(labelText: l10n.clientFormName),
-              textCapitalization: TextCapitalization.words,
-              maxLength: 100,
-              validator: _required,
-            ),
-            TextFormField(
-              controller: _mobile,
-              decoration: InputDecoration(
-                labelText: l10n.clientFormMobile,
-                prefixText: '+91 ',
-              ),
-              keyboardType: TextInputType.phone,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (head != null && !_isEditing) ...[
+                Text(
+                  l10n.clientFormJoiningFamily(head.name),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                gap,
               ],
-              validator: (value) {
-                if (_required(value) != null) return _required(value);
-                return normalizeMobile(value!) == null
-                    ? l10n.clientFormMobileInvalid
-                    : null;
-              },
-            ),
-            gap,
-            DateFormField(
-              controller: _dateOfBirth,
-              labelText: l10n.clientFormDob,
-              hintText: l10n.clientFormDobHint,
-              pickerTooltip: l10n.clientFormDobPick,
-              firstDate: DateTime(today.year - maxClientAge),
-              lastDate: DateTime(today.year, today.month, today.day),
-              validator: _validateDateOfBirth,
-            ),
-            const SizedBox(height: 24),
-            _CodesField(
-              codes: widget.codes,
-              selected: _codeIds,
-              onChanged: (codeId, selected) => setState(
-                () => selected ? _codeIds.add(codeId) : _codeIds.remove(codeId),
-              ),
-            ),
-            if (head != null && !_isEditing) ...[
-              gap,
-              DropdownButtonFormField<FamilyRelation>(
-                initialValue: _relation,
-                decoration: InputDecoration(
-                  labelText: l10n.clientFormRelation(head.name),
-                ),
-                items: [
-                  for (final relation in FamilyRelation.values)
-                    DropdownMenuItem(
-                      value: relation,
-                      child: Text(relation.label(l10n)),
-                    ),
-                ],
-                onChanged: (value) => setState(() => _relation = value),
-              ),
-            ],
-            const SizedBox(height: 8),
-            if (!_showMore)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => setState(() => _showMore = true),
-                  icon: const Icon(Icons.expand_more),
-                  label: Text(l10n.clientFormMoreDetails),
-                ),
-              )
-            else ...[
-              gap,
               TextFormField(
-                controller: _email,
-                decoration: InputDecoration(labelText: l10n.clientFormEmail),
-                keyboardType: TextInputType.emailAddress,
-                maxLength: 100,
-                validator: _optional(isValidEmail, l10n.clientFormEmailInvalid),
-              ),
-              TextFormField(
-                controller: _address,
-                decoration: InputDecoration(labelText: l10n.clientFormAddress),
+                controller: _name,
+                decoration: InputDecoration(labelText: l10n.clientFormName),
                 textCapitalization: TextCapitalization.words,
-                maxLength: 200,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      controller: _city,
-                      decoration: InputDecoration(
-                        labelText: l10n.clientFormCity,
-                      ),
-                      textCapitalization: TextCapitalization.words,
-                      maxLength: 60,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextFormField(
-                      controller: _pinCode,
-                      decoration: InputDecoration(
-                        labelText: l10n.clientFormPinCode,
-                      ),
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      maxLength: 6,
-                      validator: _optional(
-                        isValidPinCode,
-                        l10n.clientFormPinCodeInvalid,
-                      ),
-                    ),
-                  ),
-                ],
+                maxLength: 100,
+                validator: _required,
               ),
               TextFormField(
-                controller: _occupation,
+                controller: _mobile,
                 decoration: InputDecoration(
-                  labelText: l10n.clientFormOccupation,
+                  labelText: l10n.clientFormMobile,
+                  prefixText: '+91 ',
                 ),
-                textCapitalization: TextCapitalization.sentences,
-                maxLength: 60,
-              ),
-              TextFormField(
-                controller: _income,
-                decoration: InputDecoration(labelText: l10n.clientFormIncome),
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.phone,
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(12),
+                  LengthLimitingTextInputFormatter(10),
+                ],
+                validator: (value) {
+                  if (_required(value) != null) return _required(value);
+                  return normalizeMobile(value!) == null
+                      ? l10n.clientFormMobileInvalid
+                      : null;
+                },
+              ),
+              gap,
+              DateFormField(
+                controller: _dateOfBirth,
+                labelText: l10n.clientFormDob,
+                hintText: l10n.clientFormDobHint,
+                pickerTooltip: l10n.clientFormDobPick,
+                firstDate: DateTime(today.year - maxClientAge),
+                lastDate: DateTime(today.year, today.month, today.day),
+                validator: _validateDateOfBirth,
+              ),
+              gap,
+              _GenderField(
+                value: _gender,
+                onChanged: (gender) => setState(() => _gender = gender),
+              ),
+              if (head != null && !_isEditing) ...[
+                gap,
+                DropdownButtonFormField<FamilyRelation>(
+                  initialValue: _relation,
+                  decoration: InputDecoration(
+                    labelText: l10n.clientFormRelation(head.name),
+                  ),
+                  items: [
+                    for (final relation in FamilyRelation.values)
+                      DropdownMenuItem(
+                        value: relation,
+                        child: Text(relation.label(l10n)),
+                      ),
+                  ],
+                  onChanged: (value) => setState(() => _relation = value),
+                ),
+              ],
+              const SizedBox(height: 24),
+              Text(
+                l10n.clientFormClass,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final clientClass in clientClasses)
+                    ChoiceChip(
+                      label: Text(clientClass.name),
+                      selected: _clientClass == clientClass.id,
+                      // Tapping the selected class again clears it.
+                      onSelected: (selected) => setState(
+                        () => _clientClass = selected ? clientClass.id : null,
+                      ),
+                    ),
                 ],
               ),
               gap,
-              _SensitiveField(
-                label: l10n.clientFormPan,
-                controller: _pan,
-                editing: _editingPan,
-                masked: _initial?.pan == null ? null : maskPan(_initial!.pan!),
-                onChange: () => setState(() => _editingPan = true),
-                capitalization: TextCapitalization.characters,
-                maxLength: 10,
-                validator: _optional(
-                  (text) => normalizePan(text) != null,
-                  l10n.clientFormPanInvalid,
+              TextFormField(
+                controller: _remarks,
+                decoration: InputDecoration(
+                  labelText: l10n.clientFormRemarks,
+                  hintText: l10n.clientFormRemarksHint,
+                  alignLabelWithHint: true,
                 ),
+                textCapitalization: TextCapitalization.sentences,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: 1000,
               ),
-              gap,
-              _SensitiveField(
-                label: l10n.clientFormAadhaar,
-                controller: _aadhaar,
-                editing: _editingAadhaar,
-                masked: _initial?.aadhaar == null
-                    ? null
-                    : maskAadhaar(_initial!.aadhaar!),
-                onChange: () => setState(() => _editingAadhaar = true),
-                keyboardType: TextInputType.number,
-                maxLength: 14,
-                validator: _optional(
-                  (text) => normalizeAadhaar(text) != null,
-                  l10n.clientFormAadhaarInvalid,
+              const SizedBox(height: 8),
+              if (!_showMore)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => setState(() => _showMore = true),
+                    icon: const Icon(Icons.expand_more),
+                    label: Text(l10n.clientFormMoreDetails),
+                  ),
+                )
+              else ...[
+                gap,
+                for (final (controller, label) in [
+                  (_fatherName, l10n.clientFormFatherName),
+                  (_motherName, l10n.clientFormMotherName),
+                  (_spouseName, l10n.clientFormSpouseName),
+                ])
+                  TextFormField(
+                    controller: controller,
+                    decoration: InputDecoration(labelText: label),
+                    textCapitalization: TextCapitalization.words,
+                    maxLength: 100,
+                  ),
+                TextFormField(
+                  controller: _email,
+                  decoration: InputDecoration(labelText: l10n.clientFormEmail),
+                  keyboardType: TextInputType.emailAddress,
+                  maxLength: 100,
+                  validator: _optional(
+                    isValidEmail,
+                    l10n.clientFormEmailInvalid,
+                  ),
                 ),
-              ),
-            ],
-            gap,
-            if (_isEditing)
-              Text(
-                l10n.clientFormConsentRecorded(formatDate(_initial!.consentAt)),
-                style: Theme.of(context).textTheme.bodySmall,
-              )
-            else
-              FormField<bool>(
-                validator: (_) =>
-                    _consent ? null : l10n.clientFormConsentRequired,
-                builder: (field) => Column(
+                TextFormField(
+                  controller: _address,
+                  decoration: InputDecoration(
+                    labelText: l10n.clientFormAddress,
+                  ),
+                  textCapitalization: TextCapitalization.words,
+                  maxLength: 200,
+                ),
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CheckboxListTile(
-                      value: _consent,
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(l10n.clientFormConsent),
-                      onChanged: (value) {
-                        setState(() => _consent = value ?? false);
-                        field.didChange(value);
-                      },
+                    Expanded(
+                      child: TextFormField(
+                        controller: _city,
+                        decoration: InputDecoration(
+                          labelText: l10n.clientFormCity,
+                        ),
+                        textCapitalization: TextCapitalization.words,
+                        maxLength: 60,
+                      ),
                     ),
-                    if (field.errorText != null)
-                      Text(
-                        field.errorText!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _pinCode,
+                        decoration: InputDecoration(
+                          labelText: l10n.clientFormPinCode,
+                        ),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        maxLength: 6,
+                        validator: _optional(
+                          isValidPinCode,
+                          l10n.clientFormPinCodeInvalid,
                         ),
                       ),
+                    ),
                   ],
                 ),
+                TextFormField(
+                  controller: _occupation,
+                  decoration: InputDecoration(
+                    labelText: l10n.clientFormOccupation,
+                  ),
+                  textCapitalization: TextCapitalization.sentences,
+                  maxLength: 60,
+                ),
+                TextFormField(
+                  controller: _income,
+                  decoration: InputDecoration(labelText: l10n.clientFormIncome),
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(12),
+                  ],
+                ),
+                gap,
+                _SensitiveField(
+                  label: l10n.clientFormPan,
+                  controller: _pan,
+                  editing: _editingPan,
+                  masked: _initial?.pan == null
+                      ? null
+                      : maskPan(_initial!.pan!),
+                  onChange: () => setState(() => _editingPan = true),
+                  capitalization: TextCapitalization.characters,
+                  maxLength: 10,
+                  validator: _optional(
+                    (text) => normalizePan(text) != null,
+                    l10n.clientFormPanInvalid,
+                  ),
+                ),
+                gap,
+                _SensitiveField(
+                  label: l10n.clientFormAadhaar,
+                  controller: _aadhaar,
+                  editing: _editingAadhaar,
+                  masked: _initial?.aadhaar == null
+                      ? null
+                      : maskAadhaar(_initial!.aadhaar!),
+                  onChange: () => setState(() => _editingAadhaar = true),
+                  keyboardType: TextInputType.number,
+                  maxLength: 14,
+                  validator: _optional(
+                    (text) => normalizeAadhaar(text) != null,
+                    l10n.clientFormAadhaarInvalid,
+                  ),
+                ),
+              ],
+              gap,
+              if (_isEditing)
+                Text(
+                  l10n.clientFormConsentRecorded(
+                    formatDate(_initial!.consentAt),
+                  ),
+                  style: Theme.of(context).textTheme.bodySmall,
+                )
+              else
+                FormField<bool>(
+                  validator: (_) =>
+                      _consent ? null : l10n.clientFormConsentRequired,
+                  builder: (field) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CheckboxListTile(
+                        value: _consent,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(l10n.clientFormConsent),
+                        onChanged: (value) {
+                          setState(() => _consent = value ?? false);
+                          field.didChange(value);
+                        },
+                      ),
+                      if (field.errorText != null)
+                        Text(
+                          field.errorText!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.actionSave),
               ),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: _saving
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.actionSave),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// Tick the agent's codes this client is under; at least one is required.
-class _CodesField extends StatelessWidget {
-  const _CodesField({
-    required this.codes,
-    required this.selected,
-    required this.onChanged,
-  });
+/// Male / Female / Other; required.
+class _GenderField extends StatelessWidget {
+  const _GenderField({required this.value, required this.onChanged});
 
-  final List<AgencyCode> codes;
-  final Set<String> selected;
-  final void Function(String codeId, bool selected) onChanged;
+  final Gender? value;
+  final ValueChanged<Gender> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
-    return FormField<Set<String>>(
-      validator: (_) => selected.isEmpty ? l10n.clientFormCodesRequired : null,
+    return FormField<Gender>(
+      validator: (_) => value == null ? l10n.clientFormGenderRequired : null,
       builder: (field) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.clientFormCodes, style: theme.textTheme.labelLarge),
+          Text(l10n.clientFormGender, style: theme.textTheme.labelLarge),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
-            runSpacing: 4,
             children: [
-              for (final code in codes)
-                FilterChip(
-                  label: Text(code.shortLabel(l10n)),
-                  selected: selected.contains(code.id),
-                  onSelected: (value) {
-                    onChanged(code.id!, value);
-                    field.didChange(selected);
+              for (final gender in Gender.values)
+                ChoiceChip(
+                  label: Text(gender.label(l10n)),
+                  selected: value == gender,
+                  onSelected: (_) {
+                    onChanged(gender);
+                    field.didChange(gender);
                   },
                 ),
             ],
