@@ -32,8 +32,11 @@ Future<void> enterField(WidgetTester tester, String label, String text) async {
   await tester.enterText(field, text);
 }
 
+/// Taps [tab] in the bottom bar (the same word may also be on the screen).
 Future<void> openTab(WidgetTester tester, String tab) async {
-  await tester.tap(find.text(tab).last);
+  await tester.tap(
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(tab)),
+  );
   await tester.pumpAndSettle();
 }
 

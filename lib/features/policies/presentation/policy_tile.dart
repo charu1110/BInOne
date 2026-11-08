@@ -15,12 +15,20 @@ import 'status_style.dart';
 /// One policy in a list: the type's coloured icon, company and number, who
 /// it's for and the premium, and a coloured status badge. Tapping opens it.
 class PolicyTile extends StatelessWidget {
-  const PolicyTile({super.key, required this.policy, this.clientName});
+  const PolicyTile({
+    super.key,
+    required this.policy,
+    this.clientName,
+    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+  });
 
   final Policy policy;
 
   /// Shown on the Policies tab; left out on a client's own page.
   final String? clientName;
+
+  /// Less inside a card that already has its own padding.
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +45,7 @@ class PolicyTile extends StatelessWidget {
           );
 
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      contentPadding: padding,
       leading: CircleAvatar(
         backgroundColor: tone.container,
         child: Icon(policy.type.icon, color: tone.onContainer),

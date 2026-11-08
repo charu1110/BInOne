@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/error_state.dart';
 import '../../../shared/widgets/form_helpers.dart';
+import '../../../shared/widgets/success_snackbar.dart';
 import '../../policies/data/policies_repository.dart';
 import '../../policies/domain/policy_rules.dart';
 import '../data/codes_repository.dart';
@@ -115,7 +116,12 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
       note: cleanOptional(_noteController.text),
     );
 
-    await _run((repository) => repository.save(code));
+    final messenger = ScaffoldMessenger.of(context);
+    final saved = AppLocalizations.of(context).savedCode;
+    await _run((repository) async {
+      await repository.save(code);
+      showSuccess(messenger, saved);
+    });
   }
 
   Future<void> _delete() async {

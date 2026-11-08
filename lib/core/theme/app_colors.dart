@@ -25,6 +25,11 @@ abstract final class AppColors {
   static const money = Color(0xFF00838F);
   static const people = Color(0xFF5C6BC0);
   static const whatsapp = Color(0xFF25D366);
+  static const gold = Color(0xFFC79100);
+
+  /// Avatars pick one of these from the person's name, so the same client
+  /// always gets the same colour and neighbours in a list look different.
+  static const avatars = [people, life, health, motor, family, money, info];
 }
 
 /// A colour with matching light background and text for cards and badges,

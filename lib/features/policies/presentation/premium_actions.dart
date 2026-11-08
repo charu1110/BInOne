@@ -9,6 +9,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/date_form_field.dart';
+import '../../../shared/widgets/success_snackbar.dart';
 import '../../clients/domain/client.dart';
 import '../../codes/domain/code_rules.dart';
 import '../data/policies_repository.dart';
@@ -45,24 +46,11 @@ Future<void> markPremiumPaid(
     return;
   }
   final next = nextUnpaidDue(policy.copyWith(paidUpTo: due));
-  messenger.showSnackBar(
-    SnackBar(
-      backgroundColor: AppColors.success,
-      content: Row(
-        children: [
-          const Icon(Icons.check_circle, color: Colors.white),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              next == null
-                  ? l10n.markPaidDoneNoMore
-                  : l10n.markPaidDone(formatDate(next)),
-              style: const TextStyle(color: Colors.white),
-            ),
-          ),
-        ],
-      ),
-    ),
+  showSuccess(
+    messenger,
+    next == null
+        ? l10n.markPaidDoneNoMore
+        : l10n.markPaidDone(formatDate(next)),
   );
 }
 

@@ -47,11 +47,49 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t reach the server. Check your internet connection and try again.';
 
   @override
-  String get dashboardEmptyTitle => 'Welcome to BInOne';
+  String get dashboardGreetingMorning => 'Good morning 👋';
 
   @override
-  String get dashboardEmptyMessage =>
-      'Your dues, renewals and commissions will appear here once you add clients and policies.';
+  String get dashboardGreetingAfternoon => 'Good afternoon 👋';
+
+  @override
+  String get dashboardGreetingEvening => 'Good evening 👋';
+
+  @override
+  String dashboardToCollect(String amount) {
+    return '$amount to collect in the next 30 days';
+  }
+
+  @override
+  String get dashboardAllCollected => 'Nothing to collect in the next 30 days';
+
+  @override
+  String get dashboardTileClients => 'Clients';
+
+  @override
+  String get dashboardTilePolicies => 'Policies';
+
+  @override
+  String get dashboardTileDue => 'Due in 30 days';
+
+  @override
+  String get dashboardTileLapsed => 'Lapsed';
+
+  @override
+  String get dashboardComingUp => 'Coming up';
+
+  @override
+  String get dashboardSeeAll => 'See all';
+
+  @override
+  String get dashboardNothingDue => 'No premiums due in the next 30 days 🎉';
+
+  @override
+  String get dashboardBook => 'Your policies';
+
+  @override
+  String get dashboardBookEmpty =>
+      'Add a policy to see your mix of Life, Health and Motor.';
 
   @override
   String get dashboardFirstCodeTitle => 'Start with your codes';
@@ -75,6 +113,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientsAdd => 'Add client';
+
+  @override
+  String get savedClient => 'Client saved';
+
+  @override
+  String savedClientNew(String name) {
+    return '$name added to your clients';
+  }
+
+  @override
+  String get savedPolicy => 'Policy saved';
+
+  @override
+  String get savedPolicyNew => 'Policy added. Dues and reminders are on.';
+
+  @override
+  String get savedCode => 'Code saved';
+
+  @override
+  String clientsPolicyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count policies',
+      one: '1 policy',
+      zero: 'No policies',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listShowing(int shown, int total) {
+    return 'Showing $shown of $total';
+  }
 
   @override
   String get clientsSearch => 'Search name or mobile';
@@ -270,7 +342,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clientDetailsDetails => 'Details';
+  String get clientFormBasic => 'Basic details';
+
+  @override
+  String get clientFormRanking => 'Class & your note';
+
+  @override
+  String get clientDetailsRelatives => 'Parents & spouse';
+
+  @override
+  String get clientDetailsContact => 'Contact & address';
+
+  @override
+  String get clientDetailsWork => 'Work & income';
+
+  @override
+  String get clientDetailsIds => 'ID documents';
 
   @override
   String get clientDetailsEdit => 'Edit client';
@@ -610,6 +697,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get policyFormRequiredHint => 'Fields marked * are required.';
+
+  @override
+  String get policyFormSectionPeople => 'People';
+
+  @override
+  String get policyFormSectionPlan => 'Plan';
+
+  @override
+  String get policyFormSectionPremium => 'Premium';
+
+  @override
+  String get policyFormSectionCover => 'Cover & maturity';
+
+  @override
+  String get policyFormSectionStatus => 'Status & notes';
 
   @override
   String policyFormDuplicateNumber(String company) {

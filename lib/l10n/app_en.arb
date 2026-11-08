@@ -16,8 +16,25 @@
   "validationRequired": "Required",
   "errorNoConnection": "Couldn't reach the server. Check your internet connection and try again.",
 
-  "dashboardEmptyTitle": "Welcome to BInOne",
-  "dashboardEmptyMessage": "Your dues, renewals and commissions will appear here once you add clients and policies.",
+  "dashboardGreetingMorning": "Good morning 👋",
+  "dashboardGreetingAfternoon": "Good afternoon 👋",
+  "dashboardGreetingEvening": "Good evening 👋",
+  "dashboardToCollect": "{amount} to collect in the next 30 days",
+  "@dashboardToCollect": {
+    "placeholders": {
+      "amount": {"type": "String", "example": "₹12,500"}
+    }
+  },
+  "dashboardAllCollected": "Nothing to collect in the next 30 days",
+  "dashboardTileClients": "Clients",
+  "dashboardTilePolicies": "Policies",
+  "dashboardTileDue": "Due in 30 days",
+  "dashboardTileLapsed": "Lapsed",
+  "dashboardComingUp": "Coming up",
+  "dashboardSeeAll": "See all",
+  "dashboardNothingDue": "No premiums due in the next 30 days 🎉",
+  "dashboardBook": "Your policies",
+  "dashboardBookEmpty": "Add a policy to see your mix of Life, Health and Motor.",
   "dashboardFirstCodeTitle": "Start with your codes",
   "dashboardFirstCodeMessage": "Add the agency, partner or POSP codes you sell under. Clients and policies come next.",
   "dashboardFirstCodeAction": "Add your first code",
@@ -27,6 +44,22 @@
   "clientsEmptyTitle": "No clients yet",
   "clientsEmptyMessage": "Add your first client. Their family and policies will show together.",
   "clientsAdd": "Add client",
+  "savedClient": "Client saved",
+  "savedClientNew": "{name} added to your clients",
+  "@savedClientNew": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "savedPolicy": "Policy saved",
+  "savedPolicyNew": "Policy added. Dues and reminders are on.",
+  "savedCode": "Code saved",
+  "clientsPolicyCount": "{count, plural, =0{No policies} =1{1 policy} other{{count} policies}}",
+  "@clientsPolicyCount": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "listShowing": "Showing {shown} of {total}",
+  "@listShowing": {
+    "placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}
+  },
   "clientsSearch": "Search name or mobile",
   "clientsAllCodes": "All sources",
   "clientsAllClasses": "All classes",
@@ -132,7 +165,12 @@
       "date": {"type": "String"}
     }
   },
-  "clientDetailsDetails": "Details",
+  "clientFormBasic": "Basic details",
+  "clientFormRanking": "Class & your note",
+  "clientDetailsRelatives": "Parents & spouse",
+  "clientDetailsContact": "Contact & address",
+  "clientDetailsWork": "Work & income",
+  "clientDetailsIds": "ID documents",
   "clientDetailsEdit": "Edit client",
 
   "familyTitle": "Family",
@@ -276,6 +314,11 @@
   "policyFormProposerLabel": "Proposer (pays the premium) *",
   "policyFormChooseClient": "Choose a client",
   "policyFormRequiredHint": "Fields marked * are required.",
+  "policyFormSectionPeople": "People",
+  "policyFormSectionPlan": "Plan",
+  "policyFormSectionPremium": "Premium",
+  "policyFormSectionCover": "Cover & maturity",
+  "policyFormSectionStatus": "Status & notes",
   "policyFormDuplicateNumber": "This policy number already exists for {company}.",
   "@policyFormDuplicateNumber": {
     "placeholders": {

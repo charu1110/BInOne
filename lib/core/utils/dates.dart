@@ -38,6 +38,12 @@ DateTime todayInIndia([DateTime? now]) {
   return DateTime.utc(ist.year, ist.month, ist.day);
 }
 
+/// The hour of the day (0–23) in India.
+int hourInIndia([DateTime? now]) => (now ?? DateTime.now())
+    .toUtc()
+    .add(const Duration(hours: 5, minutes: 30))
+    .hour;
+
 /// Completed years between [birthDate] and [today].
 int ageOn(DateTime birthDate, DateTime today) {
   var age = today.year - birthDate.year;

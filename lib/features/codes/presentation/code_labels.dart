@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/agency_code.dart';
 
@@ -7,6 +10,23 @@ extension CodeTypeLabel on CodeType {
     CodeType.partner => l10n.codeTypePartner,
     CodeType.posp => l10n.codeTypePosp,
     CodeType.other => l10n.codeTypeOther,
+  };
+}
+
+/// Each kind of code has its own colour and icon.
+extension CodeTypeStyle on CodeType {
+  Color get color => switch (this) {
+    CodeType.agent => AppColors.info,
+    CodeType.partner => AppColors.family,
+    CodeType.posp => AppColors.money,
+    CodeType.other => AppColors.neutral,
+  };
+
+  IconData get icon => switch (this) {
+    CodeType.agent => Icons.badge,
+    CodeType.partner => Icons.handshake,
+    CodeType.posp => Icons.storefront,
+    CodeType.other => Icons.label,
   };
 }
 

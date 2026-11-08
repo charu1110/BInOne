@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
+import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/error_state.dart';
@@ -12,6 +13,7 @@ import 'domain/policy.dart';
 import 'domain/policy_rules.dart';
 import 'presentation/policy_labels.dart';
 import 'presentation/policy_tile.dart';
+import 'presentation/status_style.dart';
 
 /// Every policy of the agent, across all companies, with search and a type
 /// filter. Policies are added from a client's page.
@@ -75,31 +77,52 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Row(
               children: [
-                ChoiceChip(
-                  label: Text(l10n.policiesAllTypes),
+                _TypeChip(
+                  label: l10n.policiesAllTypes,
+                  color: AppColors.brand,
                   selected: _type == null,
-                  onSelected: (_) => setState(() => _type = null),
+                  onSelected: () => setState(() => _type = null),
                 ),
                 for (final type in PolicyType.values) ...[
                   const SizedBox(width: 8),
-                  ChoiceChip(
-                    label: Text(type.label(l10n)),
+                  _TypeChip(
+                    label:
+                        '${type.label(l10n)} · '
+                        '${policies.requireValue.where((p) => p.type == type).length}',
+                    color: type.color,
+                    icon: type.icon,
                     selected: _type == type,
-                    onSelected: (_) => setState(() => _type = type),
+                    onSelected: () => setState(() => _type = type),
                   ),
                 ],
               ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                l10n.listShowing(shown.length, policies.requireValue.length),
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
           ),
           Expanded(
             child: shown.isEmpty
                 ? Center(child: Text(l10n.policiesNoMatch))
                 : ListView.builder(
-                    padding: const EdgeInsets.only(top: 8, bottom: 24),
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     itemCount: shown.length,
-                    itemBuilder: (context, index) => PolicyTile(
-                      policy: shown[index],
-                      clientName: names[shown[index].clientId],
+                    itemBuilder: (context, index) => Card(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      clipBehavior: Clip.antiAlias,
+                      child: PolicyTile(
+                        policy: shown[index],
+                        clientName: names[shown[index].clientId],
+                      ),
                     ),
                   ),
           ),
@@ -110,6 +133,39 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navPolicies)),
       body: body,
+    );
+  }
+}
+
+/// A filter chip that fills with its own colour when selected.
+class _TypeChip extends StatelessWidget {
+  const _TypeChip({
+    required this.label,
+    required this.color,
+    required this.selected,
+    required this.onSelected,
+    this.icon,
+  });
+
+  final String label;
+  final Color color;
+  final bool selected;
+  final VoidCallback onSelected;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = Tone.of(context, color);
+    final textColor = selected ? Colors.white : tone.onContainer;
+    return ChoiceChip(
+      avatar: icon == null ? null : Icon(icon, size: 18, color: textColor),
+      label: Text(label),
+      selected: selected,
+      showCheckmark: false,
+      selectedColor: tone.color,
+      side: BorderSide(color: tone.container),
+      labelStyle: TextStyle(color: textColor, fontWeight: FontWeight.w600),
+      onSelected: (_) => onSelected(),
     );
   }
 }

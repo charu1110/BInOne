@@ -29,7 +29,15 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 64, color: theme.colorScheme.primary),
+            CircleAvatar(
+              radius: 52,
+              backgroundColor: theme.colorScheme.primaryContainer,
+              child: Icon(
+                icon,
+                size: 52,
+                color: theme.colorScheme.onPrimaryContainer,
+              ),
+            ),
             const SizedBox(height: 16),
             Text(
               title,

@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/name_avatar.dart';
+import '../../../shared/widgets/section_card.dart';
 import '../data/clients_repository.dart';
 import '../domain/client.dart';
 import '../domain/family_rules.dart';
@@ -70,9 +73,7 @@ class FamilySection extends ConsumerWidget {
               ),
               for (final other in free)
                 ListTile(
-                  leading: CircleAvatar(
-                    child: Text(other.name.characters.first),
-                  ),
+                  leading: NameAvatar(name: other.name, radius: 18),
                   title: Text(other.name),
                   onTap: () => Navigator.pop(context, other),
                 ),
@@ -119,80 +120,73 @@ class FamilySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
     final family = familyOf(client, all);
 
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+    return SectionCard(
+      title: l10n.familyTitle,
+      icon: Icons.family_restroom,
+      color: AppColors.family,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (family == null)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                l10n.familyTitle,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  color: theme.colorScheme.primary,
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Text(l10n.familyNone),
+            )
+          else
+            for (final person in family.everyone)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                selected: person.id == client.id,
+                selectedColor: AppColors.family,
+                leading: NameAvatar(name: person.name, radius: 18),
+                title: Text(
+                  person.name,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-              ),
-            ),
-            if (family == null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Text(l10n.familyNone),
-              )
-            else
-              for (final person in family.everyone)
-                ListTile(
-                  selected: person.id == client.id,
-                  title: Text(person.name),
-                  subtitle: Text(
-                    person.id == family.head.id
-                        ? l10n.familyHead
-                        : person.relation?.label(l10n) ??
-                              l10n.familyRelationNotSet,
-                  ),
-                  onTap: person.id == client.id
-                      ? null
-                      : () => context.push(AppRoutes.clientDetails(person.id!)),
-                  trailing: person.id == family.head.id
-                      ? null
-                      : PopupMenuButton<_MemberAction>(
-                          onSelected: (action) => _onMemberAction(
-                            context,
-                            ref,
-                            family,
-                            person,
-                            action,
-                          ),
-                          itemBuilder: (context) => [
-                            PopupMenuItem(
-                              value: _MemberAction.changeRelation,
-                              child: Text(l10n.familyChangeRelation),
-                            ),
-                            PopupMenuItem(
-                              value: _MemberAction.makeHead,
-                              child: Text(l10n.familyMakeHead),
-                            ),
-                            PopupMenuItem(
-                              value: _MemberAction.remove,
-                              child: Text(l10n.familyRemove),
-                            ),
-                          ],
+                subtitle: Text(
+                  person.id == family.head.id
+                      ? l10n.familyHead
+                      : person.relation?.label(l10n) ??
+                            l10n.familyRelationNotSet,
+                ),
+                onTap: person.id == client.id
+                    ? null
+                    : () => context.push(AppRoutes.clientDetails(person.id!)),
+                trailing: person.id == family.head.id
+                    ? null
+                    : PopupMenuButton<_MemberAction>(
+                        onSelected: (action) => _onMemberAction(
+                          context,
+                          ref,
+                          family,
+                          person,
+                          action,
                         ),
-                ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
-              child: TextButton.icon(
-                onPressed: () => _addMember(context, ref),
-                icon: const Icon(Icons.group_add_outlined),
-                label: Text(l10n.familyAddMember),
+                        itemBuilder: (context) => [
+                          PopupMenuItem(
+                            value: _MemberAction.changeRelation,
+                            child: Text(l10n.familyChangeRelation),
+                          ),
+                          PopupMenuItem(
+                            value: _MemberAction.makeHead,
+                            child: Text(l10n.familyMakeHead),
+                          ),
+                          PopupMenuItem(
+                            value: _MemberAction.remove,
+                            child: Text(l10n.familyRemove),
+                          ),
+                        ],
+                      ),
               ),
-            ),
-          ],
-        ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _addMember(context, ref),
+            icon: const Icon(Icons.group_add_outlined),
+            label: Text(l10n.familyAddMember),
+          ),
+        ],
       ),
     );
   }

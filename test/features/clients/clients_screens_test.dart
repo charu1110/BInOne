@@ -34,6 +34,7 @@ void main() {
     expect(saved.dateOfBirth, DateTime.utc(1980, 8, 15));
     expect(saved.gender, Gender.male);
     expect(saved.clientClass, 'super');
+    expect(find.text('Ravi Test added to your clients'), findsOneWidget);
 
     // Now on the details screen, with the briefing at the top.
     expect(find.text('Call after 6 pm'), findsOneWidget);

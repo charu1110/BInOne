@@ -166,17 +166,89 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach the server. Check your internet connection and try again.'**
   String get errorNoConnection;
 
-  /// No description provided for @dashboardEmptyTitle.
+  /// No description provided for @dashboardGreetingMorning.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to BInOne'**
-  String get dashboardEmptyTitle;
+  /// **'Good morning 👋'**
+  String get dashboardGreetingMorning;
 
-  /// No description provided for @dashboardEmptyMessage.
+  /// No description provided for @dashboardGreetingAfternoon.
   ///
   /// In en, this message translates to:
-  /// **'Your dues, renewals and commissions will appear here once you add clients and policies.'**
-  String get dashboardEmptyMessage;
+  /// **'Good afternoon 👋'**
+  String get dashboardGreetingAfternoon;
+
+  /// No description provided for @dashboardGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening 👋'**
+  String get dashboardGreetingEvening;
+
+  /// No description provided for @dashboardToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to collect in the next 30 days'**
+  String dashboardToCollect(String amount);
+
+  /// No description provided for @dashboardAllCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to collect in the next 30 days'**
+  String get dashboardAllCollected;
+
+  /// No description provided for @dashboardTileClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get dashboardTileClients;
+
+  /// No description provided for @dashboardTilePolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies'**
+  String get dashboardTilePolicies;
+
+  /// No description provided for @dashboardTileDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in 30 days'**
+  String get dashboardTileDue;
+
+  /// No description provided for @dashboardTileLapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapsed'**
+  String get dashboardTileLapsed;
+
+  /// No description provided for @dashboardComingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get dashboardComingUp;
+
+  /// No description provided for @dashboardSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashboardSeeAll;
+
+  /// No description provided for @dashboardNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No premiums due in the next 30 days 🎉'**
+  String get dashboardNothingDue;
+
+  /// No description provided for @dashboardBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Your policies'**
+  String get dashboardBook;
+
+  /// No description provided for @dashboardBookEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a policy to see your mix of Life, Health and Motor.'**
+  String get dashboardBookEmpty;
 
   /// No description provided for @dashboardFirstCodeTitle.
   ///
@@ -219,6 +291,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add client'**
   String get clientsAdd;
+
+  /// No description provided for @savedClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client saved'**
+  String get savedClient;
+
+  /// No description provided for @savedClientNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to your clients'**
+  String savedClientNew(String name);
+
+  /// No description provided for @savedPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy saved'**
+  String get savedPolicy;
+
+  /// No description provided for @savedPolicyNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy added. Dues and reminders are on.'**
+  String get savedPolicyNew;
+
+  /// No description provided for @savedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code saved'**
+  String get savedCode;
+
+  /// No description provided for @clientsPolicyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No policies} =1{1 policy} other{{count} policies}}'**
+  String clientsPolicyCount(int count);
+
+  /// No description provided for @listShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total}'**
+  String listShowing(int shown, int total);
 
   /// No description provided for @clientsSearch.
   ///
@@ -562,11 +676,41 @@ abstract class AppLocalizations {
   /// **'Age {age} · Born {date}'**
   String clientDetailsAge(int age, String date);
 
-  /// No description provided for @clientDetailsDetails.
+  /// No description provided for @clientFormBasic.
   ///
   /// In en, this message translates to:
-  /// **'Details'**
-  String get clientDetailsDetails;
+  /// **'Basic details'**
+  String get clientFormBasic;
+
+  /// No description provided for @clientFormRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Class & your note'**
+  String get clientFormRanking;
+
+  /// No description provided for @clientDetailsRelatives.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents & spouse'**
+  String get clientDetailsRelatives;
+
+  /// No description provided for @clientDetailsContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact & address'**
+  String get clientDetailsContact;
+
+  /// No description provided for @clientDetailsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work & income'**
+  String get clientDetailsWork;
+
+  /// No description provided for @clientDetailsIds.
+  ///
+  /// In en, this message translates to:
+  /// **'ID documents'**
+  String get clientDetailsIds;
 
   /// No description provided for @clientDetailsEdit.
   ///
@@ -1197,6 +1341,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fields marked * are required.'**
   String get policyFormRequiredHint;
+
+  /// No description provided for @policyFormSectionPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get policyFormSectionPeople;
+
+  /// No description provided for @policyFormSectionPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get policyFormSectionPlan;
+
+  /// No description provided for @policyFormSectionPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get policyFormSectionPremium;
+
+  /// No description provided for @policyFormSectionCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover & maturity'**
+  String get policyFormSectionCover;
+
+  /// No description provided for @policyFormSectionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status & notes'**
+  String get policyFormSectionStatus;
 
   /// No description provided for @policyFormDuplicateNumber.
   ///

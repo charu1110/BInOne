@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/money.dart';
@@ -12,6 +13,8 @@ import '../../../shared/widgets/date_form_field.dart';
 import '../../../shared/widgets/error_state.dart';
 import '../../../shared/widgets/form_helpers.dart';
 import '../../../shared/widgets/search_picker.dart';
+import '../../../shared/widgets/section_card.dart';
+import '../../../shared/widgets/success_snackbar.dart';
 import '../../clients/data/clients_repository.dart';
 import '../../clients/domain/client.dart';
 import '../../clients/domain/family_rules.dart';
@@ -29,6 +32,7 @@ import '../domain/policy_type_fields.dart';
 import 'policy_item_dialogs.dart';
 import 'policy_labels.dart';
 import 'source_picker.dart';
+import 'status_style.dart';
 
 /// Adds a policy for the client [clientId], or edits the policy [policyId].
 class PolicyFormScreen extends ConsumerWidget {
@@ -468,10 +472,16 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     if (source == null || !mounted) return;
 
     final policy = _buildPolicy(source);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
     setState(() => _saving = true);
     try {
       final policies = await ref.read(policiesRepositoryProvider.future);
       final id = await policies.save(policy);
+      showSuccess(
+        messenger,
+        _isEditing ? l10n.savedPolicy : l10n.savedPolicyNew,
+      );
       if (!mounted) return;
       _isEditing
           ? context.pop()
@@ -617,374 +627,467 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 style: theme.textTheme.bodySmall,
               ),
               gap,
-              InputDecorator(
-                decoration: InputDecoration(
-                  labelText: l10n.policyFormProposerLabel,
-                  suffixIcon: TextButton(
-                    onPressed: _changeProposer,
-                    child: Text(l10n.clientFormChange),
-                  ),
-                ),
-                child: Text(proposerName),
-              ),
-              gap,
-              FormField<CompanyChoice>(
-                initialValue: _company,
-                validator: (value) =>
-                    value == null ? l10n.codeFormCompanyRequired : null,
-                builder: (field) => InkWell(
-                  onTap: () async {
-                    final choice = await showCompanyPicker(context);
-                    if (choice == null) return;
-                    setState(() => _company = choice);
-                    field.didChange(choice);
-                  },
-                  child: InputDecorator(
-                    decoration: InputDecoration(
-                      labelText: l10n.policyFormCompany,
-                      errorText: field.errorText,
-                      suffixIcon: const Icon(Icons.arrow_drop_down),
-                    ),
-                    isEmpty: field.value == null,
-                    child: Text(field.value?.name ?? ''),
-                  ),
-                ),
-              ),
-              gap,
-              TextFormField(
-                controller: _number,
-                decoration: InputDecoration(labelText: l10n.policyFormNumber),
-                textCapitalization: TextCapitalization.characters,
-                maxLength: 40,
-                validator: _validateNumber,
-              ),
-              label(l10n.policyFormType),
-              // The plan kind (e.g. pension) belongs to the type, so both sit
-              // in one field: choosing Life/Health opens the kind picker.
-              FormField<void>(
-                validator: (_) => hasPlanKinds(_type) && _kind == null
-                    ? l10n.policyFormKindRequired
-                    : null,
-                builder: (field) => Column(
+              SectionCard(
+                title: l10n.policyFormSectionPeople,
+                icon: Icons.people_outline,
+                color: AppColors.people,
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _ChoiceRow<PolicyType>(
-                      values: PolicyType.values,
-                      selected: _type,
-                      labelOf: (type) => type.label(l10n),
-                      onSelected: (type) => _selectType(type, field),
+                    InputDecorator(
+                      decoration: InputDecoration(
+                        labelText: l10n.policyFormProposerLabel,
+                        suffixIcon: TextButton(
+                          onPressed: _changeProposer,
+                          child: Text(l10n.clientFormChange),
+                        ),
+                      ),
+                      child: Text(proposerName),
                     ),
-                    if (hasPlanKinds(_type)) ...[
+                    gap,
+                    label(l10n.policyFormInsured),
+                    SegmentedButton<_InsuredChoice>(
+                      segments: [
+                        ButtonSegment(
+                          value: _InsuredChoice.proposer,
+                          label: Text(l10n.policyFormInsuredSame),
+                        ),
+                        ButtonSegment(
+                          value: _InsuredChoice.someoneElse,
+                          label: Text(l10n.policyFormInsuredOther),
+                        ),
+                      ],
+                      selected: {_insuredChoice},
+                      onSelectionChanged: (selection) =>
+                          setState(() => _insuredChoice = selection.single),
+                    ),
+                    if (_insuredChoice == _InsuredChoice.someoneElse) ...[
                       gap,
-                      InkWell(
-                        onTap: () => _pickKind(field),
-                        child: InputDecorator(
-                          decoration: InputDecoration(
-                            labelText: l10n.policyFormKind,
-                            errorText: field.errorText,
-                            suffixIcon: const Icon(Icons.arrow_drop_down),
+                      FormField<void>(
+                        validator: (_) => _insured == null
+                            ? l10n.policyFormChooseClient
+                            : null,
+                        builder: (field) => InkWell(
+                          onTap: () => _pickInsured(field),
+                          child: InputDecorator(
+                            decoration: InputDecoration(
+                              labelText: l10n.policyFormInsuredPick,
+                              errorText: field.errorText,
+                              suffixIcon: const Icon(Icons.arrow_drop_down),
+                            ),
+                            isEmpty: _insured == null,
+                            child: Text(_insuredName ?? ''),
                           ),
-                          isEmpty: _kind == null,
-                          child: Text(_kind?.name ?? ''),
                         ),
                       ),
                     ],
                   ],
                 ),
               ),
-              gap,
-              TextFormField(
-                controller: _plan,
-                decoration: InputDecoration(labelText: l10n.policyFormPlan),
-                textCapitalization: TextCapitalization.words,
-                maxLength: 100,
-              ),
-              const SizedBox(height: 8),
-              label(l10n.policyFormInsured),
-              SegmentedButton<_InsuredChoice>(
-                segments: [
-                  ButtonSegment(
-                    value: _InsuredChoice.proposer,
-                    label: Text(l10n.policyFormInsuredSame),
-                  ),
-                  ButtonSegment(
-                    value: _InsuredChoice.someoneElse,
-                    label: Text(l10n.policyFormInsuredOther),
-                  ),
-                ],
-                selected: {_insuredChoice},
-                onSelectionChanged: (selection) =>
-                    setState(() => _insuredChoice = selection.single),
-              ),
-              if (_insuredChoice == _InsuredChoice.someoneElse) ...[
-                gap,
-                FormField<void>(
-                  validator: (_) =>
-                      _insured == null ? l10n.policyFormChooseClient : null,
-                  builder: (field) => InkWell(
-                    onTap: () => _pickInsured(field),
-                    child: InputDecorator(
-                      decoration: InputDecoration(
-                        labelText: l10n.policyFormInsuredPick,
-                        errorText: field.errorText,
-                        suffixIcon: const Icon(Icons.arrow_drop_down),
+              SectionCard(
+                title: l10n.policyFormSectionPlan,
+                icon: _type.icon,
+                color: _type.color,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FormField<CompanyChoice>(
+                      initialValue: _company,
+                      validator: (value) =>
+                          value == null ? l10n.codeFormCompanyRequired : null,
+                      builder: (field) => InkWell(
+                        onTap: () async {
+                          final choice = await showCompanyPicker(context);
+                          if (choice == null) return;
+                          setState(() => _company = choice);
+                          field.didChange(choice);
+                        },
+                        child: InputDecorator(
+                          decoration: InputDecoration(
+                            labelText: l10n.policyFormCompany,
+                            errorText: field.errorText,
+                            suffixIcon: const Icon(Icons.arrow_drop_down),
+                          ),
+                          isEmpty: field.value == null,
+                          child: Text(field.value?.name ?? ''),
+                        ),
                       ),
-                      isEmpty: _insured == null,
-                      child: Text(_insuredName ?? ''),
                     ),
-                  ),
-                ),
-              ],
-              const SizedBox(height: 24),
-              DateFormField(
-                controller: _startDate,
-                labelText: l10n.policyFormStartDate,
-                hintText: l10n.clientFormDobHint,
-                pickerTooltip: l10n.clientFormDobPick,
-                firstDate: DateTime(1950),
-                lastDate: DateTime(today.year + 1, today.month, today.day),
-                validator: (value) => parseIndianDate(value ?? '') == null
-                    ? l10n.clientFormDobInvalid
-                    : null,
-              ),
-              if (fields.payType) ...[
-                const SizedBox(height: 24),
-                label(l10n.policyFormPayType),
-                _ChoiceRow<PremiumPayType>(
-                  values: PremiumPayType.values,
-                  selected: _payType,
-                  labelOf: (type) => type.label(l10n),
-                  onSelected: (type) => setState(() {
-                    _payType = type;
-                    _mode ??= PaymentMode.yearly;
-                  }),
-                ),
-              ],
-              if (!isSingle) ...[
-                const SizedBox(height: 24),
-                label(l10n.policyFormMode),
-                _ChoiceRow<PaymentMode>(
-                  values: PaymentMode.values,
-                  selected: _mode,
-                  labelOf: (mode) => mode.label(l10n),
-                  onSelected: (mode) => setState(() => _mode = mode),
-                ),
-              ],
-              gap,
-              TextFormField(
-                controller: _premium,
-                decoration: rupeeDecoration(
-                  isSingle
-                      ? l10n.policyFormPremiumSingle
-                      : l10n.policyFormPremium,
-                ),
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                validator: requiredAmount(l10n),
-              ),
-              if (fields.term) ...[
-                gap,
-                TextFormField(
-                  controller: _term,
-                  decoration: InputDecoration(
-                    labelText: l10n.policyFormTerm,
-                    helperText: maturesOn == null || !fields.maturity
-                        ? null
-                        : l10n.policyFormMaturesOn(formatDate(maturesOn)),
-                  ),
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  validator: (value) => _years(value, isRequired: false),
-                ),
-              ],
-              if (payType == PremiumPayType.limited) ...[
-                gap,
-                TextFormField(
-                  controller: _ppt,
-                  decoration: InputDecoration(labelText: l10n.policyFormPpt),
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  validator: _validatePpt,
-                ),
-              ],
-              if (!isSingle) ...[
-                gap,
-                DateFormField(
-                  controller: _paidUpTo,
-                  labelText: l10n.policyFormPaidUpTo,
-                  hintText: l10n.policyFormPaidUpToHint,
-                  pickerTooltip: l10n.clientFormDobPick,
-                  firstDate: DateTime(1950),
-                  lastDate: DateTime(2150),
-                  validator: (value) =>
-                      value == null ||
-                          value.isEmpty ||
-                          parseIndianDate(value) != null
-                      ? null
-                      : l10n.clientFormDobInvalid,
-                ),
-              ],
-              if (fields.cover != CoverKind.none) ...[
-                gap,
-                _amountField(
-                  _sumAssured,
-                  fields.cover == CoverKind.sumInsured
-                      ? l10n.policyFormSumInsured
-                      : l10n.policyFormSumAssured,
-                ),
-              ],
-              if (fields.maturity) ...[
-                const SizedBox(height: 24),
-                label(l10n.policyFormMaturityType),
-                SegmentedButton<MaturityType>(
-                  segments: [
-                    ButtonSegment(
-                      value: MaturityType.guaranteed,
-                      label: Text(l10n.maturityGuaranteed),
+                    gap,
+                    TextFormField(
+                      controller: _number,
+                      decoration: InputDecoration(
+                        labelText: l10n.policyFormNumber,
+                      ),
+                      textCapitalization: TextCapitalization.characters,
+                      maxLength: 40,
+                      validator: _validateNumber,
                     ),
-                    ButtonSegment(
-                      value: MaturityType.nonGuaranteed,
-                      label: Text(l10n.maturityNonGuaranteed),
+                    label(l10n.policyFormType),
+                    // The plan kind (e.g. pension) belongs to the type, so both sit
+                    // in one field: choosing Life/Health opens the kind picker.
+                    FormField<void>(
+                      validator: (_) => hasPlanKinds(_type) && _kind == null
+                          ? l10n.policyFormKindRequired
+                          : null,
+                      builder: (field) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _ChoiceRow<PolicyType>(
+                            values: PolicyType.values,
+                            selected: _type,
+                            labelOf: (type) => type.label(l10n),
+                            colorOf: (type) => type.color,
+                            onSelected: (type) => _selectType(type, field),
+                          ),
+                          if (hasPlanKinds(_type)) ...[
+                            gap,
+                            InkWell(
+                              onTap: () => _pickKind(field),
+                              child: InputDecorator(
+                                decoration: InputDecoration(
+                                  labelText: l10n.policyFormKind,
+                                  errorText: field.errorText,
+                                  suffixIcon: const Icon(Icons.arrow_drop_down),
+                                ),
+                                isEmpty: _kind == null,
+                                child: Text(_kind?.name ?? ''),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    gap,
+                    TextFormField(
+                      controller: _plan,
+                      decoration: InputDecoration(
+                        labelText: l10n.policyFormPlan,
+                      ),
+                      textCapitalization: TextCapitalization.words,
+                      maxLength: 100,
                     ),
                   ],
-                  selected: {_effectiveMaturityType},
-                  onSelectionChanged: (selection) =>
-                      setState(() => _maturityType = selection.single),
                 ),
-                gap,
-                if (_effectiveMaturityType == MaturityType.guaranteed)
-                  _amountField(
-                    _maturityGuaranteed,
-                    l10n.policyFormMaturityGuaranteed,
-                  )
-                else ...[
-                  _amountField(_maturityAt4, l10n.policyFormMaturityAt4),
-                  gap,
-                  _amountField(_maturityAt8, l10n.policyFormMaturityAt8),
-                ],
-              ],
-              if (fields.pension) ...[
-                gap,
-                _amountField(_pensionAmount, l10n.policyFormPensionAmount),
-                gap,
-                label(l10n.policyFormPensionFrequency),
-                _ChoiceRow<PaymentMode>(
-                  values: PaymentMode.values,
-                  selected: _pensionFrequency,
-                  labelOf: (mode) => mode.label(l10n),
-                  onSelected: (mode) =>
-                      setState(() => _pensionFrequency = mode),
+              ),
+              SectionCard(
+                title: l10n.policyFormSectionPremium,
+                icon: Icons.currency_rupee,
+                color: AppColors.money,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    DateFormField(
+                      controller: _startDate,
+                      labelText: l10n.policyFormStartDate,
+                      hintText: l10n.clientFormDobHint,
+                      pickerTooltip: l10n.clientFormDobPick,
+                      firstDate: DateTime(1950),
+                      lastDate: DateTime(
+                        today.year + 1,
+                        today.month,
+                        today.day,
+                      ),
+                      validator: (value) => parseIndianDate(value ?? '') == null
+                          ? l10n.clientFormDobInvalid
+                          : null,
+                    ),
+                    if (fields.payType) ...[
+                      gap,
+                      label(l10n.policyFormPayType),
+                      _ChoiceRow<PremiumPayType>(
+                        values: PremiumPayType.values,
+                        selected: _payType,
+                        labelOf: (type) => type.label(l10n),
+                        onSelected: (type) => setState(() {
+                          _payType = type;
+                          _mode ??= PaymentMode.yearly;
+                        }),
+                      ),
+                    ],
+                    if (!isSingle) ...[
+                      gap,
+                      label(l10n.policyFormMode),
+                      _ChoiceRow<PaymentMode>(
+                        values: PaymentMode.values,
+                        selected: _mode,
+                        labelOf: (mode) => mode.label(l10n),
+                        onSelected: (mode) => setState(() => _mode = mode),
+                      ),
+                    ],
+                    gap,
+                    TextFormField(
+                      controller: _premium,
+                      decoration: rupeeDecoration(
+                        isSingle
+                            ? l10n.policyFormPremiumSingle
+                            : l10n.policyFormPremium,
+                      ),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      validator: requiredAmount(l10n),
+                    ),
+                    if (fields.term) ...[
+                      gap,
+                      TextFormField(
+                        controller: _term,
+                        decoration: InputDecoration(
+                          labelText: l10n.policyFormTerm,
+                          helperText: maturesOn == null || !fields.maturity
+                              ? null
+                              : l10n.policyFormMaturesOn(formatDate(maturesOn)),
+                        ),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: (value) => _years(value, isRequired: false),
+                      ),
+                    ],
+                    if (payType == PremiumPayType.limited) ...[
+                      gap,
+                      TextFormField(
+                        controller: _ppt,
+                        decoration: InputDecoration(
+                          labelText: l10n.policyFormPpt,
+                        ),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        validator: _validatePpt,
+                      ),
+                    ],
+                    if (!isSingle) ...[
+                      gap,
+                      DateFormField(
+                        controller: _paidUpTo,
+                        labelText: l10n.policyFormPaidUpTo,
+                        hintText: l10n.policyFormPaidUpToHint,
+                        pickerTooltip: l10n.clientFormDobPick,
+                        firstDate: DateTime(1950),
+                        lastDate: DateTime(2150),
+                        validator: (value) =>
+                            value == null ||
+                                value.isEmpty ||
+                                parseIndianDate(value) != null
+                            ? null
+                            : l10n.clientFormDobInvalid,
+                      ),
+                    ],
+                  ],
                 ),
-                gap,
-                DateFormField(
-                  controller: _pensionStart,
-                  labelText: l10n.policyFormPensionStart,
-                  hintText: l10n.clientFormDobHint,
-                  pickerTooltip: l10n.clientFormDobPick,
-                  firstDate: DateTime(1950),
-                  lastDate: DateTime(2150),
-                  validator: (value) =>
-                      value == null ||
-                          value.isEmpty ||
-                          parseIndianDate(value) != null
-                      ? null
-                      : l10n.clientFormDobInvalid,
+              ),
+              if (fields.cover != CoverKind.none ||
+                  fields.maturity ||
+                  fields.pension)
+                SectionCard(
+                  title: l10n.policyFormSectionCover,
+                  icon: Icons.savings_outlined,
+                  color: AppColors.success,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (fields.cover != CoverKind.none) ...[
+                        _amountField(
+                          _sumAssured,
+                          fields.cover == CoverKind.sumInsured
+                              ? l10n.policyFormSumInsured
+                              : l10n.policyFormSumAssured,
+                        ),
+                      ],
+                      if (fields.maturity) ...[
+                        gap,
+                        label(l10n.policyFormMaturityType),
+                        SegmentedButton<MaturityType>(
+                          segments: [
+                            ButtonSegment(
+                              value: MaturityType.guaranteed,
+                              label: Text(l10n.maturityGuaranteed),
+                            ),
+                            ButtonSegment(
+                              value: MaturityType.nonGuaranteed,
+                              label: Text(l10n.maturityNonGuaranteed),
+                            ),
+                          ],
+                          selected: {_effectiveMaturityType},
+                          onSelectionChanged: (selection) =>
+                              setState(() => _maturityType = selection.single),
+                        ),
+                        gap,
+                        if (_effectiveMaturityType == MaturityType.guaranteed)
+                          _amountField(
+                            _maturityGuaranteed,
+                            l10n.policyFormMaturityGuaranteed,
+                          )
+                        else ...[
+                          _amountField(
+                            _maturityAt4,
+                            l10n.policyFormMaturityAt4,
+                          ),
+                          gap,
+                          _amountField(
+                            _maturityAt8,
+                            l10n.policyFormMaturityAt8,
+                          ),
+                        ],
+                      ],
+                      if (fields.pension) ...[
+                        gap,
+                        _amountField(
+                          _pensionAmount,
+                          l10n.policyFormPensionAmount,
+                        ),
+                        gap,
+                        label(l10n.policyFormPensionFrequency),
+                        _ChoiceRow<PaymentMode>(
+                          values: PaymentMode.values,
+                          selected: _pensionFrequency,
+                          labelOf: (mode) => mode.label(l10n),
+                          onSelected: (mode) =>
+                              setState(() => _pensionFrequency = mode),
+                        ),
+                        gap,
+                        DateFormField(
+                          controller: _pensionStart,
+                          labelText: l10n.policyFormPensionStart,
+                          hintText: l10n.clientFormDobHint,
+                          pickerTooltip: l10n.clientFormDobPick,
+                          firstDate: DateTime(1950),
+                          lastDate: DateTime(2150),
+                          validator: (value) =>
+                              value == null ||
+                                  value.isEmpty ||
+                                  parseIndianDate(value) != null
+                              ? null
+                              : l10n.clientFormDobInvalid,
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-              ],
-              const SizedBox(height: 24),
               if (fields.survivalBenefits)
-                _ItemsSection<SurvivalBenefit>(
+                SectionCard(
                   title: l10n.policyFormBenefits,
-                  addLabel: l10n.policyFormAddBenefit,
-                  items: _benefits,
-                  titleOf: (b) => formatRupees(b.amountPaise),
-                  subtitleOf: (b) => formatDate(b.date),
-                  onAdd: () => showBenefitDialog(context),
-                  onEdit: (b) => showBenefitDialog(context, initial: b),
-                  onChanged: _refresh,
-                  extraAction: TextButton.icon(
-                    onPressed: _fillPayoutsByPattern,
-                    icon: const Icon(Icons.auto_awesome_outlined),
-                    label: Text(l10n.payoutPatternButton),
+                  icon: Icons.event_repeat,
+                  color: AppColors.info,
+                  child: _ItemsSection<SurvivalBenefit>(
+                    addLabel: l10n.policyFormAddBenefit,
+                    items: _benefits,
+                    titleOf: (b) => formatRupees(b.amountPaise),
+                    subtitleOf: (b) => formatDate(b.date),
+                    onAdd: () => showBenefitDialog(context),
+                    onEdit: (b) => showBenefitDialog(context, initial: b),
+                    onChanged: _refresh,
+                    extraAction: TextButton.icon(
+                      onPressed: _fillPayoutsByPattern,
+                      icon: const Icon(Icons.auto_awesome_outlined),
+                      label: Text(l10n.payoutPatternButton),
+                    ),
                   ),
                 ),
               if (fields.nominees)
-                _ItemsSection<Nominee>(
+                SectionCard(
                   title: l10n.policyFormNominees,
-                  addLabel: l10n.policyFormAddNominee,
-                  items: _nominees,
-                  titleOf: (n) => n.name,
-                  subtitleOf: (n) => [
-                    ?n.relation?.label(l10n),
-                    l10n.nomineeSummary(n.sharePercent),
-                    if (n.appointeeName != null)
-                      l10n.nomineeAppointeeSummary(n.appointeeName!),
-                  ].join(' · '),
-                  onAdd: () => showNomineeDialog(
-                    context,
-                    suggestedShare: remainingSharePercent(_nominees),
+                  icon: Icons.diversity_1_outlined,
+                  color: AppColors.family,
+                  child: _ItemsSection<Nominee>(
+                    addLabel: l10n.policyFormAddNominee,
+                    items: _nominees,
+                    titleOf: (n) => n.name,
+                    subtitleOf: (n) => [
+                      ?n.relation?.label(l10n),
+                      l10n.nomineeSummary(n.sharePercent),
+                      if (n.appointeeName != null)
+                        l10n.nomineeAppointeeSummary(n.appointeeName!),
+                    ].join(' · '),
+                    onAdd: () => showNomineeDialog(
+                      context,
+                      suggestedShare: remainingSharePercent(_nominees),
+                    ),
+                    onEdit: (n) => showNomineeDialog(
+                      context,
+                      initial: n,
+                      suggestedShare: n.sharePercent,
+                    ),
+                    onChanged: _refresh,
+                    validator: () => nomineeSharesAreValid(_nominees)
+                        ? null
+                        : l10n.nomineeSharesInvalid(
+                            totalSharePercent(_nominees),
+                          ),
                   ),
-                  onEdit: (n) => showNomineeDialog(
-                    context,
-                    initial: n,
-                    suggestedShare: n.sharePercent,
-                  ),
-                  onChanged: _refresh,
-                  validator: () => nomineeSharesAreValid(_nominees)
-                      ? null
-                      : l10n.nomineeSharesInvalid(totalSharePercent(_nominees)),
                 ),
               if (fields.riders)
-                _ItemsSection<Rider>(
+                SectionCard(
                   title: l10n.policyFormRiders,
-                  addLabel: l10n.policyFormAddRider,
-                  items: _riders,
-                  titleOf: (r) => r.name,
-                  subtitleOf: (r) => [
-                    if (r.coverPaise != null) formatRupees(r.coverPaise!),
-                    if (r.premiumPaise != null) formatRupees(r.premiumPaise!),
-                  ].join(' · '),
-                  onAdd: () => showRiderDialog(context),
-                  onEdit: (r) => showRiderDialog(context, initial: r),
-                  onChanged: _refresh,
-                ),
-              label(l10n.policyFormStatus),
-              _ChoiceRow<PolicyStatus>(
-                values: const [
-                  PolicyStatus.inForce,
-                  PolicyStatus.paidUp,
-                  PolicyStatus.surrendered,
-                  PolicyStatus.claimed,
-                ],
-                selected: _status,
-                labelOf: (status) => status == PolicyStatus.inForce
-                    ? l10n.statusAuto
-                    : status.label(l10n),
-                onSelected: (status) => setState(() => _status = status),
-              ),
-              gap,
-              TextFormField(
-                controller: _note,
-                decoration: InputDecoration(labelText: l10n.policyFormNote),
-                textCapitalization: TextCapitalization.sentences,
-                maxLines: 3,
-                minLines: 1,
-                maxLength: 1000,
-              ),
-              if (_source != null) ...[
-                gap,
-                InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: l10n.policyFormSource,
-                    suffixIcon: TextButton(
-                      onPressed: _pickSource,
-                      child: Text(l10n.clientFormChange),
-                    ),
+                  icon: Icons.add_moderator_outlined,
+                  color: AppColors.motor,
+                  child: _ItemsSection<Rider>(
+                    addLabel: l10n.policyFormAddRider,
+                    items: _riders,
+                    titleOf: (r) => r.name,
+                    subtitleOf: (r) => [
+                      if (r.coverPaise != null) formatRupees(r.coverPaise!),
+                      if (r.premiumPaise != null) formatRupees(r.premiumPaise!),
+                    ].join(' · '),
+                    onAdd: () => showRiderDialog(context),
+                    onEdit: (r) => showRiderDialog(context, initial: r),
+                    onChanged: _refresh,
                   ),
-                  child: Text(_source!.label(l10n, widget.codes)),
                 ),
-              ],
+              SectionCard(
+                title: l10n.policyFormSectionStatus,
+                icon: Icons.tune,
+                color: AppColors.neutral,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    label(l10n.policyFormStatus),
+                    _ChoiceRow<PolicyStatus>(
+                      values: const [
+                        PolicyStatus.inForce,
+                        PolicyStatus.paidUp,
+                        PolicyStatus.surrendered,
+                        PolicyStatus.claimed,
+                      ],
+                      selected: _status,
+                      labelOf: (status) => status == PolicyStatus.inForce
+                          ? l10n.statusAuto
+                          : status.label(l10n),
+                      colorOf: (status) => status == PolicyStatus.inForce
+                          ? AppColors.success
+                          : AppColors.neutral,
+                      onSelected: (status) => setState(() => _status = status),
+                    ),
+                    gap,
+                    TextFormField(
+                      controller: _note,
+                      decoration: InputDecoration(
+                        labelText: l10n.policyFormNote,
+                      ),
+                      textCapitalization: TextCapitalization.sentences,
+                      maxLines: 3,
+                      minLines: 1,
+                      maxLength: 1000,
+                    ),
+                    if (_source != null) ...[
+                      gap,
+                      InputDecorator(
+                        decoration: InputDecoration(
+                          labelText: l10n.policyFormSource,
+                          suffixIcon: TextButton(
+                            onPressed: _pickSource,
+                            child: Text(l10n.clientFormChange),
+                          ),
+                        ),
+                        child: Text(_source!.label(l10n, widget.codes)),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
               const SizedBox(height: 24),
               FilledButton(
                 onPressed: _saving ? null : _save,
@@ -1010,12 +1113,16 @@ class _ChoiceRow<T> extends StatelessWidget {
     required this.selected,
     required this.labelOf,
     required this.onSelected,
+    this.colorOf,
   });
 
   final List<T> values;
   final T? selected;
   final String Function(T) labelOf;
   final ValueChanged<T> onSelected;
+
+  /// Optional colour per value for the selected chip, e.g. by policy type.
+  final Color Function(T)? colorOf;
 
   @override
   Widget build(BuildContext context) {
@@ -1027,6 +1134,9 @@ class _ChoiceRow<T> extends StatelessWidget {
           ChoiceChip(
             label: Text(labelOf(value)),
             selected: value == selected,
+            selectedColor: colorOf == null
+                ? null
+                : Tone.of(context, colorOf!(value)).container,
             onSelected: (_) => onSelected(value),
           ),
       ],
@@ -1038,7 +1148,6 @@ class _ChoiceRow<T> extends StatelessWidget {
 /// remove. Edits [items] in place, then calls [onChanged].
 class _ItemsSection<T> extends StatelessWidget {
   const _ItemsSection({
-    required this.title,
     required this.addLabel,
     required this.items,
     required this.titleOf,
@@ -1050,7 +1159,6 @@ class _ItemsSection<T> extends StatelessWidget {
     this.extraAction,
   });
 
-  final String title;
   final String addLabel;
   final List<T> items;
   final String Function(T) titleOf;
@@ -1072,59 +1180,55 @@ class _ItemsSection<T> extends StatelessWidget {
 
     return FormField<void>(
       validator: (_) => validator?.call(),
-      builder: (field) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: theme.textTheme.labelLarge),
-            for (final (index, item) in items.indexed)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(titleOf(item)),
-                subtitle: Text(subtitleOf(item)),
-                onTap: () async {
-                  final edited = await onEdit(item);
-                  if (edited == null) return;
-                  items[index] = edited;
+      builder: (field) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (index, item) in items.indexed)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(titleOf(item)),
+              subtitle: Text(subtitleOf(item)),
+              onTap: () async {
+                final edited = await onEdit(item);
+                if (edited == null) return;
+                items[index] = edited;
+                onChanged();
+                field.didChange(null);
+              },
+              trailing: IconButton(
+                tooltip: l10n.actionRemove,
+                icon: const Icon(Icons.close),
+                onPressed: () {
+                  items.removeAt(index);
                   onChanged();
                   field.didChange(null);
                 },
-                trailing: IconButton(
-                  tooltip: l10n.actionRemove,
-                  icon: const Icon(Icons.close),
-                  onPressed: () {
-                    items.removeAt(index);
-                    onChanged();
-                    field.didChange(null);
-                  },
-                ),
               ),
-            Wrap(
-              children: [
-                TextButton.icon(
-                  onPressed: () async {
-                    final added = await onAdd();
-                    if (added == null) return;
-                    items.add(added);
-                    onChanged();
-                    field.didChange(null);
-                  },
-                  icon: const Icon(Icons.add),
-                  label: Text(addLabel),
-                ),
-                ?extraAction,
-              ],
             ),
-            if (field.errorText != null)
-              Text(
-                field.errorText!,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
+          Wrap(
+            children: [
+              TextButton.icon(
+                onPressed: () async {
+                  final added = await onAdd();
+                  if (added == null) return;
+                  items.add(added);
+                  onChanged();
+                  field.didChange(null);
+                },
+                icon: const Icon(Icons.add),
+                label: Text(addLabel),
               ),
-          ],
-        ),
+              ?extraAction,
+            ],
+          ),
+          if (field.errorText != null)
+            Text(
+              field.errorText!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+        ],
       ),
     );
   }

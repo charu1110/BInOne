@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
+import 'core/theme/app_sizes.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
@@ -19,6 +20,28 @@ class BinOneApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
+      builder: (context, child) => _AppTextScale(child: child!),
+    );
+  }
+}
+
+/// Applies [AppSizes.textScale] to every text in the app, while still
+/// following (up to a limit) the font size chosen in the phone's settings.
+class _AppTextScale extends StatelessWidget {
+  const _AppTextScale({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final phoneScale = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: AppSizes.maxPhoneTextScale)
+        .scale(1);
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: TextScaler.linear(phoneScale * AppSizes.textScale),
+      ),
+      child: child,
     );
   }
 }

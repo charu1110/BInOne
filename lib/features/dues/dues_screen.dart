@@ -14,6 +14,7 @@ import '../clients/domain/client.dart';
 import '../policies/data/policies_repository.dart';
 import '../policies/domain/policy_status.dart';
 import '../policies/presentation/premium_actions.dart';
+import 'due_bucket_style.dart';
 
 /// Every premium that needs attention, most urgent first: overdue (in
 /// grace), due today, this week, this month — and lapsed policies to revive.
@@ -53,32 +54,6 @@ class DuesScreen extends ConsumerWidget {
       body: body,
     );
   }
-}
-
-extension on DueBucket {
-  Color get color => switch (this) {
-    DueBucket.overdue => AppColors.warning,
-    DueBucket.today => AppColors.motor,
-    DueBucket.thisWeek => AppColors.info,
-    DueBucket.thisMonth => AppColors.neutral,
-    DueBucket.lapsed => AppColors.danger,
-  };
-
-  IconData get icon => switch (this) {
-    DueBucket.overdue => Icons.hourglass_bottom,
-    DueBucket.today => Icons.today,
-    DueBucket.thisWeek => Icons.date_range,
-    DueBucket.thisMonth => Icons.calendar_month_outlined,
-    DueBucket.lapsed => Icons.error_outline,
-  };
-
-  String label(AppLocalizations l10n) => switch (this) {
-    DueBucket.overdue => l10n.duesOverdue,
-    DueBucket.today => l10n.duesToday,
-    DueBucket.thisWeek => l10n.duesThisWeek,
-    DueBucket.thisMonth => l10n.duesThisMonth,
-    DueBucket.lapsed => l10n.duesLapsed,
-  };
 }
 
 class _DuesList extends StatelessWidget {

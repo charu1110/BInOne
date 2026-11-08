@@ -117,6 +117,7 @@ void main() {
     expect(saved.type, CodeType.partner);
     expect(saved.holder, CodeHolder.family);
     expect(saved.holderName, 'Sunita');
+    expect(find.text('Code saved'), findsOneWidget);
   });
 
   testWidgets('a company not in the list can be typed in', (tester) async {
