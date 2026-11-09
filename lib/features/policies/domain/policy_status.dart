@@ -34,7 +34,7 @@ class PolicyState {
 DateTime? dueDateAt(Policy policy, int index) {
   final mode = policy.paymentMode;
   if (mode == null || index < 0) return null;
-  final due = addMonths(policy.startDate, index * monthsBetweenPremiums(mode));
+  final due = addMonths(policy.startDate, index * monthsBetweenDues(policy));
   final payingYears = premiumPayingYears(policy);
   if (payingYears != null &&
       !due.isBefore(addYears(policy.startDate, payingYears))) {

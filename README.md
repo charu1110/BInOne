@@ -143,6 +143,7 @@ Most of the app's look, lists and rules live in **one file each**, so a change t
 | Plan kinds (savings, term, pension, family floater…) | `lib/features/policies/domain/plan_kinds.dart` | |
 | Which form fields each policy type/kind shows | `lib/features/policies/domain/policy_type_fields.dart` | |
 | Grace days (30 / 15 / 0) | `lib/features/policies/domain/grace_periods.dart` | |
+| Health waiting-period defaults (30 days / 36 / 24 months), IRDAI caps, policy-period choices | `lib/features/policies/domain/health_rules.dart` | Tested in `test/features/policies/health_rules_test.dart` |
 | Status rules (in force → in grace → lapsed) | `lib/features/policies/domain/policy_status.dart` | Covered by `test/features/policies/policy_status_test.dart` |
 | Who may read/write what | `firestore.rules` | Then `firebase deploy --only firestore:rules` |
 

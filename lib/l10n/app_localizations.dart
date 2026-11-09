@@ -1372,6 +1372,270 @@ abstract class AppLocalizations {
   /// **'Status & notes'**
   String get policyFormSectionStatus;
 
+  /// No description provided for @healthMembersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Members covered'**
+  String get healthMembersTitle;
+
+  /// No description provided for @healthMembersOnlyProposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name} is covered. For a family floater, add the others.'**
+  String healthMembersOnlyProposer(String name);
+
+  /// No description provided for @healthAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get healthAddMember;
+
+  /// No description provided for @healthAddFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 family member} other{Add whole family ({count})}}'**
+  String healthAddFamily(int count);
+
+  /// No description provided for @healthAddMemberClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a client'**
+  String get healthAddMemberClient;
+
+  /// No description provided for @healthAddMemberPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a person'**
+  String get healthAddMemberPerson;
+
+  /// No description provided for @healthAddMemberPersonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For someone who isn\'t your client, e.g. a parent'**
+  String get healthAddMemberPersonHint;
+
+  /// No description provided for @healthMemberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get healthMemberTitle;
+
+  /// No description provided for @healthMemberRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation to proposer'**
+  String get healthMemberRelation;
+
+  /// No description provided for @healthMemberProposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposer'**
+  String get healthMemberProposer;
+
+  /// No description provided for @healthMemberAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}'**
+  String healthMemberAge(int age);
+
+  /// No description provided for @healthMemberSumInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Own sum insured (₹, only if not shared)'**
+  String get healthMemberSumInsured;
+
+  /// No description provided for @healthMemberConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-existing illnesses (optional)'**
+  String get healthMemberConditions;
+
+  /// No description provided for @healthMemberConditionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Diabetes, BP'**
+  String get healthMemberConditionsHint;
+
+  /// No description provided for @healthMemberHas.
+  ///
+  /// In en, this message translates to:
+  /// **'Has: {conditions}'**
+  String healthMemberHas(String conditions);
+
+  /// No description provided for @healthBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'No-claim bonus earned (₹, optional)'**
+  String get healthBonus;
+
+  /// No description provided for @healthBonusHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra cover added for claim-free years'**
+  String get healthBonusHelp;
+
+  /// No description provided for @healthDeductible.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductible (₹, optional)'**
+  String get healthDeductible;
+
+  /// No description provided for @healthPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy period'**
+  String get healthPeriod;
+
+  /// No description provided for @healthWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting periods & limits'**
+  String get healthWaitingTitle;
+
+  /// No description provided for @healthWaitingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual values filled: {initial} days first, {ped} months for pre-existing illnesses, {specific} months for named diseases.'**
+  String healthWaitingSummary(String initial, String ped, String specific);
+
+  /// No description provided for @healthWaitingChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change / add porting & limits'**
+  String get healthWaitingChange;
+
+  /// No description provided for @healthCoveredSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuously covered since'**
+  String get healthCoveredSince;
+
+  /// No description provided for @healthCoveredSinceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if this policy was ported or continues an older one — waiting periods count from that first date. Leave empty for a new policy.'**
+  String get healthCoveredSinceHelp;
+
+  /// No description provided for @healthPreviousInsurer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ported from (previous insurer)'**
+  String get healthPreviousInsurer;
+
+  /// No description provided for @healthInitialWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'First waiting (days)'**
+  String get healthInitialWaiting;
+
+  /// No description provided for @healthPedWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-existing illness waiting (months)'**
+  String get healthPedWaiting;
+
+  /// No description provided for @healthSpecificWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Named diseases waiting (months)'**
+  String get healthSpecificWaiting;
+
+  /// No description provided for @healthWaitingMax.
+  ///
+  /// In en, this message translates to:
+  /// **'IRDAI allows at most {max} months'**
+  String healthWaitingMax(int max);
+
+  /// No description provided for @healthNumberInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number'**
+  String get healthNumberInvalid;
+
+  /// No description provided for @healthCoPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Co-pay'**
+  String get healthCoPay;
+
+  /// No description provided for @healthPercentInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to 100'**
+  String get healthPercentInvalid;
+
+  /// No description provided for @healthRoomRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Room rent limit'**
+  String get healthRoomRent;
+
+  /// No description provided for @healthRoomRentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Single private room'**
+  String get healthRoomRentHint;
+
+  /// No description provided for @healthTotalCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Health cover'**
+  String get healthTotalCover;
+
+  /// No description provided for @healthCoverBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{sumInsured} sum insured + {bonus} bonus'**
+  String healthCoverBreakdown(String sumInsured, String bonus);
+
+  /// No description provided for @healthWaitingTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting periods'**
+  String get healthWaitingTimeline;
+
+  /// No description provided for @healthWaitingInitial.
+  ///
+  /// In en, this message translates to:
+  /// **'Illnesses covered'**
+  String get healthWaitingInitial;
+
+  /// No description provided for @healthWaitingPed.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-existing illnesses covered'**
+  String get healthWaitingPed;
+
+  /// No description provided for @healthWaitingSpecific.
+  ///
+  /// In en, this message translates to:
+  /// **'Named diseases covered'**
+  String get healthWaitingSpecific;
+
+  /// No description provided for @healthWaitingMoratorium.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim can\'t be refused for non-disclosure'**
+  String get healthWaitingMoratorium;
+
+  /// No description provided for @healthFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String healthFrom(String date);
+
+  /// No description provided for @healthSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date} ✓'**
+  String healthSince(String date);
+
+  /// No description provided for @healthWaitingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from {date}. Accidents are covered from day one. Sum insured added later has its own waiting.'**
+  String healthWaitingNote(String date);
+
   /// No description provided for @policyFormDuplicateNumber.
   ///
   /// In en, this message translates to:

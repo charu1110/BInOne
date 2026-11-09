@@ -29,6 +29,7 @@ import '../domain/policy.dart';
 import '../domain/policy_rules.dart';
 import '../domain/policy_status.dart';
 import '../domain/policy_type_fields.dart';
+import 'health_form.dart';
 import 'policy_item_dialogs.dart';
 import 'policy_labels.dart';
 import 'source_picker.dart';
@@ -206,6 +207,12 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
   late final List<Rider> _riders = [...?_initial?.riders];
   late final List<SurvivalBenefit> _benefits = [...?_initial?.survivalBenefits];
   late PolicySource? _source = _initial?.source;
+
+  /// Health-only parts: members, bonus, waiting periods, limits.
+  late final _health = HealthFormData(
+    _initial?.health,
+    olderInsured: _initial?.type == PolicyType.health ? _initialInsured : null,
+  );
   bool _saving = false;
 
   bool get _isEditing => _initial != null;
@@ -243,6 +250,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     ]) {
       controller.dispose();
     }
+    _health.dispose();
     super.dispose();
   }
 
@@ -307,7 +315,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       items: [for (final k in planKindsFor(_type)) (id: k.id, name: k.name)],
       typedId: customKindId,
     );
-    if (choice == null) return;
+    if (choice == null || !mounted) return;
     setState(() => _kind = choice);
     field.didChange(null);
   }
@@ -404,7 +412,13 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       loanPaise: initial?.loanPaise,
       surrenderValuePaise: initial?.surrenderValuePaise,
       valuesAsOn: initial?.valuesAsOn,
-      insured: _insuredChoice == _InsuredChoice.proposer ? null : _insured,
+      // Health policies list their members instead of one insured person.
+      insured: fields.healthDetails || _insuredChoice == _InsuredChoice.proposer
+          ? null
+          : _insured,
+      health: fields.healthDetails
+          ? _health.build(withDeductible: fields.deductible)
+          : null,
       nominees: fields.nominees ? List.of(_nominees) : const [],
       riders: fields.riders ? List.of(_riders) : const [],
       survivalBenefits: fields.survivalBenefits
@@ -628,6 +642,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
               ),
               gap,
               SectionCard(
+                key: const ValueKey('people'),
                 title: l10n.policyFormSectionPeople,
                 icon: Icons.people_outline,
                 color: AppColors.people,
@@ -644,47 +659,59 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                       ),
                       child: Text(proposerName),
                     ),
-                    gap,
-                    label(l10n.policyFormInsured),
-                    SegmentedButton<_InsuredChoice>(
-                      segments: [
-                        ButtonSegment(
-                          value: _InsuredChoice.proposer,
-                          label: Text(l10n.policyFormInsuredSame),
-                        ),
-                        ButtonSegment(
-                          value: _InsuredChoice.someoneElse,
-                          label: Text(l10n.policyFormInsuredOther),
-                        ),
-                      ],
-                      selected: {_insuredChoice},
-                      onSelectionChanged: (selection) =>
-                          setState(() => _insuredChoice = selection.single),
-                    ),
-                    if (_insuredChoice == _InsuredChoice.someoneElse) ...[
+                    if (!fields.healthDetails) ...[
                       gap,
-                      FormField<void>(
-                        validator: (_) => _insured == null
-                            ? l10n.policyFormChooseClient
-                            : null,
-                        builder: (field) => InkWell(
-                          onTap: () => _pickInsured(field),
-                          child: InputDecorator(
-                            decoration: InputDecoration(
-                              labelText: l10n.policyFormInsuredPick,
-                              errorText: field.errorText,
-                              suffixIcon: const Icon(Icons.arrow_drop_down),
+                      label(l10n.policyFormInsured),
+                      SegmentedButton<_InsuredChoice>(
+                        segments: [
+                          ButtonSegment(
+                            value: _InsuredChoice.proposer,
+                            label: Text(l10n.policyFormInsuredSame),
+                          ),
+                          ButtonSegment(
+                            value: _InsuredChoice.someoneElse,
+                            label: Text(l10n.policyFormInsuredOther),
+                          ),
+                        ],
+                        selected: {_insuredChoice},
+                        onSelectionChanged: (selection) =>
+                            setState(() => _insuredChoice = selection.single),
+                      ),
+                      if (_insuredChoice == _InsuredChoice.someoneElse) ...[
+                        gap,
+                        FormField<void>(
+                          validator: (_) => _insured == null
+                              ? l10n.policyFormChooseClient
+                              : null,
+                          builder: (field) => InkWell(
+                            onTap: () => _pickInsured(field),
+                            child: InputDecorator(
+                              decoration: InputDecoration(
+                                labelText: l10n.policyFormInsuredPick,
+                                errorText: field.errorText,
+                                suffixIcon: const Icon(Icons.arrow_drop_down),
+                              ),
+                              isEmpty: _insured == null,
+                              child: Text(_insuredName ?? ''),
                             ),
-                            isEmpty: _insured == null,
-                            child: Text(_insuredName ?? ''),
                           ),
                         ),
-                      ),
+                      ],
                     ],
                   ],
                 ),
               ),
+              if (fields.healthDetails)
+                HealthMembersCard(
+                  key: const ValueKey('members'),
+                  data: _health,
+                  clients: widget.clients,
+                  proposerId: _proposerId,
+                  pickClient: _pickClient,
+                  onChanged: _refresh,
+                ),
               SectionCard(
+                key: const ValueKey('plan'),
                 title: l10n.policyFormSectionPlan,
                 icon: _type.icon,
                 color: _type.color,
@@ -771,6 +798,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 ),
               ),
               SectionCard(
+                key: const ValueKey('premium'),
                 title: l10n.policyFormSectionPremium,
                 icon: Icons.currency_rupee,
                 color: AppColors.money,
@@ -883,6 +911,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                   fields.maturity ||
                   fields.pension)
                 SectionCard(
+                  key: const ValueKey('cover'),
                   title: l10n.policyFormSectionCover,
                   icon: Icons.savings_outlined,
                   color: AppColors.success,
@@ -897,6 +926,12 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                               : l10n.policyFormSumAssured,
                         ),
                       ],
+                      if (fields.healthDetails)
+                        HealthCoverFields(
+                          data: _health,
+                          withDeductible: fields.deductible,
+                          onChanged: _refresh,
+                        ),
                       if (fields.maturity) ...[
                         gap,
                         label(l10n.policyFormMaturityType),
@@ -967,8 +1002,15 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                     ],
                   ),
                 ),
+              if (fields.healthDetails)
+                HealthWaitingCard(
+                  key: const ValueKey('waiting'),
+                  data: _health,
+                  onChanged: _refresh,
+                ),
               if (fields.survivalBenefits)
                 SectionCard(
+                  key: const ValueKey('benefits'),
                   title: l10n.policyFormBenefits,
                   icon: Icons.event_repeat,
                   color: AppColors.info,
@@ -989,6 +1031,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 ),
               if (fields.nominees)
                 SectionCard(
+                  key: const ValueKey('nominees'),
                   title: l10n.policyFormNominees,
                   icon: Icons.diversity_1_outlined,
                   color: AppColors.family,
@@ -1021,6 +1064,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 ),
               if (fields.riders)
                 SectionCard(
+                  key: const ValueKey('riders'),
                   title: l10n.policyFormRiders,
                   icon: Icons.add_moderator_outlined,
                   color: AppColors.motor,
@@ -1038,6 +1082,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                   ),
                 ),
               SectionCard(
+                key: const ValueKey('status'),
                 title: l10n.policyFormSectionStatus,
                 icon: Icons.tune,
                 color: AppColors.neutral,

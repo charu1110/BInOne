@@ -1,3 +1,4 @@
+import 'package:binone/features/clients/domain/client.dart';
 import 'package:binone/features/policies/domain/policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -329,5 +330,67 @@ void main() {
     await tapOn(tester, find.widgetWithText(ChoiceChip, 'LIC · TEST123'));
     expect(find.text('Ravi Test'), findsOneWidget);
     expect(find.text('Asha Test'), findsNothing);
+  });
+
+  testWidgets('a family floater adds the whole family in one tap', (
+    tester,
+  ) async {
+    final app = await pumpApp(
+      tester,
+      codes: FakeCodesRepository([licCode]),
+      clients: FakeClientsRepository([
+        sampleClient('c1', 'Ravi Test'),
+        sampleClient(
+          'c2',
+          'Sita Test',
+          familyHeadId: 'c1',
+          relation: FamilyRelation.spouse,
+        ),
+        sampleClient(
+          'c3',
+          'Anu Test',
+          familyHeadId: 'c1',
+          relation: FamilyRelation.daughter,
+        ),
+      ]),
+    );
+    await openTab(tester, 'Clients');
+    await tapOn(tester, find.text('Ravi Test'));
+    await tapOn(tester, find.text('Add policy'));
+    await chooseCompany(tester, 'LIC', label: 'Company *');
+    await enterField(tester, 'Policy number *', 'HF 1001');
+    await tapOn(tester, find.text('Health'));
+    await tester.tap(find.text('Family floater'));
+    await tester.pumpAndSettle();
+    await enterField(tester, 'Start date (DOC) *', '01042025');
+    await enterField(tester, 'Premium per instalment (₹) *', '18,500');
+    await enterField(tester, 'Sum insured (₹, optional)', '5,00,000');
+    await enterField(tester, 'No-claim bonus earned (₹, optional)', '50,000');
+
+    // Waiting periods are already filled with the usual values.
+    expect(find.textContaining('Usual values filled'), findsOneWidget);
+    await tapOn(tester, find.text('Add whole family (2)'));
+    expect(find.text('Sita Test'), findsOneWidget);
+    expect(find.text('Anu Test'), findsOneWidget);
+
+    await tapOn(tester, find.text('Save'));
+    await tapOn(tester, find.text('LIC · TEST123'));
+
+    final saved = app.policies.policies.single;
+    expect(saved.insured, isNull);
+    final health = saved.health!;
+    expect(
+      health.members.map((m) => m.person.clientId),
+      unorderedEquals(['c1', 'c2', 'c3']),
+    );
+    expect(health.bonusPaise, 5000000);
+    expect(health.initialWaitingDays, 30);
+    expect(health.preExistingWaitingMonths, 36);
+    expect(health.specificWaitingMonths, 24);
+
+    // The policy page shows the total cover and the waiting timeline.
+    expect(find.text('₹5,50,000'), findsOneWidget);
+    await scrollTo(tester, find.text('Pre-existing illnesses covered'));
+    expect(find.text('From 01-04-2028'), findsOneWidget);
   });
 }

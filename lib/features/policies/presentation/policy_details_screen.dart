@@ -19,6 +19,7 @@ import '../domain/policy_rules.dart';
 import '../domain/policy_status.dart';
 import '../domain/policy_type_fields.dart';
 import '../domain/premium_payment.dart';
+import 'health_details_cards.dart';
 import 'policy_labels.dart';
 import 'premium_actions.dart';
 import 'status_style.dart';
@@ -119,22 +120,24 @@ class _PolicyDetails extends ConsumerWidget {
                   ? null
                   : () => context.push(AppRoutes.clientDetails(proposer.id!)),
             ),
-            (
-              l10n.policyDetailsInsured,
-              switch (insured) {
-                null => l10n.policyFormInsuredSame,
-                _ when insuredClient != null => insuredClient.name,
-                InsuredPerson(:final name, :final relation) => [
-                  name ?? '—',
-                  ?relation?.label(l10n),
-                ].join(' · '),
-              },
-              insuredClient == null
-                  ? null
-                  : () => context.push(
-                      AppRoutes.clientDetails(insuredClient.id!),
-                    ),
-            ),
+            // Health policies show their members in their own card.
+            if (policy.health == null)
+              (
+                l10n.policyDetailsInsured,
+                switch (insured) {
+                  null => l10n.policyFormInsuredSame,
+                  _ when insuredClient != null => insuredClient.name,
+                  InsuredPerson(:final name, :final relation) => [
+                    name ?? '—',
+                    ?relation?.label(l10n),
+                  ].join(' · '),
+                },
+                insuredClient == null
+                    ? null
+                    : () => context.push(
+                        AppRoutes.clientDetails(insuredClient.id!),
+                      ),
+              ),
             (l10n.policyFormSource, policy.source.label(l10n, codes), null),
           ],
         ),
@@ -178,6 +181,7 @@ class _PolicyDetails extends ConsumerWidget {
               ),
           ],
         ),
+        ...healthDetailsCards(context, policy, clients),
         if (_benefitRows(l10n, maturesOn, fields) case final rows
             when rows.isNotEmpty)
           _Section(

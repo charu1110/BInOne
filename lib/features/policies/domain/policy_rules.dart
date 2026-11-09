@@ -25,6 +25,14 @@ int monthsBetweenPremiums(PaymentMode mode) => switch (mode) {
   PaymentMode.monthly => 1,
 };
 
+/// Months from one due date to the next. A yearly-paid multi-year health
+/// plan (2 or 3 years) is paid once per period.
+int monthsBetweenDues(Policy policy) {
+  final mode = policy.paymentMode!;
+  final years = policy.health?.periodYears ?? 1;
+  return mode == PaymentMode.yearly ? 12 * years : monthsBetweenPremiums(mode);
+}
+
 /// Years over which premiums are paid: the whole term for regular pay, the
 /// premium-paying term for limited pay, none for single pay. Null if unknown.
 int? premiumPayingYears(Policy policy) => switch (policy.payType) {

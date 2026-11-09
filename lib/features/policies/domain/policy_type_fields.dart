@@ -16,6 +16,8 @@ class PolicyTypeFields {
     this.pension = false,
     this.riders = false,
     this.nominees = true,
+    this.healthDetails = false,
+    this.deductible = false,
   });
 
   final CoverKind cover;
@@ -36,6 +38,13 @@ class PolicyTypeFields {
   final bool pension;
   final bool riders;
   final bool nominees;
+
+  /// Members covered, bonus, policy period, waiting periods and limits.
+  /// Replaces the single "insured person" choice.
+  final bool healthDetails;
+
+  /// Top-up plans pay only above a deductible.
+  final bool deductible;
 }
 
 const _lifeSavings = PolicyTypeFields(
@@ -55,7 +64,19 @@ const _health = PolicyTypeFields(
   cover: CoverKind.sumInsured,
   payType: false,
   term: false,
+  healthDetails: true,
 );
+
+/// Health plan kinds that differ from a regular health plan.
+const _healthKinds = <String, PolicyTypeFields>{
+  'superTopUp': PolicyTypeFields(
+    cover: CoverKind.sumInsured,
+    payType: false,
+    term: false,
+    healthDetails: true,
+    deductible: true,
+  ),
+};
 
 const _motor = PolicyTypeFields(
   cover: CoverKind.none,
@@ -74,7 +95,7 @@ const _other = PolicyTypeFields(
 
 PolicyTypeFields fieldsFor(PolicyType type, [String? kindId]) => switch (type) {
   PolicyType.life => _lifeKinds[kindId] ?? _lifeSavings,
-  PolicyType.health => _health,
+  PolicyType.health => _healthKinds[kindId] ?? _health,
   PolicyType.motor => _motor,
   PolicyType.other => _other,
 };

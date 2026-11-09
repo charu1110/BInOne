@@ -1,5 +1,6 @@
 import '../../../core/utils/dates.dart';
 import '../../clients/domain/client.dart';
+import 'health_details.dart';
 
 /// The main kind of cover. Life and health are refined by a plan kind
 /// (plan_kinds.dart), e.g. life + pension plan.
@@ -245,6 +246,7 @@ class Policy {
     this.nominees = const [],
     this.riders = const [],
     this.survivalBenefits = const [],
+    this.health,
     this.note,
   });
 
@@ -306,6 +308,9 @@ class Policy {
   final List<Rider> riders;
   final List<SurvivalBenefit> survivalBenefits;
   final PolicySource source;
+
+  /// Health policies only.
+  final HealthDetails? health;
   final String? note;
 
   Policy copyWith({String? id, DateTime? paidUpTo}) => Policy(
@@ -343,6 +348,7 @@ class Policy {
     nominees: nominees,
     riders: riders,
     survivalBenefits: survivalBenefits,
+    health: health,
     note: note,
   );
 
@@ -383,6 +389,7 @@ class Policy {
     if (riders.isNotEmpty) 'riders': [for (final r in riders) r.toMap()],
     if (survivalBenefits.isNotEmpty)
       'survivalBenefits': [for (final b in survivalBenefits) b.toMap()],
+    if (health != null) 'health': health!.toMap(),
     'note': ?note,
   };
 
@@ -402,6 +409,7 @@ class Policy {
     }
 
     final insured = map['insured'] as Map?;
+    final health = map['health'] as Map?;
     final maturityType = map['maturityType'] as String?;
     final (type, kindId, kindName) = _readType(map);
 
@@ -449,6 +457,9 @@ class Policy {
       nominees: list('nominees', Nominee.fromMap),
       riders: list('riders', Rider.fromMap),
       survivalBenefits: list('survivalBenefits', SurvivalBenefit.fromMap),
+      health: health == null
+          ? null
+          : HealthDetails.fromMap(Map<String, dynamic>.from(health)),
       note: map['note'] as String?,
     );
   }

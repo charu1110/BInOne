@@ -319,6 +319,80 @@
   "policyFormSectionPremium": "Premium",
   "policyFormSectionCover": "Cover & maturity",
   "policyFormSectionStatus": "Status & notes",
+  "healthMembersTitle": "Members covered",
+  "healthMembersOnlyProposer": "Only {name} is covered. For a family floater, add the others.",
+  "@healthMembersOnlyProposer": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "healthAddMember": "Add member",
+  "healthAddFamily": "{count, plural, =1{Add 1 family member} other{Add whole family ({count})}}",
+  "@healthAddFamily": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "healthAddMemberClient": "Pick a client",
+  "healthAddMemberPerson": "Type a person",
+  "healthAddMemberPersonHint": "For someone who isn't your client, e.g. a parent",
+  "healthMemberTitle": "Member",
+  "healthMemberRelation": "Relation to proposer",
+  "healthMemberProposer": "Proposer",
+  "healthMemberAge": "Age {age}",
+  "@healthMemberAge": {
+    "placeholders": {"age": {"type": "int"}}
+  },
+  "healthMemberSumInsured": "Own sum insured (₹, only if not shared)",
+  "healthMemberConditions": "Pre-existing illnesses (optional)",
+  "healthMemberConditionsHint": "e.g. Diabetes, BP",
+  "healthMemberHas": "Has: {conditions}",
+  "@healthMemberHas": {
+    "placeholders": {"conditions": {"type": "String"}}
+  },
+  "healthBonus": "No-claim bonus earned (₹, optional)",
+  "healthBonusHelp": "Extra cover added for claim-free years",
+  "healthDeductible": "Deductible (₹, optional)",
+  "healthPeriod": "Policy period",
+  "healthWaitingTitle": "Waiting periods & limits",
+  "healthWaitingSummary": "Usual values filled: {initial} days first, {ped} months for pre-existing illnesses, {specific} months for named diseases.",
+  "@healthWaitingSummary": {
+    "placeholders": {"initial": {"type": "String"}, "ped": {"type": "String"}, "specific": {"type": "String"}}
+  },
+  "healthWaitingChange": "Change / add porting & limits",
+  "healthCoveredSince": "Continuously covered since",
+  "healthCoveredSinceHelp": "Only if this policy was ported or continues an older one — waiting periods count from that first date. Leave empty for a new policy.",
+  "healthPreviousInsurer": "Ported from (previous insurer)",
+  "healthInitialWaiting": "First waiting (days)",
+  "healthPedWaiting": "Pre-existing illness waiting (months)",
+  "healthSpecificWaiting": "Named diseases waiting (months)",
+  "healthWaitingMax": "IRDAI allows at most {max} months",
+  "@healthWaitingMax": {
+    "placeholders": {"max": {"type": "int"}}
+  },
+  "healthNumberInvalid": "Enter a whole number",
+  "healthCoPay": "Co-pay",
+  "healthPercentInvalid": "Enter 0 to 100",
+  "healthRoomRent": "Room rent limit",
+  "healthRoomRentHint": "e.g. Single private room",
+  "healthTotalCover": "Health cover",
+  "healthCoverBreakdown": "{sumInsured} sum insured + {bonus} bonus",
+  "@healthCoverBreakdown": {
+    "placeholders": {"sumInsured": {"type": "String"}, "bonus": {"type": "String"}}
+  },
+  "healthWaitingTimeline": "Waiting periods",
+  "healthWaitingInitial": "Illnesses covered",
+  "healthWaitingPed": "Pre-existing illnesses covered",
+  "healthWaitingSpecific": "Named diseases covered",
+  "healthWaitingMoratorium": "Claim can't be refused for non-disclosure",
+  "healthFrom": "From {date}",
+  "@healthFrom": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "healthSince": "Since {date} ✓",
+  "@healthSince": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "healthWaitingNote": "Counted from {date}. Accidents are covered from day one. Sum insured added later has its own waiting.",
+  "@healthWaitingNote": {
+    "placeholders": {"date": {"type": "String"}}
+  },
   "policyFormDuplicateNumber": "This policy number already exists for {company}.",
   "@policyFormDuplicateNumber": {
     "placeholders": {

@@ -714,6 +714,168 @@ class AppLocalizationsEn extends AppLocalizations {
   String get policyFormSectionStatus => 'Status & notes';
 
   @override
+  String get healthMembersTitle => 'Members covered';
+
+  @override
+  String healthMembersOnlyProposer(String name) {
+    return 'Only $name is covered. For a family floater, add the others.';
+  }
+
+  @override
+  String get healthAddMember => 'Add member';
+
+  @override
+  String healthAddFamily(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add whole family ($count)',
+      one: 'Add 1 family member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get healthAddMemberClient => 'Pick a client';
+
+  @override
+  String get healthAddMemberPerson => 'Type a person';
+
+  @override
+  String get healthAddMemberPersonHint =>
+      'For someone who isn\'t your client, e.g. a parent';
+
+  @override
+  String get healthMemberTitle => 'Member';
+
+  @override
+  String get healthMemberRelation => 'Relation to proposer';
+
+  @override
+  String get healthMemberProposer => 'Proposer';
+
+  @override
+  String healthMemberAge(int age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get healthMemberSumInsured =>
+      'Own sum insured (₹, only if not shared)';
+
+  @override
+  String get healthMemberConditions => 'Pre-existing illnesses (optional)';
+
+  @override
+  String get healthMemberConditionsHint => 'e.g. Diabetes, BP';
+
+  @override
+  String healthMemberHas(String conditions) {
+    return 'Has: $conditions';
+  }
+
+  @override
+  String get healthBonus => 'No-claim bonus earned (₹, optional)';
+
+  @override
+  String get healthBonusHelp => 'Extra cover added for claim-free years';
+
+  @override
+  String get healthDeductible => 'Deductible (₹, optional)';
+
+  @override
+  String get healthPeriod => 'Policy period';
+
+  @override
+  String get healthWaitingTitle => 'Waiting periods & limits';
+
+  @override
+  String healthWaitingSummary(String initial, String ped, String specific) {
+    return 'Usual values filled: $initial days first, $ped months for pre-existing illnesses, $specific months for named diseases.';
+  }
+
+  @override
+  String get healthWaitingChange => 'Change / add porting & limits';
+
+  @override
+  String get healthCoveredSince => 'Continuously covered since';
+
+  @override
+  String get healthCoveredSinceHelp =>
+      'Only if this policy was ported or continues an older one — waiting periods count from that first date. Leave empty for a new policy.';
+
+  @override
+  String get healthPreviousInsurer => 'Ported from (previous insurer)';
+
+  @override
+  String get healthInitialWaiting => 'First waiting (days)';
+
+  @override
+  String get healthPedWaiting => 'Pre-existing illness waiting (months)';
+
+  @override
+  String get healthSpecificWaiting => 'Named diseases waiting (months)';
+
+  @override
+  String healthWaitingMax(int max) {
+    return 'IRDAI allows at most $max months';
+  }
+
+  @override
+  String get healthNumberInvalid => 'Enter a whole number';
+
+  @override
+  String get healthCoPay => 'Co-pay';
+
+  @override
+  String get healthPercentInvalid => 'Enter 0 to 100';
+
+  @override
+  String get healthRoomRent => 'Room rent limit';
+
+  @override
+  String get healthRoomRentHint => 'e.g. Single private room';
+
+  @override
+  String get healthTotalCover => 'Health cover';
+
+  @override
+  String healthCoverBreakdown(String sumInsured, String bonus) {
+    return '$sumInsured sum insured + $bonus bonus';
+  }
+
+  @override
+  String get healthWaitingTimeline => 'Waiting periods';
+
+  @override
+  String get healthWaitingInitial => 'Illnesses covered';
+
+  @override
+  String get healthWaitingPed => 'Pre-existing illnesses covered';
+
+  @override
+  String get healthWaitingSpecific => 'Named diseases covered';
+
+  @override
+  String get healthWaitingMoratorium =>
+      'Claim can\'t be refused for non-disclosure';
+
+  @override
+  String healthFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String healthSince(String date) {
+    return 'Since $date ✓';
+  }
+
+  @override
+  String healthWaitingNote(String date) {
+    return 'Counted from $date. Accidents are covered from day one. Sum insured added later has its own waiting.';
+  }
+
+  @override
   String policyFormDuplicateNumber(String company) {
     return 'This policy number already exists for $company.';
   }
