@@ -15,6 +15,8 @@ import '../clients/data/clients_repository.dart';
 import '../clients/domain/client.dart';
 import '../codes/data/codes_repository.dart';
 import '../dues/due_bucket_style.dart';
+import '../followups/follow_ups_card.dart';
+import '../occasions/occasions_card.dart';
 import '../policies/data/policies_repository.dart';
 import '../policies/domain/policy.dart';
 import '../policies/domain/policy_status.dart';
@@ -53,6 +55,8 @@ class DashboardScreen extends ConsumerWidget {
           today,
         ),
         clientsById: {for (final c in clients.requireValue) c.id: c},
+        clients: clients.requireValue,
+        policies: policies.requireValue,
         hasCodes: codes.requireValue.isNotEmpty,
         today: today,
       );
@@ -69,12 +73,16 @@ class _Dashboard extends StatelessWidget {
   const _Dashboard({
     required this.summary,
     required this.clientsById,
+    required this.clients,
+    required this.policies,
     required this.hasCodes,
     required this.today,
   });
 
   final DashboardSummary summary;
   final Map<String?, Client> clientsById;
+  final List<Client> clients;
+  final List<Policy> policies;
   final bool hasCodes;
   final DateTime today;
 
@@ -114,6 +122,8 @@ class _Dashboard extends StatelessWidget {
                   ],
                 ),
         ),
+        FollowUpsCard(clients: clients, today: today),
+        OccasionsCard(clients: clients, policies: policies, today: today),
         SectionCard(
           title: l10n.dashboardBook,
           icon: Icons.donut_small_outlined,

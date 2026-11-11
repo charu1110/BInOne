@@ -46,6 +46,9 @@ class MotorDetails {
     this.idvPaise,
     this.ncbPercent,
     this.addOnIds = const [],
+    this.financier,
+    this.chassisLast,
+    this.engineLast,
   });
 
   /// Without spaces, e.g. "PB10AB1234"; empty for a new vehicle not yet
@@ -72,6 +75,35 @@ class MotorDetails {
   /// Ids from motor_add_ons.dart.
   final List<String> addOnIds;
 
+  /// Bank / finance company the vehicle is hypothecated to: a claim is
+  /// paid to them first, and renewals need their name.
+  final String? financier;
+
+  /// Last few characters of the chassis and engine numbers, asked for at
+  /// claims and renewals.
+  final String? chassisLast;
+  final String? engineLast;
+
+  MotorDetails copyWith({
+    Map<MotorPart, MotorPartCover>? parts,
+    int? idvPaise,
+    int? ncbPercent,
+  }) => MotorDetails(
+    registrationNumber: registrationNumber,
+    vehicleType: vehicleType,
+    makeModel: makeModel,
+    manufactureYear: manufactureYear,
+    fuel: fuel,
+    parts: parts ?? this.parts,
+    ownerPaExempt: ownerPaExempt,
+    idvPaise: idvPaise ?? this.idvPaise,
+    ncbPercent: ncbPercent ?? this.ncbPercent,
+    addOnIds: addOnIds,
+    financier: financier,
+    chassisLast: chassisLast,
+    engineLast: engineLast,
+  );
+
   Map<String, Object> toMap() => {
     'registrationNumber': ?registrationNumber,
     'vehicleType': ?vehicleType?.name,
@@ -86,6 +118,9 @@ class MotorDetails {
     'idvPaise': ?idvPaise,
     'ncbPercent': ?ncbPercent,
     if (addOnIds.isNotEmpty) 'addOnIds': addOnIds,
+    'financier': ?financier,
+    'chassisLast': ?chassisLast,
+    'engineLast': ?engineLast,
   };
 
   factory MotorDetails.fromMap(Map<String, dynamic> map) {
@@ -111,6 +146,9 @@ class MotorDetails {
       idvPaise: map['idvPaise'] as int?,
       ncbPercent: map['ncbPercent'] as int?,
       addOnIds: [...((map['addOnIds'] as List?) ?? const []).cast<String>()],
+      financier: map['financier'] as String?,
+      chassisLast: map['chassisLast'] as String?,
+      engineLast: map['engineLast'] as String?,
     );
   }
 }

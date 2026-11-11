@@ -221,19 +221,11 @@ String reminderMessage(
   }
 }
 
-/// Asks English or Hindi, then opens WhatsApp with the reminder typed in for
-/// the client — the agent only presses Send.
-Future<void> sendPremiumReminder(
-  BuildContext context, {
-  required Client client,
-  required Policy policy,
-  required PolicyState state,
-}) async {
-  if (state.nextDue == null) return;
+/// Asks whether a message should go in English or Hindi; null if
+/// dismissed.
+Future<ReminderLanguage?> pickReminderLanguage(BuildContext context) {
   final l10n = AppLocalizations.of(context);
-  final messenger = ScaffoldMessenger.of(context);
-
-  final language = await showModalBottomSheet<ReminderLanguage>(
+  return showModalBottomSheet<ReminderLanguage>(
     context: context,
     showDragHandle: true,
     builder: (context) => SafeArea(
@@ -258,11 +250,45 @@ Future<void> sendPremiumReminder(
       ),
     ),
   );
-  if (language == null) return;
+}
 
-  final uri = whatsAppUri(
+/// Opens WhatsApp on [mobile] with [message] typed in, or says it
+/// couldn't.
+Future<void> openWhatsAppMessage(
+  BuildContext context,
+  String mobile,
+  String? message,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final couldNotOpen = AppLocalizations.of(context).clientDetailsCouldNotOpen;
+  bool opened;
+  try {
+    opened = await launchUrl(
+      whatsAppUri(mobile, message: message),
+      mode: LaunchMode.externalApplication,
+    );
+  } on Exception {
+    opened = false;
+  }
+  if (!opened) messenger.showSnackBar(SnackBar(content: Text(couldNotOpen)));
+}
+
+/// Asks English or Hindi, then opens WhatsApp with the reminder typed in for
+/// the client — the agent only presses Send.
+Future<void> sendPremiumReminder(
+  BuildContext context, {
+  required Client client,
+  required Policy policy,
+  required PolicyState state,
+}) async {
+  if (state.nextDue == null) return;
+  final l10n = AppLocalizations.of(context);
+  final language = await pickReminderLanguage(context);
+  if (language == null || !context.mounted) return;
+  await openWhatsAppMessage(
+    context,
     client.mobile,
-    message: reminderMessage(
+    reminderMessage(
       l10n,
       language,
       client: client,
@@ -270,15 +296,4 @@ Future<void> sendPremiumReminder(
       state: state,
     ),
   );
-  bool opened;
-  try {
-    opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  } on Exception {
-    opened = false;
-  }
-  if (!opened) {
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.clientDetailsCouldNotOpen)),
-    );
-  }
 }

@@ -1,6 +1,6 @@
 # What an advisor needs in a policy — and how it gets there
 
-Written 2026-11-10 from the point of view of an agent servicing a few hundred families
+Written 2026-11-10 (statuses updated 2026-11-11) from the point of view of an agent servicing a few hundred families
 (LIC + HDFC Life + health + motor), and cross-checked against IRDAI rules and what
 insurers, aggregators and agent CRMs offer today. Sources are at the end.
 
@@ -25,11 +25,11 @@ Legend for "How it gets in":
 | Field | Why an advisor needs it | How it gets in | In app |
 |---|---|---|---|
 | Company, policy number | Identify it at the insurer | 📄 Scan (first line of schedule) / ✍️ | ✅ |
-| Plan name **+ UIN** (IRDAI product id, e.g. `512N304V02`) | Same plan name has several versions; UIN links to the right rules, brochure and benefit pattern | 📄 Scan | ⬜ **add UIN** |
+| Plan name **+ UIN** (IRDAI product id, e.g. `512N304V02`) | Same plan name has several versions; UIN links to the right rules, brochure and benefit pattern | 📄 Scan | ✅ field (scan 🔜) |
 | Proposer, insured, nominees | Who pays, who's covered, who gets paid | 📄 Scan (names/DOB/relation) + 🧮 match to existing clients | ✅ |
 | Start date, term, premium-paying term, mode | Drives every due date | 📄 Scan | ✅ |
 | Premium | Collect the right amount | 📄 Scan | ✅ |
-| **Premium without tax** vs total paid | Commission is on the base premium. Since 22 Sep 2025 **individual life & health have no GST**; motor and group covers still carry GST — so for motor the two differ | 🧮 from type + date, or 📄 Scan | ⬜ **add for motor; needed in step 6** |
+| **Premium without tax** vs total paid | Commission is on the base premium. Since 22 Sep 2025 **individual life & health have no GST**; motor and group covers still carry GST — so for motor the two differ | 🧮 from type + date, or 📄 Scan | ✅ motor: parts = before tax, rest shown as GST |
 | Who sold it (code / online / other agent) | Commission vs servicing-only | ✍️ (one tap; 📄 scan can read the agent code on the schedule and pick it) | ✅ |
 | Next due, grace end, status | Daily work list | 🧮 | ✅ |
 | Premiums paid so far / remaining, policy year | "How many years left?" — clients ask this a lot | 🧮 from start + payments | 🔜 4C |
@@ -47,7 +47,7 @@ Legend for "How it gets in":
 | Survival benefits (money-back dates & amounts) | 🧮 pattern fill today; 📄 scan BI; best: 🧮 from a **plan list** keyed by UIN | ✅ pattern, 🔜 |
 | Pension amount / frequency / start | 📄 Scan | ✅ |
 | Bonus accrued, loan, surrender value + "as on" date | 📄 Scan the yearly statement / bonus letter — **never typed** (changes every year) | ✅ fields, 🔜 scan |
-| **Revival window** for lapsed policies | LIC allows revival up to **5 years from the first unpaid premium**; LIC runs late-fee-concession campaigns (latest Jan–Mar 2026). Show "Revivable until DD-MM-YYYY" on lapsed policies | 🧮 | ⬜ **add** |
+| **Revival window** for lapsed policies | LIC allows revival up to **5 years from the first unpaid premium**; LIC runs late-fee-concession campaigns (latest Jan–Mar 2026). Show "Revivable until DD-MM-YYYY" on lapsed policies | 🧮 | ✅ "usually revivable until" |
 | Paid-up value | 🧮 approximately (SA × paid/payable premiums) for traditional plans; exact from 📄 statement | ⬜ |
 
 ## 3. Health
@@ -61,23 +61,23 @@ Legend for "How it gets in":
 | Covered since, previous insurer (porting) | 📄 Scan (portability is printed on the schedule) | ✅ |
 | Co-pay, room rent, deductible | 📄 Scan / plan list | ✅ |
 | Pre-existing illnesses declared | 📄 Scan proposal form; ✍️ | ✅ (agent-only) |
-| **TPA name + cashless helpline, member/health-card ID** | What a client needs at the hospital at 2 a.m. — the call an agent always gets | 📄 Scan health card | ⬜ **add** |
-| Claims (date, member, hospital, cashless/reimbursement, claimed, settled, status) | ✍️ short form; 📄 scan settlement letter | 🔜 4B part 3 |
+| **TPA name + cashless helpline, member/health-card ID** | What a client needs at the hospital at 2 a.m. — the call an agent always gets | 📄 Scan health card | ✅ fields + call button (scan 🔜) |
+| Claims (date, member, hospital, cashless/reimbursement, claimed, settled, status) | ✍️ short form; 📄 scan settlement letter | ✅ |
 
 ## 4. Motor
 
 | Field | How it gets in | In app |
 |---|---|---|
 | Registration number | ✍️ (only thing really needed) | ✅ |
-| Make & model, fuel, year, registration date, **chassis/engine (last digits)**, RTO | 🌐 **RC lookup** from the plate (Vahan data via licensed API providers, ≈ ₹4 per lookup; needs the owner's consent under DPDP) — or 📄 scan the RC / schedule | ✅ make/model/year/fuel manual · ⬜ chassis/engine · 🔜 lookup |
+| Make & model, fuel, year, registration date, **chassis/engine (last digits)**, RTO | 🌐 **RC lookup** from the plate (Vahan data via licensed API providers, ≈ ₹4 per lookup; needs the owner's consent under DPDP) — or 📄 scan the RC / schedule | ✅ make/model/year/fuel/chassis/engine manual · 🔜 lookup |
 | Four cover parts with premium + expiry (from 15 Dec 2026) | 📄 Scan schedule (premium per part must be printed under the new rules) | ✅ |
 | IDV, NCB %, add-ons | 📄 Scan | ✅ |
 | Next NCB, NCB-lost date (90 days) | 🧮 | ✅ |
-| **Hypothecation** (bank/finance company) | Claim money goes to the bank first; renewal needs it | 📄 Scan | ⬜ add |
-| **Nominee for owner-driver accident cover** | Owner-driver PA pays a nominee — the motor form currently hides nominees | ✍️ / 📄 | ⬜ **fix: show nominees when owner-driver part is on** |
+| **Hypothecation** (bank/finance company) | Claim money goes to the bank first; renewal needs it | 📄 Scan | ✅ |
+| **Nominee for owner-driver accident cover** | Owner-driver PA pays a nominee — the motor form currently hides nominees | ✍️ / 📄 | ✅ shown when owner-driver part is on |
 | Previous insurer & policy number | Renewal / NCB proof | 📄 Scan | ⬜ |
 | Insurance expiry of vehicles insured elsewhere | **Leads**: RC lookup also returns insurance validity — an agent can see when a family's other vehicles come up for renewal | 🌐 | ⬜ later |
-| Claims | ✍️ / 📄 | 🔜 part 3 |
+| Claims | ✍️ / 📄 | ✅ |
 
 ---
 

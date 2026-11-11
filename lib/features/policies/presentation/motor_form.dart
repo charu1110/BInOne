@@ -66,7 +66,10 @@ class MotorFormData {
             : paiseToInput(initial!.idvPaise!),
       ),
       ncbPercent = initial == null ? 0 : initial.ncbPercent,
-      addOnIds = {...?initial?.addOnIds};
+      addOnIds = {...?initial?.addOnIds},
+      financier = TextEditingController(text: initial?.financier),
+      chassisLast = TextEditingController(text: initial?.chassisLast),
+      engineLast = TextEditingController(text: initial?.engineLast);
 
   final TextEditingController registration;
   final TextEditingController makeModel;
@@ -78,6 +81,9 @@ class MotorFormData {
   final TextEditingController idv;
   int? ncbPercent;
   final Set<String> addOnIds;
+  final TextEditingController financier;
+  final TextEditingController chassisLast;
+  final TextEditingController engineLast;
 
   bool get hasOwnDamage => parts[MotorPart.ownDamage]!.included;
 
@@ -109,6 +115,9 @@ class MotorFormData {
               ),
             ]
           : const [],
+      financier: cleanOptional(financier.text),
+      chassisLast: cleanOptional(chassisLast.text)?.toUpperCase(),
+      engineLast: cleanOptional(engineLast.text)?.toUpperCase(),
     );
   }
 
@@ -118,6 +127,9 @@ class MotorFormData {
       makeModel,
       year,
       idv,
+      financier,
+      chassisLast,
+      engineLast,
       for (final input in parts.values) ...[input.premium, input.expiry],
     ]) {
       controller.dispose();
@@ -230,6 +242,38 @@ class MotorVehicleCard extends StatelessWidget {
                   },
                 ),
             ],
+          ),
+          gap,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: TextFormField(
+                  controller: data.chassisLast,
+                  decoration: InputDecoration(labelText: l10n.motorChassis),
+                  textCapitalization: TextCapitalization.characters,
+                  maxLength: 6,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextFormField(
+                  controller: data.engineLast,
+                  decoration: InputDecoration(labelText: l10n.motorEngine),
+                  textCapitalization: TextCapitalization.characters,
+                  maxLength: 6,
+                ),
+              ),
+            ],
+          ),
+          TextFormField(
+            controller: data.financier,
+            decoration: InputDecoration(
+              labelText: l10n.motorFinancier,
+              hintText: l10n.motorFinancierHint,
+            ),
+            textCapitalization: TextCapitalization.words,
+            maxLength: 60,
           ),
         ],
       ),

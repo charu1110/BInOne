@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/error_state.dart';
 import '../../../shared/widgets/name_avatar.dart';
 import '../../../shared/widgets/section_card.dart';
+import '../../followups/follow_ups_card.dart';
 import '../../policies/presentation/client_policies_card.dart';
 import '../data/clients_repository.dart';
 import '../domain/client.dart';
@@ -184,6 +185,15 @@ class _Header extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 8),
+            // "Call me next week" — so the agent doesn't have to remember.
+            Consumer(
+              builder: (context, ref, _) => OutlinedButton.icon(
+                onPressed: () => editFollowUp(context, ref, client: client),
+                icon: const Icon(Icons.phone_callback_outlined),
+                label: Text(l10n.followUpAddForClient),
+              ),
             ),
           ],
         ),

@@ -24,6 +24,7 @@ import '../../codes/domain/agency_code.dart';
 import '../../codes/domain/code_rules.dart';
 import '../../codes/presentation/company_picker.dart';
 import '../data/policies_repository.dart';
+import '../domain/motor_details.dart';
 import '../domain/plan_kinds.dart';
 import '../domain/policy.dart';
 import '../domain/policy_rules.dart';
@@ -134,6 +135,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
 
   late final _number = TextEditingController(text: _initial?.policyNumber);
   late final _plan = TextEditingController(text: _initial?.planName);
+  late final _uin = TextEditingController(text: _initial?.planUin);
   late final _startDate = TextEditingController(
     text: _initial == null ? null : formatDate(_initial.startDate),
   );
@@ -239,6 +241,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     for (final controller in [
       _number,
       _plan,
+      _uin,
       _startDate,
       _premium,
       _sumAssured,
@@ -341,6 +344,12 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
 
   PolicyTypeFields get _fields => fieldsFor(_type, _kind?.id);
 
+  /// Motor policies need a nominee only for the owner-driver accident
+  /// cover, which pays out to them.
+  bool get _showNominees =>
+      _fields.nominees ||
+      (_fields.motorDetails && _motor.parts[MotorPart.ownerDriverPa]!.included);
+
   /// ULIPs are market-linked, so they default to non-guaranteed.
   MaturityType get _effectiveMaturityType =>
       _maturityType ??
@@ -379,6 +388,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       insurerName: _company!.name,
       policyNumber: normalizeCodeNumber(_number.text),
       planName: cleanOptional(_plan.text),
+      planUin: cleanOptional(_uin.text)?.toUpperCase(),
       type: _type,
       kindId: hasPlanKinds(_type) ? _kind?.id : null,
       kindName: hasPlanKinds(_type) ? _kind?.name : null,
@@ -428,12 +438,14 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       health: fields.healthDetails
           ? _health.build(withDeductible: fields.deductible)
           : null,
-      nominees: fields.nominees ? List.of(_nominees) : const [],
+      nominees: _showNominees ? List.of(_nominees) : const [],
       riders: fields.riders ? List.of(_riders) : const [],
       survivalBenefits: fields.survivalBenefits
           ? (List.of(_benefits)..sort((a, b) => a.date.compareTo(b.date)))
           : const [],
       source: source,
+      // Past years from renewals are kept when the policy is edited.
+      history: initial?.history ?? const [],
       note: cleanOptional(_note.text),
     );
   }
@@ -803,6 +815,15 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                       textCapitalization: TextCapitalization.words,
                       maxLength: 100,
                     ),
+                    TextFormField(
+                      controller: _uin,
+                      decoration: InputDecoration(
+                        labelText: l10n.policyFormUin,
+                        hintText: l10n.policyFormUinHint,
+                      ),
+                      textCapitalization: TextCapitalization.characters,
+                      maxLength: 30,
+                    ),
                   ],
                 ),
               ),
@@ -1051,7 +1072,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                     ),
                   ),
                 ),
-              if (fields.nominees)
+              if (_showNominees)
                 SectionCard(
                   key: const ValueKey('nominees'),
                   title: l10n.policyFormNominees,

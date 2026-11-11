@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/utils/dates.dart';
+import '../domain/claim.dart';
 import '../domain/policy.dart';
 import '../domain/premium_payment.dart';
 
@@ -12,7 +13,7 @@ abstract class PoliciesRepository {
   /// Saves [policy] and returns its id (a new one if it had none).
   Future<String> save(Policy policy);
 
-  /// Deletes the policy and its payment history.
+  /// Deletes the policy, its payment history and its claims.
   Future<void> delete(String policyId);
 
   Stream<List<PremiumPayment>> watchPayments();
@@ -24,6 +25,15 @@ abstract class PoliciesRepository {
   /// Removes [payment] and sets its policy's "paid up to" back to
   /// [paidUpTo] (the due date before it, or null).
   Future<void> removePayment(PremiumPayment payment, {DateTime? paidUpTo});
+
+  /// Saves the renewed [policy] and the renewal premium [payment] together.
+  Future<void> renew(Policy policy, PremiumPayment payment);
+
+  Stream<List<Claim>> watchClaims();
+
+  Future<void> saveClaim(Claim claim);
+
+  Future<void> deleteClaim(String claimId);
 }
 
 /// Stores policies at /agents/{agentId}/policies/{policyId} and premium
@@ -39,11 +49,16 @@ class FirestorePoliciesRepository implements PoliciesRepository {
       _payments = _firestore
           .collection('agents')
           .doc(agentId)
-          .collection('payments');
+          .collection('payments'),
+      _claims = _firestore
+          .collection('agents')
+          .doc(agentId)
+          .collection('claims');
 
   final FirebaseFirestore _firestore;
   final CollectionReference<Map<String, dynamic>> _policies;
   final CollectionReference<Map<String, dynamic>> _payments;
+  final CollectionReference<Map<String, dynamic>> _claims;
 
   @override
   Stream<List<Policy>> watchPolicies() {
@@ -66,8 +81,9 @@ class FirestorePoliciesRepository implements PoliciesRepository {
     final payments = await _payments
         .where('policyId', isEqualTo: policyId)
         .get();
+    final claims = await _claims.where('policyId', isEqualTo: policyId).get();
     final batch = _firestore.batch()..delete(_policies.doc(policyId));
-    for (final doc in payments.docs) {
+    for (final doc in [...payments.docs, ...claims.docs]) {
       batch.delete(doc.reference);
     }
     await batch.commit();
@@ -104,6 +120,32 @@ class FirestorePoliciesRepository implements PoliciesRepository {
           }))
         .commit();
   }
+
+  @override
+  Future<void> renew(Policy policy, PremiumPayment payment) {
+    return (_firestore.batch()
+          ..set(_policies.doc(policy.id), policy.toMap())
+          ..set(_payments.doc(), payment.toMap()))
+        .commit();
+  }
+
+  @override
+  Stream<List<Claim>> watchClaims() {
+    return _claims.snapshots().map(
+      (snapshot) => [
+        for (final doc in snapshot.docs) Claim.fromMap(doc.id, doc.data()),
+      ],
+    );
+  }
+
+  @override
+  Future<void> saveClaim(Claim claim) {
+    final doc = claim.id == null ? _claims.doc() : _claims.doc(claim.id);
+    return doc.set(claim.toMap());
+  }
+
+  @override
+  Future<void> deleteClaim(String claimId) => _claims.doc(claimId).delete();
 }
 
 final policiesRepositoryProvider = FutureProvider<PoliciesRepository>((
@@ -121,4 +163,9 @@ final policiesProvider = StreamProvider<List<Policy>>((ref) async* {
 final paymentsProvider = StreamProvider<List<PremiumPayment>>((ref) async* {
   final repository = await ref.watch(policiesRepositoryProvider.future);
   yield* repository.watchPayments();
+});
+
+final claimsProvider = StreamProvider<List<Claim>>((ref) async* {
+  final repository = await ref.watch(policiesRepositoryProvider.future);
+  yield* repository.watchClaims();
 });

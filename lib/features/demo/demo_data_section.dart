@@ -80,6 +80,9 @@ class _DemoDataSectionState extends ConsumerState<DemoDataSection> {
     for (final payment in data.payments) {
       await policies.recordPayment(payment);
     }
+    for (final claim in data.claims) {
+      await policies.saveClaim(claim);
+    }
   }
 
   Future<void> _run(Future<void> Function() action, String done) async {

@@ -18,7 +18,7 @@ List<Widget> motorDetailsCards(BuildContext context, Policy policy) {
   if (motor == null) return const [];
   return [
     _VehicleCard(motor: motor),
-    _PartsCard(motor: motor),
+    _PartsCard(motor: motor, premiumPaise: policy.premiumPaise),
     if (motor.parts.containsKey(MotorPart.ownDamage))
       _OwnDamageCard(motor: motor),
   ];
@@ -94,6 +94,11 @@ class _VehicleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final ids = [
+      if (motor.chassisLast != null) l10n.motorChassisShort(motor.chassisLast!),
+      if (motor.engineLast != null) l10n.motorEngineShort(motor.engineLast!),
+      if (motor.financier != null) l10n.motorFinancedBy(motor.financier!),
+    ];
     final details = [
       ?motor.vehicleType?.label(l10n),
       ?motor.makeModel,
@@ -116,6 +121,10 @@ class _VehicleCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text(details.join(' · '), style: theme.textTheme.bodyLarge),
           ],
+          if (ids.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(ids.join(' · '), style: theme.textTheme.bodyMedium),
+          ],
         ],
       ),
     );
@@ -123,14 +132,20 @@ class _VehicleCard extends StatelessWidget {
 }
 
 class _PartsCard extends StatelessWidget {
-  const _PartsCard({required this.motor});
+  const _PartsCard({required this.motor, required this.premiumPaise});
 
   final MotorDetails motor;
+
+  /// What the client paid, including GST (motor still carries GST).
+  final int premiumPaise;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final today = todayInIndia();
+    // Parts' premiums are before tax: the rest of the total is GST.
+    final base = partsPremiumPaise(motor);
+    final tax = base == null ? null : premiumPaise - base;
 
     return SectionCard(
       title: l10n.motorPartsTitle,
@@ -198,6 +213,14 @@ class _PartsCard extends StatelessWidget {
                   ),
                 );
               },
+            ),
+          if (base != null && tax != null && tax > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                l10n.motorTaxLine(formatRupees(base), formatRupees(tax)),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
         ],
       ),

@@ -19,7 +19,11 @@ import '../domain/policy_rules.dart';
 import '../domain/policy_status.dart';
 import '../domain/policy_type_fields.dart';
 import '../domain/premium_payment.dart';
+import '../domain/renewal_rules.dart';
+import '../domain/revival_rules.dart';
+import 'claims_section.dart';
 import 'health_details_cards.dart';
+import 'health_form.dart';
 import 'motor_details_cards.dart';
 import 'policy_labels.dart';
 import 'premium_actions.dart';
@@ -149,6 +153,8 @@ class _PolicyDetails extends ConsumerWidget {
           rows: [
             if (policy.planName != null)
               (l10n.policyDetailsPlan, policy.planName!, null),
+            if (policy.planUin != null)
+              (l10n.policyFormUin, policy.planUin!, null),
             (
               l10n.policyDetailsPremium,
               mode == null
@@ -262,6 +268,15 @@ class _PolicyDetails extends ConsumerWidget {
           ),
         if (policy.paymentMode != null)
           _PaymentsSection(policy: policy, payments: payments),
+        if (policy.history.isNotEmpty)
+          PolicyHistoryCard(history: policy.history),
+        ClaimsSection(
+          policy: policy,
+          memberNames: [
+            for (final member in policy.health?.members ?? const [])
+              healthMemberName(member, clients),
+          ],
+        ),
         if (policy.note != null)
           _Section(
             title: l10n.policyFormNote,
@@ -430,6 +445,16 @@ class _StatusBanner extends ConsumerWidget {
             ),
             const SizedBox(height: 6),
             Text(message, style: TextStyle(color: tone.onContainer)),
+            if (usualRevivalDeadline(policy, today) case final deadline?) ...[
+              const SizedBox(height: 4),
+              Text(
+                l10n.bannerRevivable(formatDate(deadline)),
+                style: TextStyle(
+                  color: tone.onContainer,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
             if (canAct) ...[
               const SizedBox(height: 14),
               Row(
@@ -439,9 +464,19 @@ class _StatusBanner extends ConsumerWidget {
                       style: FilledButton.styleFrom(
                         backgroundColor: tone.color,
                       ),
-                      onPressed: () => markPremiumPaid(context, ref, policy),
-                      icon: const Icon(Icons.check_circle_outline),
-                      label: Text(l10n.markPaid),
+                      // Health/motor are bought again each term: Renew.
+                      onPressed: usesRenewal(policy)
+                          ? () =>
+                                context.push(AppRoutes.policyRenew(policy.id!))
+                          : () => markPremiumPaid(context, ref, policy),
+                      icon: Icon(
+                        usesRenewal(policy)
+                            ? Icons.autorenew
+                            : Icons.check_circle_outline,
+                      ),
+                      label: Text(
+                        usesRenewal(policy) ? l10n.renew : l10n.markPaid,
+                      ),
                     ),
                   ),
                   if (client != null) ...[

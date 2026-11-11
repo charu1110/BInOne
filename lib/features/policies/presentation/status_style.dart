@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/claim.dart';
 import '../domain/policy.dart';
 import '../domain/policy_status.dart';
 import '../domain/premium_payment.dart';
@@ -63,5 +64,22 @@ extension PaymentMethodLabel on PaymentMethod {
     PaymentMethod.cheque => l10n.methodCheque,
     PaymentMethod.online => l10n.methodOnline,
     PaymentMethod.autoDebit => l10n.methodAutoDebit,
+  };
+}
+
+/// Each claim status has its own word and colour.
+extension ClaimStatusStyle on ClaimStatus {
+  String label(AppLocalizations l10n) => switch (this) {
+    ClaimStatus.filed => l10n.claimFiled,
+    ClaimStatus.approved => l10n.claimApproved,
+    ClaimStatus.settled => l10n.claimSettled,
+    ClaimStatus.rejected => l10n.claimRejected,
+  };
+
+  Color get color => switch (this) {
+    ClaimStatus.filed => AppColors.info,
+    ClaimStatus.approved => AppColors.warning,
+    ClaimStatus.settled => AppColors.success,
+    ClaimStatus.rejected => AppColors.danger,
   };
 }

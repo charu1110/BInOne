@@ -319,6 +319,281 @@
   "policyFormSectionPremium": "Premium",
   "policyFormSectionCover": "Cover & maturity",
   "policyFormSectionStatus": "Status & notes",
+  "occasionsTitle": "This week: birthdays & anniversaries",
+  "occasionBirthday": "{name} turns {age}",
+  "@occasionBirthday": {
+    "placeholders": {"name": {"type": "String"}, "age": {"type": "int"}}
+  },
+  "occasionAnniversary": "{name}'s policy: {years, plural, =1{1 year} other{{years} years}}",
+  "@occasionAnniversary": {
+    "placeholders": {"name": {"type": "String"}, "years": {"type": "int"}}
+  },
+  "occasionGreet": "Send greeting on WhatsApp",
+  "greetBirthdayEn": "Happy birthday, {name} ji! 🎂 Wishing you good health, happiness and a wonderful year ahead.",
+  "@greetBirthdayEn": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "greetBirthdayHi": "जन्मदिन की हार्दिक शुभकामनाएँ, {name} जी! 🎂 आपका आने वाला साल स्वस्थ, खुशहाल और शानदार हो।",
+  "@greetBirthdayHi": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "greetAnniversaryEn": "Dear {name} ji, your {company} policy {number} completes {years} years with you today. Thank you for your trust — I'm always here for any help.",
+  "@greetAnniversaryEn": {
+    "placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "years": {"type": "int"}}
+  },
+  "greetAnniversaryHi": "प्रिय {name} जी, आपकी {company} पॉलिसी {number} ने आज {years} वर्ष पूरे किए। आपके भरोसे के लिए धन्यवाद — किसी भी मदद के लिए मैं हमेशा उपलब्ध हूँ।",
+  "@greetAnniversaryHi": {
+    "placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "years": {"type": "int"}}
+  },
+  "followUpsTitle": "Follow-ups",
+  "followUpsNone": "Nothing to follow up. When someone says \"call me next week\", add it here.",
+  "followUpAdd": "Add",
+  "followUpAddForClient": "Remind me to follow up",
+  "followUpEdit": "Follow-up",
+  "followUpSaved": "Follow-up saved",
+  "followUpClient": "Client",
+  "followUpNewPerson": "New person",
+  "followUpProspect": "{name} (new)",
+  "@followUpProspect": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "followUpNote": "About",
+  "followUpNoteHint": "e.g. Term plan quote, renewal talk",
+  "followUpDate": "When",
+  "followUpToday": "Today",
+  "followUpTomorrow": "Tomorrow",
+  "followUpIn3Days": "In 3 days",
+  "followUpNextWeek": "Next week",
+  "followUpOverdue": "Was due {date}",
+  "@followUpOverdue": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "followUpDone": "Done",
+  "duesShare": "Share list",
+  "duesShareTitle": "Premium dues — {date}",
+  "@duesShareTitle": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "morningTitle": "Good morning — today in BInOne",
+  "morningDue": "{count, plural, =1{1 premium due today} other{{count} premiums due today}}",
+  "@morningDue": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "morningLapsing": "{count, plural, =1{1 lapses today} other{{count} lapse today}}",
+  "@morningLapsing": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "morningInGrace": "{count} in grace",
+  "@morningInGrace": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "morningFollowUps": "{count, plural, =1{1 follow-up} other{{count} follow-ups}}",
+  "@morningFollowUps": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "morningOccasions": "{count, plural, =1{1 birthday or anniversary} other{{count} birthdays or anniversaries}}",
+  "@morningOccasions": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "loginWhy": "Sign in with your mobile number. Your clients and policies stay safe and come back on any phone you sign in on.",
+  "loginKeepData": "You've been using BInOne without signing in. Add your mobile number now so your data stays safe even if this phone is lost.",
+  "loginPhone": "Your mobile number",
+  "loginSendCode": "Send code",
+  "loginCodeSent": "Enter the 6-digit code sent to {number}",
+  "@loginCodeSent": {
+    "placeholders": {"number": {"type": "String"}}
+  },
+  "loginCode": "6-digit code",
+  "loginCodeInvalid": "Enter the 6 digits from the SMS",
+  "loginVerify": "Verify and continue",
+  "loginChangeNumber": "Change number",
+  "loginWrongCode": "That code didn't match. Check the SMS and try again.",
+  "loginTooManyTries": "Too many tries. Please wait a while and try again.",
+  "loginFailed": "Couldn't sign in. Please try again.",
+  "loginNotEnabled": "Sign-in by SMS isn't switched on for this app yet. (Firebase console: enable Phone sign-in and allow India under SMS region policy.)",
+  "accountTitle": "Your account",
+  "accountSignedInAs": "Signed in as {number}",
+  "@accountSignedInAs": {
+    "placeholders": {"number": {"type": "String"}}
+  },
+  "accountSafe": "Your data is saved online under this number. Sign in with it on a new phone to get everything back.",
+  "accountSignOut": "Sign out",
+  "accountSignOutTitle": "Sign out?",
+  "accountSignOutMessage": "Your data stays saved online. Sign in again with the same number to see it.",
+  "dataTitle": "Your data",
+  "dataHelp": "Bring in clients and policies you already have, or download everything as an Excel file to keep your own copy.",
+  "exportButton": "Export my data to Excel",
+  "exportShareText": "BInOne data export",
+  "exportFailed": "Couldn't make the Excel file. Please try again.",
+  "exportClientsSheet": "Clients",
+  "exportPoliciesSheet": "Policies",
+  "exportPaymentsSheet": "Payments",
+  "exportFamilyHead": "Family head",
+  "exportRelation": "Relation",
+  "exportConsent": "Consent recorded",
+  "exportKind": "Plan kind",
+  "exportCover": "Cover (sum assured / insured / IDV)",
+  "exportStatus": "Status",
+  "exportNextDue": "Next due",
+  "exportDueDate": "Due date",
+  "importTitle": "Import from Excel",
+  "importStep1": "1. Get the template",
+  "importStep1Help": "One row per policy. Copy-paste from your diary sheet or the insurer's list into the \"Policies\" sheet. Columns marked * are needed.",
+  "importGetTemplate": "Share template (Excel)",
+  "importTemplateShareText": "BInOne import template — fill the Policies sheet",
+  "importStep2": "2. Choose the filled file",
+  "importStep2Help": "Pick the .xlsx file (from Google Sheets: File → Download → Excel).",
+  "importChooseFile": "Choose Excel file",
+  "importUnreadable": "Couldn't read that file. Save it as .xlsx and try again.",
+  "importStep3": "3. Check and import",
+  "importMissingColumns": "These columns are missing: {columns}. Use the template's headers.",
+  "@importMissingColumns": {
+    "placeholders": {"columns": {"type": "String"}}
+  },
+  "importSummary": "{policies, plural, =1{1 policy} other{{policies} policies}} ready, {clients, plural, =0{no new clients} =1{1 new client} other{{clients} new clients}}",
+  "@importSummary": {
+    "placeholders": {"policies": {"type": "int"}, "clients": {"type": "int"}}
+  },
+  "importIssues": "{count, plural, =1{1 row will be skipped:} other{{count} rows will be skipped:}}",
+  "@importIssues": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "importIssueLine": "Row {row}: {problem}",
+  "@importIssueLine": {
+    "placeholders": {"row": {"type": "int"}, "problem": {"type": "String"}}
+  },
+  "importFallback": "Rows without a matching code were sold under",
+  "importConsent": "These clients agreed to let me keep their details (consent)",
+  "importButton": "Import {count, plural, =1{1 policy} other{{count} policies}}",
+  "@importButton": {
+    "placeholders": {"count": {"type": "int"}}
+  },
+  "importDone": "Imported {policies, plural, =1{1 policy} other{{policies} policies}} and {clients, plural, =1{1 new client} other{{clients} new clients}}",
+  "@importDone": {
+    "placeholders": {"policies": {"type": "int"}, "clients": {"type": "int"}}
+  },
+  "importProblemName": "client name is empty",
+  "importProblemDob": "date of birth is missing or wrong (DD-MM-YYYY)",
+  "importProblemCompany": "company is empty",
+  "importProblemNumber": "policy number is empty",
+  "importProblemType": "type must be Life, Health, Motor or Other",
+  "importProblemStart": "start date is missing or wrong (DD-MM-YYYY)",
+  "importProblemPremium": "premium is missing or not a number",
+  "importProblemMode": "mode must be Yearly, Half-yearly, Quarterly, Monthly or Single",
+  "importProblemPaidUpTo": "\"paid up to\" date is wrong (DD-MM-YYYY)",
+  "importProblemDuplicate": "this policy number is already in BInOne (or twice in the file)",
+  "importExampleSheet": "Example",
+  "importReadMeSheet": "Read me",
+  "importReadMe": "How to fill this file\n1. Put one policy per row in the \"Policies\" sheet. Don't change the headers.\n2. Client name, mobile and date of birth are repeated on each of that client's policies — BInOne joins them into one client.\n3. Dates as DD-MM-YYYY (e.g. 15-08-1980). Amounts in rupees, commas are fine.\n4. Type: Life, Health, Motor or Other. Mode: Yearly, Half-yearly, Quarterly, Monthly or Single.\n5. \"Premiums paid up to\": leave empty if the client is up to date.\n6. \"Sold under code\": your agency code; leave empty to choose one for all rows while importing.\n7. Families, nominees, health members and motor details can be added in the app afterwards.\nSee the \"Example\" sheet for two filled rows.",
+  "renew": "Renew",
+  "renewTitle": "Renew policy",
+  "renewCurrentEnds": "This term ends on {date}. Check what changed, then save — last year is kept in the history.",
+  "@renewCurrentEnds": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "renewNewTerm": "New term",
+  "renewStart": "New term starts on",
+  "renewSwitched": "Switched from {insurer} (ported)",
+  "@renewSwitched": {
+    "placeholders": {"insurer": {"type": "String"}}
+  },
+  "renewNumberHelp": "Motor policies usually get a new number every year",
+  "renewPremium": "Premium paid for the new term (₹)",
+  "renewIdvHelp": "IDV usually drops a little every year — copy it from the new schedule",
+  "renewMotorTitle": "Claims & NCB",
+  "renewClaimed": "Was there a claim this year?",
+  "renewClaimFound": "A claim is recorded for this year",
+  "renewNcb": "NCB {from}% → {to}%",
+  "@renewNcb": {
+    "placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}
+  },
+  "renewPartExpiry": "{part}: new expiry",
+  "@renewPartExpiry": {
+    "placeholders": {"part": {"type": "String"}}
+  },
+  "renewPayment": "Premium payment",
+  "renewSave": "Save renewal",
+  "renewDone": "Renewed — covered till {date}",
+  "@renewDone": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "bannerRevivable": "Usually revivable until {date} — check the policy terms",
+  "@bannerRevivable": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "claimsTitle": "Claims",
+  "claimsNone": "No claims recorded.",
+  "claimAdd": "Add claim",
+  "claimEdit": "Update claim",
+  "claimSaved": "Claim saved",
+  "claimDate": "Date (admission / accident)",
+  "claimStatus": "Status",
+  "claimFiled": "Filed",
+  "claimApproved": "Approved",
+  "claimSettled": "Settled",
+  "claimRejected": "Rejected",
+  "claimCashless": "Cashless",
+  "claimReimbursement": "Reimbursement",
+  "claimFor": "For (member or vehicle)",
+  "claimPlace": "Hospital / garage",
+  "claimNumber": "Claim number",
+  "claimClaimed": "Amount claimed (₹, optional)",
+  "claimSettledAmount": "Amount settled (₹, optional)",
+  "claimClaimedShort": "claimed {amount}",
+  "@claimClaimedShort": {
+    "placeholders": {"amount": {"type": "String"}}
+  },
+  "claimSettledShort": "settled {amount}",
+  "@claimSettledShort": {
+    "placeholders": {"amount": {"type": "String"}}
+  },
+  "historyTitle": "Past years",
+  "historyCover": "cover {amount}",
+  "@historyCover": {
+    "placeholders": {"amount": {"type": "String"}}
+  },
+  "historyNcb": "NCB {percent}%",
+  "@historyNcb": {
+    "placeholders": {"percent": {"type": "int"}}
+  },
+  "historyBonus": "bonus {amount}",
+  "@historyBonus": {
+    "placeholders": {"amount": {"type": "String"}}
+  },
+  "policyFormUin": "Plan UIN (optional)",
+  "policyFormUinHint": "IRDAI plan id, e.g. 512N304V02 — on the schedule or brochure",
+  "motorChassis": "Chassis no. (last 5)",
+  "motorEngine": "Engine no. (last 5)",
+  "motorChassisShort": "Chassis …{value}",
+  "@motorChassisShort": {
+    "placeholders": {"value": {"type": "String"}}
+  },
+  "motorEngineShort": "Engine …{value}",
+  "@motorEngineShort": {
+    "placeholders": {"value": {"type": "String"}}
+  },
+  "motorFinancier": "Loan with (bank / finance company)",
+  "motorFinancierHint": "Leave empty if the vehicle has no loan",
+  "motorFinancedBy": "Loan: {name}",
+  "@motorFinancedBy": {
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "motorTaxLine": "Premium before tax {base} + GST {tax}",
+  "@motorTaxLine": {
+    "placeholders": {"base": {"type": "String"}, "tax": {"type": "String"}}
+  },
+  "healthTpa": "Cashless help (TPA)",
+  "healthTpaHint": "e.g. Medi Assist, or the insurer itself",
+  "healthTpaHelpline": "24x7 helpline",
+  "healthCallHelpline": "Call helpline {number}",
+  "@healthCallHelpline": {
+    "placeholders": {"number": {"type": "String"}}
+  },
+  "healthCardId": "Health card / member ID (optional)",
+  "healthCardShort": "Card {id}",
+  "@healthCardShort": {
+    "placeholders": {"id": {"type": "String"}}
+  },
   "vehicleCar": "Car",
   "vehicleTwoWheeler": "Two-wheeler",
   "vehicleGoods": "Goods vehicle",
@@ -481,6 +756,8 @@
   "policyFormNominees": "Nominees",
   "policyFormAddNominee": "Add nominee",
   "nomineeName": "Nominee's name",
+  "personName": "Name",
+  "personDob": "Date of birth",
   "nomineeRelation": "Relation to insured (optional)",
   "nomineeDob": "Nominee's date of birth (optional)",
   "nomineeShare": "Share (%)",

@@ -62,6 +62,8 @@ class HealthFormData {
       deductible = TextEditingController(
         text: _amount(initial?.deductiblePaise),
       ),
+      tpaName = TextEditingController(text: initial?.tpaName),
+      tpaHelpline = TextEditingController(text: initial?.tpaHelpline),
       // Opened straight away only if something unusual was filled in.
       showMore =
           initial?.coveredSince != null ||
@@ -80,6 +82,8 @@ class HealthFormData {
   final TextEditingController coPay;
   final TextEditingController roomRent;
   final TextEditingController deductible;
+  final TextEditingController tpaName;
+  final TextEditingController tpaHelpline;
   bool showMore;
 
   static String? _amount(int? paise) =>
@@ -104,6 +108,8 @@ class HealthFormData {
     deductiblePaise: withDeductible
         ? parseRupeesToPaise(deductible.text)
         : null,
+    tpaName: cleanOptional(tpaName.text),
+    tpaHelpline: cleanOptional(tpaHelpline.text),
   );
 
   void dispose() {
@@ -117,6 +123,8 @@ class HealthFormData {
       coPay,
       roomRent,
       deductible,
+      tpaName,
+      tpaHelpline,
     ]) {
       controller.dispose();
     }
@@ -385,6 +393,23 @@ class HealthCoverFields extends StatelessWidget {
               ),
           ],
         ),
+        const SizedBox(height: 16),
+        // What the client needs at the hospital for a cashless claim.
+        TextFormField(
+          controller: data.tpaName,
+          decoration: InputDecoration(
+            labelText: l10n.healthTpa,
+            hintText: l10n.healthTpaHint,
+          ),
+          textCapitalization: TextCapitalization.words,
+          maxLength: 60,
+        ),
+        TextFormField(
+          controller: data.tpaHelpline,
+          decoration: InputDecoration(labelText: l10n.healthTpaHelpline),
+          keyboardType: TextInputType.phone,
+          maxLength: 20,
+        ),
       ],
     );
   }
@@ -575,13 +600,14 @@ class _HealthMemberDialogState extends State<_HealthMemberDialog> {
   late final _conditions = TextEditingController(
     text: widget.initial?.conditions,
   );
+  late final _cardId = TextEditingController(text: widget.initial?.cardId);
   late FamilyRelation? _relation = _person?.relation;
 
   bool get _isClient => widget.clientName != null;
 
   @override
   void dispose() {
-    for (final c in [_name, _dateOfBirth, _sumInsured, _conditions]) {
+    for (final c in [_name, _dateOfBirth, _sumInsured, _conditions, _cardId]) {
       c.dispose();
     }
     super.dispose();
@@ -602,6 +628,7 @@ class _HealthMemberDialogState extends State<_HealthMemberDialog> {
         person: person,
         sumInsuredPaise: parseRupeesToPaise(_sumInsured.text),
         conditions: cleanOptional(_conditions.text),
+        cardId: cleanOptional(_cardId.text),
       ),
     );
   }
@@ -624,7 +651,7 @@ class _HealthMemberDialogState extends State<_HealthMemberDialog> {
               if (!_isClient) ...[
                 TextFormField(
                   controller: _name,
-                  decoration: InputDecoration(labelText: l10n.nomineeName),
+                  decoration: InputDecoration(labelText: l10n.personName),
                   textCapitalization: TextCapitalization.words,
                   maxLength: 100,
                   validator: required,
@@ -647,7 +674,7 @@ class _HealthMemberDialogState extends State<_HealthMemberDialog> {
                 const SizedBox(height: 16),
                 DateFormField(
                   controller: _dateOfBirth,
-                  labelText: l10n.nomineeDob,
+                  labelText: l10n.personDob,
                   hintText: l10n.clientFormDobHint,
                   pickerTooltip: l10n.clientFormDobPick,
                   firstDate: DateTime(today.year - 120),
@@ -675,6 +702,11 @@ class _HealthMemberDialogState extends State<_HealthMemberDialog> {
                 ),
                 textCapitalization: TextCapitalization.sentences,
                 maxLength: 200,
+              ),
+              TextFormField(
+                controller: _cardId,
+                decoration: InputDecoration(labelText: l10n.healthCardId),
+                maxLength: 30,
               ),
             ],
           ),

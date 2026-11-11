@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/contact_links.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
@@ -57,7 +59,9 @@ class _CoverCard extends StatelessWidget {
         (l10n.healthRoomRent, health.roomRentLimit!),
       if (health.previousInsurer != null)
         (l10n.healthPreviousInsurer, health.previousInsurer!),
+      if (health.tpaName != null) (l10n.healthTpa, health.tpaName!),
     ];
+    final helpline = health.tpaHelpline;
 
     return SectionCard(
       title: l10n.healthTotalCover,
@@ -108,6 +112,18 @@ class _CoverCard extends StatelessWidget {
                 ],
               ),
             ),
+          // One tap to the cashless helpline, e.g. from the hospital desk.
+          if (helpline != null) ...[
+            const SizedBox(height: 12),
+            FilledButton.tonalIcon(
+              onPressed: () => launchUrl(
+                callUri(helpline),
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.support_agent),
+              label: Text(l10n.healthCallHelpline(helpline)),
+            ),
+          ],
         ],
       ),
     );
@@ -162,6 +178,8 @@ class _MembersCard extends StatelessWidget {
                     formatRupees(member.sumInsuredPaise!),
                   if (member.conditions != null)
                     l10n.healthMemberHas(member.conditions!),
+                  if (member.cardId != null)
+                    l10n.healthCardShort(member.cardId!),
                 ].join(' · '),
               ),
               trailing: member.person.clientId == null

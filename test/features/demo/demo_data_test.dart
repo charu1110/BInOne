@@ -61,6 +61,14 @@ void main() {
         }
       });
 
+      test('claims belong to demo policies', () {
+        final policyIds = {for (final p in data.policies) p.id};
+        for (final claim in data.claims) {
+          expect(policyIds, contains(claim.policyId));
+          expect(claim.date.isAfter(today), isFalse);
+        }
+      });
+
       test('policy numbers are unique per company', () {
         final keys = {
           for (final p in data.policies) '${p.insurerName}|${p.policyNumber}',
@@ -166,6 +174,7 @@ void main() {
     expect(app.policies.policies, hasLength(17));
     expect(app.policies.payments, isNotEmpty);
     expect(app.codes.codes, hasLength(4));
+    expect(app.policies.claims, hasLength(2));
 
     await tapOn(tester, find.text('Remove demo data'));
     await tapOn(
@@ -177,6 +186,7 @@ void main() {
     );
     expect(app.policies.policies, isEmpty);
     expect(app.policies.payments, isEmpty);
+    expect(app.policies.claims, isEmpty);
     expect(app.clients.clients, isEmpty);
     expect(app.codes.codes, isEmpty);
   });

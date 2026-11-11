@@ -8,6 +8,7 @@ class HealthMember {
     required this.person,
     this.sumInsuredPaise,
     this.conditions,
+    this.cardId,
   });
 
   final InsuredPerson person;
@@ -20,16 +21,21 @@ class HealthMember {
   /// Health data: agent-only, never logged.
   final String? conditions;
 
+  /// Member id printed on the health / TPA card — the hospital asks for it.
+  final String? cardId;
+
   Map<String, Object> toMap() => {
     ...person.toMap(),
     'sumInsuredPaise': ?sumInsuredPaise,
     'conditions': ?conditions,
+    'cardId': ?cardId,
   };
 
   factory HealthMember.fromMap(Map<String, dynamic> map) => HealthMember(
     person: InsuredPerson.fromMap(map),
     sumInsuredPaise: map['sumInsuredPaise'] as int?,
     conditions: map['conditions'] as String?,
+    cardId: map['cardId'] as String?,
   );
 }
 
@@ -48,6 +54,8 @@ class HealthDetails {
     this.coPayPercent,
     this.roomRentLimit,
     this.deductiblePaise,
+    this.tpaName,
+    this.tpaHelpline,
   });
 
   /// Everyone covered. Empty means only the proposer.
@@ -77,6 +85,32 @@ class HealthDetails {
   /// Top-up / super top-up: claims start paying above this amount.
   final int? deductiblePaise;
 
+  /// Who handles cashless claims (the insurer itself or a TPA such as
+  /// Medi Assist) and their 24x7 number — what a client needs at the
+  /// hospital.
+  final String? tpaName;
+  final String? tpaHelpline;
+
+  HealthDetails copyWith({
+    int? bonusPaise,
+    DateTime? coveredSince,
+    String? previousInsurer,
+  }) => HealthDetails(
+    members: members,
+    periodYears: periodYears,
+    bonusPaise: bonusPaise ?? this.bonusPaise,
+    coveredSince: coveredSince ?? this.coveredSince,
+    previousInsurer: previousInsurer ?? this.previousInsurer,
+    initialWaitingDays: initialWaitingDays,
+    preExistingWaitingMonths: preExistingWaitingMonths,
+    specificWaitingMonths: specificWaitingMonths,
+    coPayPercent: coPayPercent,
+    roomRentLimit: roomRentLimit,
+    deductiblePaise: deductiblePaise,
+    tpaName: tpaName,
+    tpaHelpline: tpaHelpline,
+  );
+
   Map<String, Object> toMap() => {
     if (members.isNotEmpty) 'members': [for (final m in members) m.toMap()],
     'periodYears': periodYears,
@@ -89,6 +123,8 @@ class HealthDetails {
     'coPayPercent': ?coPayPercent,
     'roomRentLimit': ?roomRentLimit,
     'deductiblePaise': ?deductiblePaise,
+    'tpaName': ?tpaName,
+    'tpaHelpline': ?tpaHelpline,
   };
 
   factory HealthDetails.fromMap(Map<String, dynamic> map) {
@@ -108,6 +144,8 @@ class HealthDetails {
       coPayPercent: map['coPayPercent'] as int?,
       roomRentLimit: map['roomRentLimit'] as String?,
       deductiblePaise: map['deductiblePaise'] as int?,
+      tpaName: map['tpaName'] as String?,
+      tpaHelpline: map['tpaHelpline'] as String?,
     );
   }
 }

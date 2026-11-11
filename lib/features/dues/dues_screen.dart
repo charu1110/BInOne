@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
@@ -13,6 +14,7 @@ import '../clients/data/clients_repository.dart';
 import '../clients/domain/client.dart';
 import '../policies/data/policies_repository.dart';
 import '../policies/domain/policy_status.dart';
+import '../policies/domain/renewal_rules.dart';
 import '../policies/presentation/premium_actions.dart';
 import 'due_bucket_style.dart';
 
@@ -28,6 +30,7 @@ class DuesScreen extends ConsumerWidget {
     final clients = ref.watch(clientsProvider);
 
     Widget body;
+    String? shareText;
     if (policies.isLoading || clients.isLoading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (policies.hasError || clients.hasError) {
@@ -40,6 +43,9 @@ class DuesScreen extends ConsumerWidget {
       final today = todayInIndia();
       final items = collectDues(policies.requireValue, today);
       final clientsById = {for (final c in clients.requireValue) c.id: c};
+      if (items.isNotEmpty) {
+        shareText = duesShareText(l10n, items, clientsById, today);
+      }
       body = items.isEmpty
           ? EmptyState(
               icon: Icons.celebration_outlined,
@@ -50,7 +56,19 @@ class DuesScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navDues)),
+      appBar: AppBar(
+        title: Text(l10n.navDues),
+        actions: [
+          // Send the list to WhatsApp (e.g. to an assistant) or keep it.
+          if (shareText case final text?)
+            IconButton(
+              tooltip: l10n.duesShare,
+              icon: const Icon(Icons.share_outlined),
+              onPressed: () =>
+                  SharePlus.instance.share(ShareParams(text: text)),
+            ),
+        ],
+      ),
       body: body,
     );
   }
@@ -316,7 +334,20 @@ class _DueCard extends ConsumerWidget {
                               icon: const Icon(Icons.chat_outlined),
                               label: Text(l10n.remindWhatsApp),
                             ),
-                          if (item.bucket != DueBucket.lapsed)
+                          // Health/motor are renewed (even once lapsed);
+                          // other premiums are marked paid.
+                          if (usesRenewal(policy))
+                            FilledButton.tonalIcon(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 40),
+                              ),
+                              onPressed: () => context.push(
+                                AppRoutes.policyRenew(policy.id!),
+                              ),
+                              icon: const Icon(Icons.autorenew),
+                              label: Text(l10n.renew),
+                            )
+                          else if (item.bucket != DueBucket.lapsed)
                             FilledButton.tonalIcon(
                               style: FilledButton.styleFrom(
                                 minimumSize: const Size(0, 40),
@@ -338,4 +369,34 @@ class _DueCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The Dues list as plain text for WhatsApp: one block per section, one
+/// line per premium.
+String duesShareText(
+  AppLocalizations l10n,
+  List<DueItem> items,
+  Map<String?, Client> clientsById,
+  DateTime today,
+) {
+  final lines = [l10n.duesShareTitle(formatDate(today))];
+  for (final bucket in DueBucket.values) {
+    final group = items.where((i) => i.bucket == bucket).toList();
+    if (group.isEmpty) continue;
+    lines
+      ..add('')
+      ..add('*${bucket.label(l10n)}*');
+    for (final item in group) {
+      final policy = item.policy;
+      lines.add(
+        [
+          '• ${clientsById[policy.clientId]?.name ?? '—'}',
+          l10n.policyTileTitle(policy.insurerName, policy.policyNumber),
+          formatRupees(policy.premiumPaise),
+          formatDate(item.state.nextDue!),
+        ].join(' · '),
+      );
+    }
+  }
+  return lines.join('\n');
 }

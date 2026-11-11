@@ -1,9 +1,11 @@
 import '../clients/domain/client.dart';
 import '../codes/domain/agency_code.dart';
+import '../policies/domain/claim.dart';
 import '../policies/domain/health_details.dart';
 import '../policies/domain/motor_details.dart';
 import '../policies/domain/policy.dart';
 import '../policies/domain/policy_rules.dart';
+import '../policies/domain/policy_year.dart';
 import '../policies/domain/policy_status.dart';
 import '../policies/domain/premium_payment.dart';
 
@@ -21,6 +23,7 @@ class DemoData {
     required this.clients,
     required this.policies,
     required this.payments,
+    this.claims = const [],
   });
 
   final List<AgencyCode> codes;
@@ -32,6 +35,7 @@ class DemoData {
   /// Oldest first, so recording them in order leaves each policy's
   /// "paid up to" on its latest payment.
   final List<PremiumPayment> payments;
+  final List<Claim> claims;
 }
 
 /// Builds the demo book for [today]: dates are relative to it, so the Dues
@@ -255,6 +259,7 @@ DemoData buildDemoData(DateTime today) {
       insurerName: 'LIC',
       policyNumber: '919000101',
       planName: "LIC's Jeevan Labh",
+      planUin: '512N304V02',
       type: PolicyType.life,
       kindId: 'savings',
       kindName: 'Savings (endowment / money-back)',
@@ -361,6 +366,8 @@ DemoData buildDemoData(DateTime today) {
         preExistingWaitingMonths: 36,
         specificWaitingMonths: 24,
         roomRentLimit: 'No limit',
+        tpaName: 'Niva Bupa (in-house)',
+        tpaHelpline: '1800 000 0000',
       ),
       source: const PolicySource.myCode('demo-code-niva'),
     ),
@@ -408,6 +415,19 @@ DemoData buildDemoData(DateTime today) {
       insurerId: 'hdfc-ergo',
       insurerName: 'HDFC Ergo',
       policyNumber: '2311209001',
+      // Renewed once already: last year had another number and 20% NCB.
+      history: [
+        PolicyYear(
+          startDate: addYears(daysFromToday(25), -2),
+          endDate: addYears(daysFromToday(24), -1),
+          policyNumber: '2311208123',
+          insurerId: 'hdfc-ergo',
+          insurerName: 'HDFC Ergo',
+          premiumPaise: 2290000,
+          coverPaise: 125000000,
+          ncbPercent: 20,
+        ),
+      ],
       type: PolicyType.motor,
       status: PolicyStatus.inForce,
       startDate: addYears(daysFromToday(25), -1),
@@ -437,6 +457,9 @@ DemoData buildDemoData(DateTime today) {
         idvPaise: 112000000,
         ncbPercent: 25,
         addOnIds: const ['zeroDep', 'engineProtect', 'roadside'],
+        financier: 'Demo Bank Ltd',
+        chassisLast: 'A1234',
+        engineLast: 'E5678',
       ),
       source: const PolicySource.myCode('demo-code-hdfc-ergo'),
     ),
@@ -775,5 +798,30 @@ DemoData buildDemoData(DateTime today) {
     clients: clients,
     policies: policies,
     payments: payments,
+    claims: [
+      // Last year's hospital stay on the family floater, settled cashless.
+      Claim(
+        policyId: 'demo-p-niva-floater',
+        clientId: 'demo-rajesh',
+        date: daysFromToday(-120),
+        status: ClaimStatus.settled,
+        settlement: ClaimSettlement.cashless,
+        claimFor: 'Sunita Sharma',
+        place: 'Demo City Hospital',
+        claimedPaise: 8600000,
+        settledPaise: 8150000,
+      ),
+      // Scooter scratch repair still being processed.
+      Claim(
+        policyId: 'demo-p-ergo-scooter',
+        clientId: 'demo-aarav',
+        date: daysFromToday(-70),
+        status: ClaimStatus.approved,
+        settlement: ClaimSettlement.cashless,
+        claimFor: 'PB 10 ZZ 0007',
+        place: 'Demo Honda Service',
+        claimedPaise: 1250000,
+      ),
+    ],
   );
 }

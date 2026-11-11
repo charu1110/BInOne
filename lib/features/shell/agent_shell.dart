@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../reminders/reminder_sync.dart';
 
 /// Bottom-navigation frame around the agent's main tabs. Each tab keeps its
 /// own navigation history, so switching tabs doesn't lose your place.
@@ -15,7 +16,8 @@ class AgentShell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      body: navigationShell,
+      // Keeps the morning reminders planned while the agent uses the app.
+      body: ReminderSync(child: navigationShell),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         // Tapping the tab you're already on jumps back to its first screen.

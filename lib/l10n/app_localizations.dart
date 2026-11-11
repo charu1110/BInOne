@@ -1372,6 +1372,964 @@ abstract class AppLocalizations {
   /// **'Status & notes'**
   String get policyFormSectionStatus;
 
+  /// No description provided for @occasionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: birthdays & anniversaries'**
+  String get occasionsTitle;
+
+  /// No description provided for @occasionBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} turns {age}'**
+  String occasionBirthday(String name, int age);
+
+  /// No description provided for @occasionAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s policy: {years, plural, =1{1 year} other{{years} years}}'**
+  String occasionAnniversary(String name, int years);
+
+  /// No description provided for @occasionGreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send greeting on WhatsApp'**
+  String get occasionGreet;
+
+  /// No description provided for @greetBirthdayEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name} ji! 🎂 Wishing you good health, happiness and a wonderful year ahead.'**
+  String greetBirthdayEn(String name);
+
+  /// No description provided for @greetBirthdayHi.
+  ///
+  /// In en, this message translates to:
+  /// **'जन्मदिन की हार्दिक शुभकामनाएँ, {name} जी! 🎂 आपका आने वाला साल स्वस्थ, खुशहाल और शानदार हो।'**
+  String greetBirthdayHi(String name);
+
+  /// No description provided for @greetAnniversaryEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dear {name} ji, your {company} policy {number} completes {years} years with you today. Thank you for your trust — I\'m always here for any help.'**
+  String greetAnniversaryEn(
+    String name,
+    String company,
+    String number,
+    int years,
+  );
+
+  /// No description provided for @greetAnniversaryHi.
+  ///
+  /// In en, this message translates to:
+  /// **'प्रिय {name} जी, आपकी {company} पॉलिसी {number} ने आज {years} वर्ष पूरे किए। आपके भरोसे के लिए धन्यवाद — किसी भी मदद के लिए मैं हमेशा उपलब्ध हूँ।'**
+  String greetAnniversaryHi(
+    String name,
+    String company,
+    String number,
+    int years,
+  );
+
+  /// No description provided for @followUpsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups'**
+  String get followUpsTitle;
+
+  /// No description provided for @followUpsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to follow up. When someone says \"call me next week\", add it here.'**
+  String get followUpsNone;
+
+  /// No description provided for @followUpAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get followUpAdd;
+
+  /// No description provided for @followUpAddForClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to follow up'**
+  String get followUpAddForClient;
+
+  /// No description provided for @followUpEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get followUpEdit;
+
+  /// No description provided for @followUpSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up saved'**
+  String get followUpSaved;
+
+  /// No description provided for @followUpClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get followUpClient;
+
+  /// No description provided for @followUpNewPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'New person'**
+  String get followUpNewPerson;
+
+  /// No description provided for @followUpProspect.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (new)'**
+  String followUpProspect(String name);
+
+  /// No description provided for @followUpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get followUpNote;
+
+  /// No description provided for @followUpNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Term plan quote, renewal talk'**
+  String get followUpNoteHint;
+
+  /// No description provided for @followUpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get followUpDate;
+
+  /// No description provided for @followUpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get followUpToday;
+
+  /// No description provided for @followUpTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get followUpTomorrow;
+
+  /// No description provided for @followUpIn3Days.
+  ///
+  /// In en, this message translates to:
+  /// **'In 3 days'**
+  String get followUpIn3Days;
+
+  /// No description provided for @followUpNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get followUpNextWeek;
+
+  /// No description provided for @followUpOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {date}'**
+  String followUpOverdue(String date);
+
+  /// No description provided for @followUpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get followUpDone;
+
+  /// No description provided for @duesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share list'**
+  String get duesShare;
+
+  /// No description provided for @duesShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium dues — {date}'**
+  String duesShareTitle(String date);
+
+  /// No description provided for @morningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning — today in BInOne'**
+  String get morningTitle;
+
+  /// No description provided for @morningDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 premium due today} other{{count} premiums due today}}'**
+  String morningDue(int count);
+
+  /// No description provided for @morningLapsing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lapses today} other{{count} lapse today}}'**
+  String morningLapsing(int count);
+
+  /// No description provided for @morningInGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in grace'**
+  String morningInGrace(int count);
+
+  /// No description provided for @morningFollowUps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 follow-up} other{{count} follow-ups}}'**
+  String morningFollowUps(int count);
+
+  /// No description provided for @morningOccasions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 birthday or anniversary} other{{count} birthdays or anniversaries}}'**
+  String morningOccasions(int count);
+
+  /// No description provided for @loginWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your mobile number. Your clients and policies stay safe and come back on any phone you sign in on.'**
+  String get loginWhy;
+
+  /// No description provided for @loginKeepData.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve been using BInOne without signing in. Add your mobile number now so your data stays safe even if this phone is lost.'**
+  String get loginKeepData;
+
+  /// No description provided for @loginPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile number'**
+  String get loginPhone;
+
+  /// No description provided for @loginSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get loginSendCode;
+
+  /// No description provided for @loginCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {number}'**
+  String loginCodeSent(String number);
+
+  /// No description provided for @loginCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get loginCode;
+
+  /// No description provided for @loginCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits from the SMS'**
+  String get loginCodeInvalid;
+
+  /// No description provided for @loginVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and continue'**
+  String get loginVerify;
+
+  /// No description provided for @loginChangeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get loginChangeNumber;
+
+  /// No description provided for @loginWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn\'t match. Check the SMS and try again.'**
+  String get loginWrongCode;
+
+  /// No description provided for @loginTooManyTries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Please wait a while and try again.'**
+  String get loginTooManyTries;
+
+  /// No description provided for @loginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign in. Please try again.'**
+  String get loginFailed;
+
+  /// No description provided for @loginNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in by SMS isn\'t switched on for this app yet. (Firebase console: enable Phone sign-in and allow India under SMS region policy.)'**
+  String get loginNotEnabled;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get accountTitle;
+
+  /// No description provided for @accountSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {number}'**
+  String accountSignedInAs(String number);
+
+  /// No description provided for @accountSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is saved online under this number. Sign in with it on a new phone to get everything back.'**
+  String get accountSafe;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get accountSignOut;
+
+  /// No description provided for @accountSignOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get accountSignOutTitle;
+
+  /// No description provided for @accountSignOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays saved online. Sign in again with the same number to see it.'**
+  String get accountSignOutMessage;
+
+  /// No description provided for @dataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get dataTitle;
+
+  /// No description provided for @dataHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in clients and policies you already have, or download everything as an Excel file to keep your own copy.'**
+  String get dataHelp;
+
+  /// No description provided for @exportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data to Excel'**
+  String get exportButton;
+
+  /// No description provided for @exportShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne data export'**
+  String get exportShareText;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t make the Excel file. Please try again.'**
+  String get exportFailed;
+
+  /// No description provided for @exportClientsSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get exportClientsSheet;
+
+  /// No description provided for @exportPoliciesSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies'**
+  String get exportPoliciesSheet;
+
+  /// No description provided for @exportPaymentsSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get exportPaymentsSheet;
+
+  /// No description provided for @exportFamilyHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Family head'**
+  String get exportFamilyHead;
+
+  /// No description provided for @exportRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get exportRelation;
+
+  /// No description provided for @exportConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent recorded'**
+  String get exportConsent;
+
+  /// No description provided for @exportKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan kind'**
+  String get exportKind;
+
+  /// No description provided for @exportCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover (sum assured / insured / IDV)'**
+  String get exportCover;
+
+  /// No description provided for @exportStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get exportStatus;
+
+  /// No description provided for @exportNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due'**
+  String get exportNextDue;
+
+  /// No description provided for @exportDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get exportDueDate;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Excel'**
+  String get importTitle;
+
+  /// No description provided for @importStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Get the template'**
+  String get importStep1;
+
+  /// No description provided for @importStep1Help.
+  ///
+  /// In en, this message translates to:
+  /// **'One row per policy. Copy-paste from your diary sheet or the insurer\'s list into the \"Policies\" sheet. Columns marked * are needed.'**
+  String get importStep1Help;
+
+  /// No description provided for @importGetTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Share template (Excel)'**
+  String get importGetTemplate;
+
+  /// No description provided for @importTemplateShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne import template — fill the Policies sheet'**
+  String get importTemplateShareText;
+
+  /// No description provided for @importStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Choose the filled file'**
+  String get importStep2;
+
+  /// No description provided for @importStep2Help.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the .xlsx file (from Google Sheets: File → Download → Excel).'**
+  String get importStep2Help;
+
+  /// No description provided for @importChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Excel file'**
+  String get importChooseFile;
+
+  /// No description provided for @importUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read that file. Save it as .xlsx and try again.'**
+  String get importUnreadable;
+
+  /// No description provided for @importStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Check and import'**
+  String get importStep3;
+
+  /// No description provided for @importMissingColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'These columns are missing: {columns}. Use the template\'s headers.'**
+  String importMissingColumns(String columns);
+
+  /// No description provided for @importSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{policies, plural, =1{1 policy} other{{policies} policies}} ready, {clients, plural, =0{no new clients} =1{1 new client} other{{clients} new clients}}'**
+  String importSummary(int policies, int clients);
+
+  /// No description provided for @importIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row will be skipped:} other{{count} rows will be skipped:}}'**
+  String importIssues(int count);
+
+  /// No description provided for @importIssueLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}: {problem}'**
+  String importIssueLine(int row, String problem);
+
+  /// No description provided for @importFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows without a matching code were sold under'**
+  String get importFallback;
+
+  /// No description provided for @importConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'These clients agreed to let me keep their details (consent)'**
+  String get importConsent;
+
+  /// No description provided for @importButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count, plural, =1{1 policy} other{{count} policies}}'**
+  String importButton(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {policies, plural, =1{1 policy} other{{policies} policies}} and {clients, plural, =1{1 new client} other{{clients} new clients}}'**
+  String importDone(int policies, int clients);
+
+  /// No description provided for @importProblemName.
+  ///
+  /// In en, this message translates to:
+  /// **'client name is empty'**
+  String get importProblemName;
+
+  /// No description provided for @importProblemDob.
+  ///
+  /// In en, this message translates to:
+  /// **'date of birth is missing or wrong (DD-MM-YYYY)'**
+  String get importProblemDob;
+
+  /// No description provided for @importProblemCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'company is empty'**
+  String get importProblemCompany;
+
+  /// No description provided for @importProblemNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'policy number is empty'**
+  String get importProblemNumber;
+
+  /// No description provided for @importProblemType.
+  ///
+  /// In en, this message translates to:
+  /// **'type must be Life, Health, Motor or Other'**
+  String get importProblemType;
+
+  /// No description provided for @importProblemStart.
+  ///
+  /// In en, this message translates to:
+  /// **'start date is missing or wrong (DD-MM-YYYY)'**
+  String get importProblemStart;
+
+  /// No description provided for @importProblemPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'premium is missing or not a number'**
+  String get importProblemPremium;
+
+  /// No description provided for @importProblemMode.
+  ///
+  /// In en, this message translates to:
+  /// **'mode must be Yearly, Half-yearly, Quarterly, Monthly or Single'**
+  String get importProblemMode;
+
+  /// No description provided for @importProblemPaidUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'\"paid up to\" date is wrong (DD-MM-YYYY)'**
+  String get importProblemPaidUpTo;
+
+  /// No description provided for @importProblemDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'this policy number is already in BInOne (or twice in the file)'**
+  String get importProblemDuplicate;
+
+  /// No description provided for @importExampleSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get importExampleSheet;
+
+  /// No description provided for @importReadMeSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Read me'**
+  String get importReadMeSheet;
+
+  /// No description provided for @importReadMe.
+  ///
+  /// In en, this message translates to:
+  /// **'How to fill this file\n1. Put one policy per row in the \"Policies\" sheet. Don\'t change the headers.\n2. Client name, mobile and date of birth are repeated on each of that client\'s policies — BInOne joins them into one client.\n3. Dates as DD-MM-YYYY (e.g. 15-08-1980). Amounts in rupees, commas are fine.\n4. Type: Life, Health, Motor or Other. Mode: Yearly, Half-yearly, Quarterly, Monthly or Single.\n5. \"Premiums paid up to\": leave empty if the client is up to date.\n6. \"Sold under code\": your agency code; leave empty to choose one for all rows while importing.\n7. Families, nominees, health members and motor details can be added in the app afterwards.\nSee the \"Example\" sheet for two filled rows.'**
+  String get importReadMe;
+
+  /// No description provided for @renew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get renew;
+
+  /// No description provided for @renewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew policy'**
+  String get renewTitle;
+
+  /// No description provided for @renewCurrentEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'This term ends on {date}. Check what changed, then save — last year is kept in the history.'**
+  String renewCurrentEnds(String date);
+
+  /// No description provided for @renewNewTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'New term'**
+  String get renewNewTerm;
+
+  /// No description provided for @renewStart.
+  ///
+  /// In en, this message translates to:
+  /// **'New term starts on'**
+  String get renewStart;
+
+  /// No description provided for @renewSwitched.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched from {insurer} (ported)'**
+  String renewSwitched(String insurer);
+
+  /// No description provided for @renewNumberHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Motor policies usually get a new number every year'**
+  String get renewNumberHelp;
+
+  /// No description provided for @renewPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium paid for the new term (₹)'**
+  String get renewPremium;
+
+  /// No description provided for @renewIdvHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'IDV usually drops a little every year — copy it from the new schedule'**
+  String get renewIdvHelp;
+
+  /// No description provided for @renewMotorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claims & NCB'**
+  String get renewMotorTitle;
+
+  /// No description provided for @renewClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Was there a claim this year?'**
+  String get renewClaimed;
+
+  /// No description provided for @renewClaimFound.
+  ///
+  /// In en, this message translates to:
+  /// **'A claim is recorded for this year'**
+  String get renewClaimFound;
+
+  /// No description provided for @renewNcb.
+  ///
+  /// In en, this message translates to:
+  /// **'NCB {from}% → {to}%'**
+  String renewNcb(int from, int to);
+
+  /// No description provided for @renewPartExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: new expiry'**
+  String renewPartExpiry(String part);
+
+  /// No description provided for @renewPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium payment'**
+  String get renewPayment;
+
+  /// No description provided for @renewSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save renewal'**
+  String get renewSave;
+
+  /// No description provided for @renewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewed — covered till {date}'**
+  String renewDone(String date);
+
+  /// No description provided for @bannerRevivable.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually revivable until {date} — check the policy terms'**
+  String bannerRevivable(String date);
+
+  /// No description provided for @claimsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claims'**
+  String get claimsTitle;
+
+  /// No description provided for @claimsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No claims recorded.'**
+  String get claimsNone;
+
+  /// No description provided for @claimAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add claim'**
+  String get claimAdd;
+
+  /// No description provided for @claimEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Update claim'**
+  String get claimEdit;
+
+  /// No description provided for @claimSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim saved'**
+  String get claimSaved;
+
+  /// No description provided for @claimDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date (admission / accident)'**
+  String get claimDate;
+
+  /// No description provided for @claimStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get claimStatus;
+
+  /// No description provided for @claimFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed'**
+  String get claimFiled;
+
+  /// No description provided for @claimApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get claimApproved;
+
+  /// No description provided for @claimSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get claimSettled;
+
+  /// No description provided for @claimRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get claimRejected;
+
+  /// No description provided for @claimCashless.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashless'**
+  String get claimCashless;
+
+  /// No description provided for @claimReimbursement.
+  ///
+  /// In en, this message translates to:
+  /// **'Reimbursement'**
+  String get claimReimbursement;
+
+  /// No description provided for @claimFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For (member or vehicle)'**
+  String get claimFor;
+
+  /// No description provided for @claimPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital / garage'**
+  String get claimPlace;
+
+  /// No description provided for @claimNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim number'**
+  String get claimNumber;
+
+  /// No description provided for @claimClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount claimed (₹, optional)'**
+  String get claimClaimed;
+
+  /// No description provided for @claimSettledAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount settled (₹, optional)'**
+  String get claimSettledAmount;
+
+  /// No description provided for @claimClaimedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'claimed {amount}'**
+  String claimClaimedShort(String amount);
+
+  /// No description provided for @claimSettledShort.
+  ///
+  /// In en, this message translates to:
+  /// **'settled {amount}'**
+  String claimSettledShort(String amount);
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past years'**
+  String get historyTitle;
+
+  /// No description provided for @historyCover.
+  ///
+  /// In en, this message translates to:
+  /// **'cover {amount}'**
+  String historyCover(String amount);
+
+  /// No description provided for @historyNcb.
+  ///
+  /// In en, this message translates to:
+  /// **'NCB {percent}%'**
+  String historyNcb(int percent);
+
+  /// No description provided for @historyBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'bonus {amount}'**
+  String historyBonus(String amount);
+
+  /// No description provided for @policyFormUin.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan UIN (optional)'**
+  String get policyFormUin;
+
+  /// No description provided for @policyFormUinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'IRDAI plan id, e.g. 512N304V02 — on the schedule or brochure'**
+  String get policyFormUinHint;
+
+  /// No description provided for @motorChassis.
+  ///
+  /// In en, this message translates to:
+  /// **'Chassis no. (last 5)'**
+  String get motorChassis;
+
+  /// No description provided for @motorEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine no. (last 5)'**
+  String get motorEngine;
+
+  /// No description provided for @motorChassisShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Chassis …{value}'**
+  String motorChassisShort(String value);
+
+  /// No description provided for @motorEngineShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine …{value}'**
+  String motorEngineShort(String value);
+
+  /// No description provided for @motorFinancier.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan with (bank / finance company)'**
+  String get motorFinancier;
+
+  /// No description provided for @motorFinancierHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if the vehicle has no loan'**
+  String get motorFinancierHint;
+
+  /// No description provided for @motorFinancedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan: {name}'**
+  String motorFinancedBy(String name);
+
+  /// No description provided for @motorTaxLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium before tax {base} + GST {tax}'**
+  String motorTaxLine(String base, String tax);
+
+  /// No description provided for @healthTpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashless help (TPA)'**
+  String get healthTpa;
+
+  /// No description provided for @healthTpaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Medi Assist, or the insurer itself'**
+  String get healthTpaHint;
+
+  /// No description provided for @healthTpaHelpline.
+  ///
+  /// In en, this message translates to:
+  /// **'24x7 helpline'**
+  String get healthTpaHelpline;
+
+  /// No description provided for @healthCallHelpline.
+  ///
+  /// In en, this message translates to:
+  /// **'Call helpline {number}'**
+  String healthCallHelpline(String number);
+
+  /// No description provided for @healthCardId.
+  ///
+  /// In en, this message translates to:
+  /// **'Health card / member ID (optional)'**
+  String get healthCardId;
+
+  /// No description provided for @healthCardShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Card {id}'**
+  String healthCardShort(String id);
+
   /// No description provided for @vehicleCar.
   ///
   /// In en, this message translates to:
@@ -1995,6 +2953,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nominee\'s name'**
   String get nomineeName;
+
+  /// No description provided for @personName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get personName;
+
+  /// No description provided for @personDob.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get personDob;
 
   /// No description provided for @nomineeRelation.
   ///

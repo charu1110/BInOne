@@ -2,6 +2,7 @@ import '../../../core/utils/dates.dart';
 import '../../clients/domain/client.dart';
 import 'health_details.dart';
 import 'motor_details.dart';
+import 'policy_year.dart';
 
 /// The main kind of cover. Life and health are refined by a plan kind
 /// (plan_kinds.dart), e.g. life + pension plan.
@@ -230,6 +231,7 @@ class Policy {
     this.premiumPayingTermYears,
     this.policyTermYears,
     this.planName,
+    this.planUin,
     this.sumAssuredPaise,
     this.maturityType,
     this.maturityGuaranteedPaise,
@@ -249,6 +251,7 @@ class Policy {
     this.survivalBenefits = const [],
     this.health,
     this.motor,
+    this.history = const [],
     this.note,
   });
 
@@ -281,6 +284,9 @@ class Policy {
   final int? premiumPayingTermYears;
   final int? policyTermYears;
   final String? planName;
+
+  /// IRDAI's unique id for the plan version, e.g. "512N304V02".
+  final String? planUin;
   final int? sumAssuredPaise;
 
   /// Guaranteed: [maturityGuaranteedPaise]. Non-guaranteed: the amounts
@@ -316,27 +322,44 @@ class Policy {
 
   /// Motor policies only.
   final MotorDetails? motor;
+
+  /// Past years of a renewed (health/motor) policy, oldest first.
+  final List<PolicyYear> history;
   final String? note;
 
-  Policy copyWith({String? id, DateTime? paidUpTo}) => Policy(
+  Policy copyWith({
+    String? id,
+    String? clientId,
+    DateTime? paidUpTo,
+    String? insurerId,
+    String? insurerName,
+    String? policyNumber,
+    DateTime? startDate,
+    int? premiumPaise,
+    int? sumAssuredPaise,
+    HealthDetails? health,
+    MotorDetails? motor,
+    List<PolicyYear>? history,
+  }) => Policy(
     id: id ?? this.id,
-    clientId: clientId,
-    insurerId: insurerId,
-    insurerName: insurerName,
-    policyNumber: policyNumber,
+    clientId: clientId ?? this.clientId,
+    insurerId: insurerId ?? this.insurerId,
+    insurerName: insurerName ?? this.insurerName,
+    policyNumber: policyNumber ?? this.policyNumber,
     type: type,
     kindId: kindId,
     kindName: kindName,
     status: status,
-    startDate: startDate,
-    premiumPaise: premiumPaise,
+    startDate: startDate ?? this.startDate,
+    premiumPaise: premiumPaise ?? this.premiumPaise,
     payType: payType,
     source: source,
     paymentMode: paymentMode,
     premiumPayingTermYears: premiumPayingTermYears,
     policyTermYears: policyTermYears,
     planName: planName,
-    sumAssuredPaise: sumAssuredPaise,
+    planUin: planUin,
+    sumAssuredPaise: sumAssuredPaise ?? this.sumAssuredPaise,
     maturityType: maturityType,
     maturityGuaranteedPaise: maturityGuaranteedPaise,
     maturityAt4Paise: maturityAt4Paise,
@@ -353,8 +376,9 @@ class Policy {
     nominees: nominees,
     riders: riders,
     survivalBenefits: survivalBenefits,
-    health: health,
-    motor: motor,
+    health: health ?? this.health,
+    motor: motor ?? this.motor,
+    history: history ?? this.history,
     note: note,
   );
 
@@ -376,6 +400,7 @@ class Policy {
     'premiumPayingTermYears': ?premiumPayingTermYears,
     'policyTermYears': ?policyTermYears,
     'planName': ?planName,
+    'planUin': ?planUin,
     'sumAssuredPaise': ?sumAssuredPaise,
     'maturityType': ?maturityType?.name,
     'maturityGuaranteedPaise': ?maturityGuaranteedPaise,
@@ -397,6 +422,7 @@ class Policy {
       'survivalBenefits': [for (final b in survivalBenefits) b.toMap()],
     if (health != null) 'health': health!.toMap(),
     if (motor != null) 'motor': motor!.toMap(),
+    if (history.isNotEmpty) 'history': [for (final y in history) y.toMap()],
     'note': ?note,
   };
 
@@ -441,6 +467,7 @@ class Policy {
       premiumPayingTermYears: map['premiumPayingTermYears'] as int?,
       policyTermYears: map['policyTermYears'] as int?,
       planName: map['planName'] as String?,
+      planUin: map['planUin'] as String?,
       sumAssuredPaise: map['sumAssuredPaise'] as int?,
       // Earlier test builds stored a single "maturityAmountPaise".
       maturityGuaranteedPaise:
@@ -471,6 +498,7 @@ class Policy {
       motor: motor == null
           ? null
           : MotorDetails.fromMap(Map<String, dynamic>.from(motor)),
+      history: list('history', PolicyYear.fromMap),
       note: map['note'] as String?,
     );
   }

@@ -714,6 +714,658 @@ class AppLocalizationsEn extends AppLocalizations {
   String get policyFormSectionStatus => 'Status & notes';
 
   @override
+  String get occasionsTitle => 'This week: birthdays & anniversaries';
+
+  @override
+  String occasionBirthday(String name, int age) {
+    return '$name turns $age';
+  }
+
+  @override
+  String occasionAnniversary(String name, int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years',
+      one: '1 year',
+    );
+    return '$name\'s policy: $_temp0';
+  }
+
+  @override
+  String get occasionGreet => 'Send greeting on WhatsApp';
+
+  @override
+  String greetBirthdayEn(String name) {
+    return 'Happy birthday, $name ji! 🎂 Wishing you good health, happiness and a wonderful year ahead.';
+  }
+
+  @override
+  String greetBirthdayHi(String name) {
+    return 'जन्मदिन की हार्दिक शुभकामनाएँ, $name जी! 🎂 आपका आने वाला साल स्वस्थ, खुशहाल और शानदार हो।';
+  }
+
+  @override
+  String greetAnniversaryEn(
+    String name,
+    String company,
+    String number,
+    int years,
+  ) {
+    return 'Dear $name ji, your $company policy $number completes $years years with you today. Thank you for your trust — I\'m always here for any help.';
+  }
+
+  @override
+  String greetAnniversaryHi(
+    String name,
+    String company,
+    String number,
+    int years,
+  ) {
+    return 'प्रिय $name जी, आपकी $company पॉलिसी $number ने आज $years वर्ष पूरे किए। आपके भरोसे के लिए धन्यवाद — किसी भी मदद के लिए मैं हमेशा उपलब्ध हूँ।';
+  }
+
+  @override
+  String get followUpsTitle => 'Follow-ups';
+
+  @override
+  String get followUpsNone =>
+      'Nothing to follow up. When someone says \"call me next week\", add it here.';
+
+  @override
+  String get followUpAdd => 'Add';
+
+  @override
+  String get followUpAddForClient => 'Remind me to follow up';
+
+  @override
+  String get followUpEdit => 'Follow-up';
+
+  @override
+  String get followUpSaved => 'Follow-up saved';
+
+  @override
+  String get followUpClient => 'Client';
+
+  @override
+  String get followUpNewPerson => 'New person';
+
+  @override
+  String followUpProspect(String name) {
+    return '$name (new)';
+  }
+
+  @override
+  String get followUpNote => 'About';
+
+  @override
+  String get followUpNoteHint => 'e.g. Term plan quote, renewal talk';
+
+  @override
+  String get followUpDate => 'When';
+
+  @override
+  String get followUpToday => 'Today';
+
+  @override
+  String get followUpTomorrow => 'Tomorrow';
+
+  @override
+  String get followUpIn3Days => 'In 3 days';
+
+  @override
+  String get followUpNextWeek => 'Next week';
+
+  @override
+  String followUpOverdue(String date) {
+    return 'Was due $date';
+  }
+
+  @override
+  String get followUpDone => 'Done';
+
+  @override
+  String get duesShare => 'Share list';
+
+  @override
+  String duesShareTitle(String date) {
+    return 'Premium dues — $date';
+  }
+
+  @override
+  String get morningTitle => 'Good morning — today in BInOne';
+
+  @override
+  String morningDue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count premiums due today',
+      one: '1 premium due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String morningLapsing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lapse today',
+      one: '1 lapses today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String morningInGrace(int count) {
+    return '$count in grace';
+  }
+
+  @override
+  String morningFollowUps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count follow-ups',
+      one: '1 follow-up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String morningOccasions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count birthdays or anniversaries',
+      one: '1 birthday or anniversary',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loginWhy =>
+      'Sign in with your mobile number. Your clients and policies stay safe and come back on any phone you sign in on.';
+
+  @override
+  String get loginKeepData =>
+      'You\'ve been using BInOne without signing in. Add your mobile number now so your data stays safe even if this phone is lost.';
+
+  @override
+  String get loginPhone => 'Your mobile number';
+
+  @override
+  String get loginSendCode => 'Send code';
+
+  @override
+  String loginCodeSent(String number) {
+    return 'Enter the 6-digit code sent to $number';
+  }
+
+  @override
+  String get loginCode => '6-digit code';
+
+  @override
+  String get loginCodeInvalid => 'Enter the 6 digits from the SMS';
+
+  @override
+  String get loginVerify => 'Verify and continue';
+
+  @override
+  String get loginChangeNumber => 'Change number';
+
+  @override
+  String get loginWrongCode =>
+      'That code didn\'t match. Check the SMS and try again.';
+
+  @override
+  String get loginTooManyTries =>
+      'Too many tries. Please wait a while and try again.';
+
+  @override
+  String get loginFailed => 'Couldn\'t sign in. Please try again.';
+
+  @override
+  String get loginNotEnabled =>
+      'Sign-in by SMS isn\'t switched on for this app yet. (Firebase console: enable Phone sign-in and allow India under SMS region policy.)';
+
+  @override
+  String get accountTitle => 'Your account';
+
+  @override
+  String accountSignedInAs(String number) {
+    return 'Signed in as $number';
+  }
+
+  @override
+  String get accountSafe =>
+      'Your data is saved online under this number. Sign in with it on a new phone to get everything back.';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountSignOutTitle => 'Sign out?';
+
+  @override
+  String get accountSignOutMessage =>
+      'Your data stays saved online. Sign in again with the same number to see it.';
+
+  @override
+  String get dataTitle => 'Your data';
+
+  @override
+  String get dataHelp =>
+      'Bring in clients and policies you already have, or download everything as an Excel file to keep your own copy.';
+
+  @override
+  String get exportButton => 'Export my data to Excel';
+
+  @override
+  String get exportShareText => 'BInOne data export';
+
+  @override
+  String get exportFailed => 'Couldn\'t make the Excel file. Please try again.';
+
+  @override
+  String get exportClientsSheet => 'Clients';
+
+  @override
+  String get exportPoliciesSheet => 'Policies';
+
+  @override
+  String get exportPaymentsSheet => 'Payments';
+
+  @override
+  String get exportFamilyHead => 'Family head';
+
+  @override
+  String get exportRelation => 'Relation';
+
+  @override
+  String get exportConsent => 'Consent recorded';
+
+  @override
+  String get exportKind => 'Plan kind';
+
+  @override
+  String get exportCover => 'Cover (sum assured / insured / IDV)';
+
+  @override
+  String get exportStatus => 'Status';
+
+  @override
+  String get exportNextDue => 'Next due';
+
+  @override
+  String get exportDueDate => 'Due date';
+
+  @override
+  String get importTitle => 'Import from Excel';
+
+  @override
+  String get importStep1 => '1. Get the template';
+
+  @override
+  String get importStep1Help =>
+      'One row per policy. Copy-paste from your diary sheet or the insurer\'s list into the \"Policies\" sheet. Columns marked * are needed.';
+
+  @override
+  String get importGetTemplate => 'Share template (Excel)';
+
+  @override
+  String get importTemplateShareText =>
+      'BInOne import template — fill the Policies sheet';
+
+  @override
+  String get importStep2 => '2. Choose the filled file';
+
+  @override
+  String get importStep2Help =>
+      'Pick the .xlsx file (from Google Sheets: File → Download → Excel).';
+
+  @override
+  String get importChooseFile => 'Choose Excel file';
+
+  @override
+  String get importUnreadable =>
+      'Couldn\'t read that file. Save it as .xlsx and try again.';
+
+  @override
+  String get importStep3 => '3. Check and import';
+
+  @override
+  String importMissingColumns(String columns) {
+    return 'These columns are missing: $columns. Use the template\'s headers.';
+  }
+
+  @override
+  String importSummary(int policies, int clients) {
+    String _temp0 = intl.Intl.pluralLogic(
+      policies,
+      locale: localeName,
+      other: '$policies policies',
+      one: '1 policy',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients new clients',
+      one: '1 new client',
+      zero: 'no new clients',
+    );
+    return '$_temp0 ready, $_temp1';
+  }
+
+  @override
+  String importIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows will be skipped:',
+      one: '1 row will be skipped:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importIssueLine(int row, String problem) {
+    return 'Row $row: $problem';
+  }
+
+  @override
+  String get importFallback => 'Rows without a matching code were sold under';
+
+  @override
+  String get importConsent =>
+      'These clients agreed to let me keep their details (consent)';
+
+  @override
+  String importButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count policies',
+      one: '1 policy',
+    );
+    return 'Import $_temp0';
+  }
+
+  @override
+  String importDone(int policies, int clients) {
+    String _temp0 = intl.Intl.pluralLogic(
+      policies,
+      locale: localeName,
+      other: '$policies policies',
+      one: '1 policy',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients new clients',
+      one: '1 new client',
+    );
+    return 'Imported $_temp0 and $_temp1';
+  }
+
+  @override
+  String get importProblemName => 'client name is empty';
+
+  @override
+  String get importProblemDob =>
+      'date of birth is missing or wrong (DD-MM-YYYY)';
+
+  @override
+  String get importProblemCompany => 'company is empty';
+
+  @override
+  String get importProblemNumber => 'policy number is empty';
+
+  @override
+  String get importProblemType => 'type must be Life, Health, Motor or Other';
+
+  @override
+  String get importProblemStart =>
+      'start date is missing or wrong (DD-MM-YYYY)';
+
+  @override
+  String get importProblemPremium => 'premium is missing or not a number';
+
+  @override
+  String get importProblemMode =>
+      'mode must be Yearly, Half-yearly, Quarterly, Monthly or Single';
+
+  @override
+  String get importProblemPaidUpTo =>
+      '\"paid up to\" date is wrong (DD-MM-YYYY)';
+
+  @override
+  String get importProblemDuplicate =>
+      'this policy number is already in BInOne (or twice in the file)';
+
+  @override
+  String get importExampleSheet => 'Example';
+
+  @override
+  String get importReadMeSheet => 'Read me';
+
+  @override
+  String get importReadMe =>
+      'How to fill this file\n1. Put one policy per row in the \"Policies\" sheet. Don\'t change the headers.\n2. Client name, mobile and date of birth are repeated on each of that client\'s policies — BInOne joins them into one client.\n3. Dates as DD-MM-YYYY (e.g. 15-08-1980). Amounts in rupees, commas are fine.\n4. Type: Life, Health, Motor or Other. Mode: Yearly, Half-yearly, Quarterly, Monthly or Single.\n5. \"Premiums paid up to\": leave empty if the client is up to date.\n6. \"Sold under code\": your agency code; leave empty to choose one for all rows while importing.\n7. Families, nominees, health members and motor details can be added in the app afterwards.\nSee the \"Example\" sheet for two filled rows.';
+
+  @override
+  String get renew => 'Renew';
+
+  @override
+  String get renewTitle => 'Renew policy';
+
+  @override
+  String renewCurrentEnds(String date) {
+    return 'This term ends on $date. Check what changed, then save — last year is kept in the history.';
+  }
+
+  @override
+  String get renewNewTerm => 'New term';
+
+  @override
+  String get renewStart => 'New term starts on';
+
+  @override
+  String renewSwitched(String insurer) {
+    return 'Switched from $insurer (ported)';
+  }
+
+  @override
+  String get renewNumberHelp =>
+      'Motor policies usually get a new number every year';
+
+  @override
+  String get renewPremium => 'Premium paid for the new term (₹)';
+
+  @override
+  String get renewIdvHelp =>
+      'IDV usually drops a little every year — copy it from the new schedule';
+
+  @override
+  String get renewMotorTitle => 'Claims & NCB';
+
+  @override
+  String get renewClaimed => 'Was there a claim this year?';
+
+  @override
+  String get renewClaimFound => 'A claim is recorded for this year';
+
+  @override
+  String renewNcb(int from, int to) {
+    return 'NCB $from% → $to%';
+  }
+
+  @override
+  String renewPartExpiry(String part) {
+    return '$part: new expiry';
+  }
+
+  @override
+  String get renewPayment => 'Premium payment';
+
+  @override
+  String get renewSave => 'Save renewal';
+
+  @override
+  String renewDone(String date) {
+    return 'Renewed — covered till $date';
+  }
+
+  @override
+  String bannerRevivable(String date) {
+    return 'Usually revivable until $date — check the policy terms';
+  }
+
+  @override
+  String get claimsTitle => 'Claims';
+
+  @override
+  String get claimsNone => 'No claims recorded.';
+
+  @override
+  String get claimAdd => 'Add claim';
+
+  @override
+  String get claimEdit => 'Update claim';
+
+  @override
+  String get claimSaved => 'Claim saved';
+
+  @override
+  String get claimDate => 'Date (admission / accident)';
+
+  @override
+  String get claimStatus => 'Status';
+
+  @override
+  String get claimFiled => 'Filed';
+
+  @override
+  String get claimApproved => 'Approved';
+
+  @override
+  String get claimSettled => 'Settled';
+
+  @override
+  String get claimRejected => 'Rejected';
+
+  @override
+  String get claimCashless => 'Cashless';
+
+  @override
+  String get claimReimbursement => 'Reimbursement';
+
+  @override
+  String get claimFor => 'For (member or vehicle)';
+
+  @override
+  String get claimPlace => 'Hospital / garage';
+
+  @override
+  String get claimNumber => 'Claim number';
+
+  @override
+  String get claimClaimed => 'Amount claimed (₹, optional)';
+
+  @override
+  String get claimSettledAmount => 'Amount settled (₹, optional)';
+
+  @override
+  String claimClaimedShort(String amount) {
+    return 'claimed $amount';
+  }
+
+  @override
+  String claimSettledShort(String amount) {
+    return 'settled $amount';
+  }
+
+  @override
+  String get historyTitle => 'Past years';
+
+  @override
+  String historyCover(String amount) {
+    return 'cover $amount';
+  }
+
+  @override
+  String historyNcb(int percent) {
+    return 'NCB $percent%';
+  }
+
+  @override
+  String historyBonus(String amount) {
+    return 'bonus $amount';
+  }
+
+  @override
+  String get policyFormUin => 'Plan UIN (optional)';
+
+  @override
+  String get policyFormUinHint =>
+      'IRDAI plan id, e.g. 512N304V02 — on the schedule or brochure';
+
+  @override
+  String get motorChassis => 'Chassis no. (last 5)';
+
+  @override
+  String get motorEngine => 'Engine no. (last 5)';
+
+  @override
+  String motorChassisShort(String value) {
+    return 'Chassis …$value';
+  }
+
+  @override
+  String motorEngineShort(String value) {
+    return 'Engine …$value';
+  }
+
+  @override
+  String get motorFinancier => 'Loan with (bank / finance company)';
+
+  @override
+  String get motorFinancierHint => 'Leave empty if the vehicle has no loan';
+
+  @override
+  String motorFinancedBy(String name) {
+    return 'Loan: $name';
+  }
+
+  @override
+  String motorTaxLine(String base, String tax) {
+    return 'Premium before tax $base + GST $tax';
+  }
+
+  @override
+  String get healthTpa => 'Cashless help (TPA)';
+
+  @override
+  String get healthTpaHint => 'e.g. Medi Assist, or the insurer itself';
+
+  @override
+  String get healthTpaHelpline => '24x7 helpline';
+
+  @override
+  String healthCallHelpline(String number) {
+    return 'Call helpline $number';
+  }
+
+  @override
+  String get healthCardId => 'Health card / member ID (optional)';
+
+  @override
+  String healthCardShort(String id) {
+    return 'Card $id';
+  }
+
+  @override
   String get vehicleCar => 'Car';
 
   @override
@@ -1085,6 +1737,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nomineeName => 'Nominee\'s name';
+
+  @override
+  String get personName => 'Name';
+
+  @override
+  String get personDob => 'Date of birth';
 
   @override
   String get nomineeRelation => 'Relation to insured (optional)';

@@ -71,7 +71,8 @@ This creates `lib/firebase_options.dart` and `android/app/google-services.json`.
 
 One-time, in the [Firebase console](https://console.firebase.google.com) for `binone-dev`:
 
-- **Security → Authentication → Sign-in method:** enable **Anonymous** (used until phone-OTP login is built).
+- **Security → Authentication → Sign-in method:** enable **Phone**. For testing without SMS, add a **test phone number** with a fixed 6-digit code there (no SMS is sent, no cost). Keep **Anonymous** enabled for now: older installs used it, and signing in links that account to the phone number so its data stays.
+- **Project settings → Your apps → Android:** the debug-key SHA-1 and SHA-256 must be listed (needed for phone login on a real phone). `firebase apps:android:sha:create <app-id> <sha>` adds them.
 - **Databases & Storage → Firestore:** create the `(default)` database in **asia-south1 (Mumbai)**.
 
 Then put the security rules live (run again whenever `firestore.rules` changes):
@@ -146,6 +147,11 @@ Most of the app's look, lists and rules live in **one file each**, so a change t
 | Health waiting-period defaults (30 days / 36 / 24 months), IRDAI caps, policy-period choices | `lib/features/policies/domain/health_rules.dart` | Tested in `test/features/policies/health_rules_test.dart` |
 | Motor add-ons list (zero dep, roadside…) | `lib/features/policies/domain/motor_add_ons.dart` | Saved policies keep the ids of removed add-ons |
 | Motor rules: NCB slabs, 90-day NCB window, ₹15 lakh owner-PA exemption, number-plate formats, 1/3/5-year expiry choices | `lib/features/policies/domain/motor_rules.dart` | Tested in `test/features/policies/motor_rules_test.dart` |
+| Renewal rules (which policies renew, new expiries, NCB at renewal) | `lib/features/policies/domain/renewal_rules.dart` | Tested in `test/features/policies/renewal_rules_test.dart` |
+| Excel import template columns and how rows are read | `lib/features/backup/import_rules.dart` (`ImportColumn`) | Tested in `test/features/backup/import_rules_test.dart` |
+| Morning reminder time (9:00 IST) and days planned ahead | `lib/features/reminders/reminder_scheduler.dart`, `reminder_sync.dart` | Re-planned whenever the app's data changes |
+| Birthday / anniversary greeting texts, reminder texts | `lib/l10n/app_en.arb` (`greet…`, `morning…`) | English + Hindi |
+| Revival window for lapsed life policies (5 years; ULIP 3) | `lib/features/policies/domain/revival_rules.dart` | Shown as "usually" — policy wording decides |
 | Status rules (in force → in grace → lapsed) | `lib/features/policies/domain/policy_status.dart` | Covered by `test/features/policies/policy_status_test.dart` |
 | Who may read/write what | `firestore.rules` | Then `firebase deploy --only firestore:rules` |
 
