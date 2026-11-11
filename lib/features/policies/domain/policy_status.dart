@@ -1,4 +1,5 @@
 import 'grace_periods.dart';
+import 'motor_rules.dart';
 import 'policy.dart';
 import 'policy_rules.dart';
 
@@ -34,6 +35,13 @@ class PolicyState {
 DateTime? dueDateAt(Policy policy, int index) {
   final mode = policy.paymentMode;
   if (mode == null || index < 0) return null;
+  // Motor renews on the earliest expiry of its parts, then every year.
+  final motorRenewal = policy.motor == null
+      ? null
+      : firstMotorRenewal(policy.motor!);
+  if (motorRenewal != null) {
+    return index == 0 ? policy.startDate : addYears(motorRenewal, index - 1);
+  }
   final due = addMonths(policy.startDate, index * monthsBetweenDues(policy));
   final payingYears = premiumPayingYears(policy);
   if (payingYears != null &&

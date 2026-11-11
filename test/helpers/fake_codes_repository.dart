@@ -23,7 +23,9 @@ class FakeCodesRepository implements CodesRepository {
     if (code.id == null) {
       codes.add(code.copyWith(id: 'code-${_nextId++}'));
     } else {
-      codes[codes.indexWhere((c) => c.id == code.id)] = code;
+      // Like Firestore's set: creates the code if its id is new.
+      final index = codes.indexWhere((c) => c.id == code.id);
+      index == -1 ? codes.add(code) : codes[index] = code;
     }
     _changes.add(List.of(codes));
   }

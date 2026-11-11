@@ -1372,6 +1372,300 @@ abstract class AppLocalizations {
   /// **'Status & notes'**
   String get policyFormSectionStatus;
 
+  /// No description provided for @vehicleCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Car'**
+  String get vehicleCar;
+
+  /// No description provided for @vehicleTwoWheeler.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-wheeler'**
+  String get vehicleTwoWheeler;
+
+  /// No description provided for @vehicleGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods vehicle'**
+  String get vehicleGoods;
+
+  /// No description provided for @vehiclePassenger.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi / bus'**
+  String get vehiclePassenger;
+
+  /// No description provided for @vehicleOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get vehicleOther;
+
+  /// No description provided for @fuelPetrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol'**
+  String get fuelPetrol;
+
+  /// No description provided for @fuelDiesel.
+  ///
+  /// In en, this message translates to:
+  /// **'Diesel'**
+  String get fuelDiesel;
+
+  /// No description provided for @fuelCng.
+  ///
+  /// In en, this message translates to:
+  /// **'CNG'**
+  String get fuelCng;
+
+  /// No description provided for @fuelElectric.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric'**
+  String get fuelElectric;
+
+  /// No description provided for @fuelHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Hybrid'**
+  String get fuelHybrid;
+
+  /// No description provided for @motorVehicleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get motorVehicleTitle;
+
+  /// No description provided for @motorRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get motorRegistration;
+
+  /// No description provided for @motorRegistrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PB 10 AB 1234 — empty if not registered yet'**
+  String get motorRegistrationHint;
+
+  /// No description provided for @motorRegistrationInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the number, e.g. PB10AB1234 or 22BH1234AA'**
+  String get motorRegistrationInvalid;
+
+  /// No description provided for @motorNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered yet'**
+  String get motorNotRegistered;
+
+  /// No description provided for @motorVehicleType.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle type'**
+  String get motorVehicleType;
+
+  /// No description provided for @motorMakeModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Make & model'**
+  String get motorMakeModel;
+
+  /// No description provided for @motorMakeModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Maruti Swift VXi'**
+  String get motorMakeModelHint;
+
+  /// No description provided for @motorYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year of manufacture'**
+  String get motorYear;
+
+  /// No description provided for @motorYearInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year like 2021'**
+  String get motorYearInvalid;
+
+  /// No description provided for @motorFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get motorFuel;
+
+  /// No description provided for @motorPartsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover parts'**
+  String get motorPartsTitle;
+
+  /// No description provided for @motorPartThirdParty.
+  ///
+  /// In en, this message translates to:
+  /// **'Third-party liability'**
+  String get motorPartThirdParty;
+
+  /// No description provided for @motorPartThirdPartyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Compulsory by law: injury or damage to others'**
+  String get motorPartThirdPartyHelp;
+
+  /// No description provided for @motorPartOwnerPa.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner-driver accident cover'**
+  String get motorPartOwnerPa;
+
+  /// No description provided for @motorPartOwnerPaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Compulsory ₹15 lakh cover for the owner, unless exempt'**
+  String get motorPartOwnerPaHelp;
+
+  /// No description provided for @motorPartOccupants.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers / pillion'**
+  String get motorPartOccupants;
+
+  /// No description provided for @motorPartOccupantsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: liability to people riding in the vehicle'**
+  String get motorPartOccupantsHelp;
+
+  /// No description provided for @motorPartOwnDamage.
+  ///
+  /// In en, this message translates to:
+  /// **'Own damage'**
+  String get motorPartOwnDamage;
+
+  /// No description provided for @motorPartOwnDamageHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: the vehicle itself — accident, theft, fire, flood'**
+  String get motorPartOwnDamageHelp;
+
+  /// No description provided for @motorOwnerPaExempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed: the owner already has ₹15 lakh+ accident cover, or it\'s a company vehicle'**
+  String get motorOwnerPaExempt;
+
+  /// No description provided for @motorOwnerPaExemptShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed — owner has own cover'**
+  String get motorOwnerPaExemptShort;
+
+  /// No description provided for @motorOwnerPaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner-driver cover is compulsory with third-party. Switch it on, or tick why it isn\'t needed.'**
+  String get motorOwnerPaRequired;
+
+  /// No description provided for @motorPartsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on at least one part'**
+  String get motorPartsRequired;
+
+  /// No description provided for @motorPartPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium for this part (₹, optional)'**
+  String get motorPartPremium;
+
+  /// No description provided for @motorPartExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date'**
+  String get motorPartExpiry;
+
+  /// No description provided for @motorPartsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts add up to {amount}'**
+  String motorPartsTotal(String amount);
+
+  /// No description provided for @motorNotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken'**
+  String get motorNotTaken;
+
+  /// No description provided for @motorIdv.
+  ///
+  /// In en, this message translates to:
+  /// **'IDV — insured value (₹, optional)'**
+  String get motorIdv;
+
+  /// No description provided for @motorIdvShort.
+  ///
+  /// In en, this message translates to:
+  /// **'IDV'**
+  String get motorIdvShort;
+
+  /// No description provided for @motorIdvHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'From the policy schedule'**
+  String get motorIdvHelp;
+
+  /// No description provided for @motorNcb.
+  ///
+  /// In en, this message translates to:
+  /// **'No-claim bonus (NCB)'**
+  String get motorNcb;
+
+  /// No description provided for @motorNextNcb.
+  ///
+  /// In en, this message translates to:
+  /// **'Next year if no claim: {percent}%'**
+  String motorNextNcb(int percent);
+
+  /// No description provided for @motorNcbProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Next year if no claim: {percent}% (NCB protector keeps it after a claim)'**
+  String motorNcbProtected(int percent);
+
+  /// No description provided for @motorAddOns.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons'**
+  String get motorAddOns;
+
+  /// No description provided for @motorExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Expires today ({date})} =1{Expires tomorrow ({date})} other{Expires in {days} days ({date})}}'**
+  String motorExpiresIn(int days, String date);
+
+  /// No description provided for @motorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}'**
+  String motorExpired(String date);
+
+  /// No description provided for @motorNcbKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew by {date} to keep the {percent}% NCB'**
+  String motorNcbKeep(String date, int percent);
+
+  /// No description provided for @motorNcbLost.
+  ///
+  /// In en, this message translates to:
+  /// **'NCB lost — not renewed within 90 days of expiry'**
+  String get motorNcbLost;
+
   /// No description provided for @healthMembersTitle.
   ///
   /// In en, this message translates to:
@@ -2381,6 +2675,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agency, partner and POSP codes you sell under'**
   String get moreMyCodesSubtitle;
+
+  /// No description provided for @demoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data (testing only)'**
+  String get demoTitle;
+
+  /// No description provided for @demoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the app with {clients} made-up clients and {policies} policies (LIC, HDFC Life, Niva Bupa, HDFC Ergo, Star Health, Acko, Tata AIG) to try every screen. They are marked DEMO.'**
+  String demoHelp(int clients, int policies);
+
+  /// No description provided for @demoLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load demo data'**
+  String get demoLoad;
+
+  /// No description provided for @demoReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Load demo data again'**
+  String get demoReload;
+
+  /// No description provided for @demoLoadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Load demo data?'**
+  String get demoLoadTitle;
+
+  /// No description provided for @demoLoadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds made-up codes, clients and policies marked DEMO, with dates around today so Dues has work in it. Their phone numbers are invented — don\'t send them WhatsApp reminders. You can remove them all later; your own records are never touched.'**
+  String get demoLoadMessage;
+
+  /// No description provided for @demoLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data loaded — open Home or Dues'**
+  String get demoLoaded;
+
+  /// No description provided for @demoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove demo data'**
+  String get demoRemove;
+
+  /// No description provided for @demoRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete every DEMO code, client and policy (and their payments)? Your own records stay.'**
+  String get demoRemoveMessage;
+
+  /// No description provided for @demoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo data removed'**
+  String get demoRemoved;
 
   /// No description provided for @codesEmptyTitle.
   ///

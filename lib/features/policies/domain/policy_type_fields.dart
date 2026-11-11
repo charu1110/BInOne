@@ -18,6 +18,7 @@ class PolicyTypeFields {
     this.nominees = true,
     this.healthDetails = false,
     this.deductible = false,
+    this.motorDetails = false,
   });
 
   final CoverKind cover;
@@ -45,6 +46,10 @@ class PolicyTypeFields {
 
   /// Top-up plans pay only above a deductible.
   final bool deductible;
+
+  /// Vehicle, the four cover parts with their expiries, IDV, NCB and
+  /// add-ons. The owner is the insured, so no "insured person" choice.
+  final bool motorDetails;
 }
 
 const _lifeSavings = PolicyTypeFields(
@@ -83,6 +88,7 @@ const _motor = PolicyTypeFields(
   payType: false,
   term: false,
   nominees: false,
+  motorDetails: true,
 );
 
 // Unknown kinds of policy get every field, so nothing is lost.

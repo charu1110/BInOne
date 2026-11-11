@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
 import '../../l10n/app_localizations.dart';
+import '../demo/demo_data_section.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
@@ -22,6 +24,13 @@ class MoreScreen extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(AppRoutes.codes),
           ),
+          // Only in builds installed from the laptop, never in the app
+          // agents download.
+          if (kDebugMode)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: DemoDataSection(),
+            ),
         ],
       ),
     );

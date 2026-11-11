@@ -714,6 +714,180 @@ class AppLocalizationsEn extends AppLocalizations {
   String get policyFormSectionStatus => 'Status & notes';
 
   @override
+  String get vehicleCar => 'Car';
+
+  @override
+  String get vehicleTwoWheeler => 'Two-wheeler';
+
+  @override
+  String get vehicleGoods => 'Goods vehicle';
+
+  @override
+  String get vehiclePassenger => 'Taxi / bus';
+
+  @override
+  String get vehicleOther => 'Other';
+
+  @override
+  String get fuelPetrol => 'Petrol';
+
+  @override
+  String get fuelDiesel => 'Diesel';
+
+  @override
+  String get fuelCng => 'CNG';
+
+  @override
+  String get fuelElectric => 'Electric';
+
+  @override
+  String get fuelHybrid => 'Hybrid';
+
+  @override
+  String get motorVehicleTitle => 'Vehicle';
+
+  @override
+  String get motorRegistration => 'Registration number';
+
+  @override
+  String get motorRegistrationHint =>
+      'e.g. PB 10 AB 1234 — empty if not registered yet';
+
+  @override
+  String get motorRegistrationInvalid =>
+      'Check the number, e.g. PB10AB1234 or 22BH1234AA';
+
+  @override
+  String get motorNotRegistered => 'Not registered yet';
+
+  @override
+  String get motorVehicleType => 'Vehicle type';
+
+  @override
+  String get motorMakeModel => 'Make & model';
+
+  @override
+  String get motorMakeModelHint => 'e.g. Maruti Swift VXi';
+
+  @override
+  String get motorYear => 'Year of manufacture';
+
+  @override
+  String get motorYearInvalid => 'Enter a year like 2021';
+
+  @override
+  String get motorFuel => 'Fuel';
+
+  @override
+  String get motorPartsTitle => 'Cover parts';
+
+  @override
+  String get motorPartThirdParty => 'Third-party liability';
+
+  @override
+  String get motorPartThirdPartyHelp =>
+      'Compulsory by law: injury or damage to others';
+
+  @override
+  String get motorPartOwnerPa => 'Owner-driver accident cover';
+
+  @override
+  String get motorPartOwnerPaHelp =>
+      'Compulsory ₹15 lakh cover for the owner, unless exempt';
+
+  @override
+  String get motorPartOccupants => 'Passengers / pillion';
+
+  @override
+  String get motorPartOccupantsHelp =>
+      'Optional: liability to people riding in the vehicle';
+
+  @override
+  String get motorPartOwnDamage => 'Own damage';
+
+  @override
+  String get motorPartOwnDamageHelp =>
+      'Optional: the vehicle itself — accident, theft, fire, flood';
+
+  @override
+  String get motorOwnerPaExempt =>
+      'Not needed: the owner already has ₹15 lakh+ accident cover, or it\'s a company vehicle';
+
+  @override
+  String get motorOwnerPaExemptShort => 'Not needed — owner has own cover';
+
+  @override
+  String get motorOwnerPaRequired =>
+      'Owner-driver cover is compulsory with third-party. Switch it on, or tick why it isn\'t needed.';
+
+  @override
+  String get motorPartsRequired => 'Switch on at least one part';
+
+  @override
+  String get motorPartPremium => 'Premium for this part (₹, optional)';
+
+  @override
+  String get motorPartExpiry => 'Expiry date';
+
+  @override
+  String motorPartsTotal(String amount) {
+    return 'Parts add up to $amount';
+  }
+
+  @override
+  String get motorNotTaken => 'Not taken';
+
+  @override
+  String get motorIdv => 'IDV — insured value (₹, optional)';
+
+  @override
+  String get motorIdvShort => 'IDV';
+
+  @override
+  String get motorIdvHelp => 'From the policy schedule';
+
+  @override
+  String get motorNcb => 'No-claim bonus (NCB)';
+
+  @override
+  String motorNextNcb(int percent) {
+    return 'Next year if no claim: $percent%';
+  }
+
+  @override
+  String motorNcbProtected(int percent) {
+    return 'Next year if no claim: $percent% (NCB protector keeps it after a claim)';
+  }
+
+  @override
+  String get motorAddOns => 'Add-ons';
+
+  @override
+  String motorExpiresIn(int days, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Expires in $days days ($date)',
+      one: 'Expires tomorrow ($date)',
+      zero: 'Expires today ($date)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String motorExpired(String date) {
+    return 'Expired on $date';
+  }
+
+  @override
+  String motorNcbKeep(String date, int percent) {
+    return 'Renew by $date to keep the $percent% NCB';
+  }
+
+  @override
+  String get motorNcbLost => 'NCB lost — not renewed within 90 days of expiry';
+
+  @override
   String get healthMembersTitle => 'Members covered';
 
   @override
@@ -1339,6 +1513,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get moreMyCodesSubtitle =>
       'Agency, partner and POSP codes you sell under';
+
+  @override
+  String get demoTitle => 'Demo data (testing only)';
+
+  @override
+  String demoHelp(int clients, int policies) {
+    return 'Fill the app with $clients made-up clients and $policies policies (LIC, HDFC Life, Niva Bupa, HDFC Ergo, Star Health, Acko, Tata AIG) to try every screen. They are marked DEMO.';
+  }
+
+  @override
+  String get demoLoad => 'Load demo data';
+
+  @override
+  String get demoReload => 'Load demo data again';
+
+  @override
+  String get demoLoadTitle => 'Load demo data?';
+
+  @override
+  String get demoLoadMessage =>
+      'Adds made-up codes, clients and policies marked DEMO, with dates around today so Dues has work in it. Their phone numbers are invented — don\'t send them WhatsApp reminders. You can remove them all later; your own records are never touched.';
+
+  @override
+  String get demoLoaded => 'Demo data loaded — open Home or Dues';
+
+  @override
+  String get demoRemove => 'Remove demo data';
+
+  @override
+  String get demoRemoveMessage =>
+      'Delete every DEMO code, client and policy (and their payments)? Your own records stay.';
+
+  @override
+  String get demoRemoved => 'Demo data removed';
 
   @override
   String get codesEmptyTitle => 'No codes yet';

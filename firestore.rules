@@ -71,7 +71,7 @@ service cloud.firestore {
     // Top-level shape of a policy. Nested nominees/riders/benefits are
     // checked by the app; the rules cap their sizes.
     function isValidPolicy(data) {
-      return data.keys().hasOnly(['clientId','insurerId','insurerName','policyNumber','type','status','startDate','premiumPaise','payType','source','paymentMode','premiumPayingTermYears','policyTermYears','planName','sumAssuredPaise','maturityType','maturityGuaranteedPaise','maturityAt4Paise','maturityAt8Paise','pensionAmountPaise','pensionFrequency','pensionStartDate','kindId','kindName','paidUpTo','bonusAccruedPaise','loanPaise','surrenderValuePaise','valuesAsOn','insured','nominees','riders','survivalBenefits','health','note'])
+      return data.keys().hasOnly(['clientId','insurerId','insurerName','policyNumber','type','status','startDate','premiumPaise','payType','source','paymentMode','premiumPayingTermYears','policyTermYears','planName','sumAssuredPaise','maturityType','maturityGuaranteedPaise','maturityAt4Paise','maturityAt8Paise','pensionAmountPaise','pensionFrequency','pensionStartDate','kindId','kindName','paidUpTo','bonusAccruedPaise','loanPaise','surrenderValuePaise','valuesAsOn','insured','nominees','riders','survivalBenefits','health','motor','note'])
         && data.clientId is string && data.clientId.size() > 0
         && data.insurerId is string && data.insurerId.size() > 0
         && data.insurerName is string && data.insurerName.size() > 0 && data.insurerName.size() <= 100
@@ -99,7 +99,24 @@ service cloud.firestore {
         && (!('insured' in data) || data.insured is map)
         && isOptionalList(data,'nominees',10) && isOptionalList(data,'riders',20)
         && isOptionalList(data,'survivalBenefits',50)
-        && (!('health' in data) || (data.type == 'health' && isValidHealth(data.health)));
+        && (!('health' in data) || (data.type == 'health' && isValidHealth(data.health)))
+        && (!('motor' in data) || (data.type == 'motor' && isValidMotor(data.motor)));
+    }
+    // Motor-only details: vehicle, the four cover parts (IRDAI structure
+    // from 15 Dec 2026), IDV, NCB slabs and add-ons.
+    function isValidMotor(m) {
+      return m is map
+        && m.keys().hasOnly(['registrationNumber','vehicleType','makeModel','manufactureYear','fuel','parts','ownerPaExempt','idvPaise','ncbPercent','addOnIds'])
+        && isOptionalMatch(m,'registrationNumber','^[A-Z0-9]{1,16}$')
+        && (!('vehicleType' in m) || m.vehicleType in ['car','twoWheeler','goodsVehicle','passengerVehicle','other'])
+        && isOptionalString(m,'makeModel',60)
+        && isOptionalInt(m,'manufactureYear')
+        && (!('fuel' in m) || m.fuel in ['petrol','diesel','cng','electric','hybrid'])
+        && m.parts is map && m.parts.keys().hasOnly(['thirdParty','ownerDriverPa','occupantLiability','ownDamage'])
+        && (!('ownerPaExempt' in m) || m.ownerPaExempt is bool)
+        && isOptionalInt(m,'idvPaise')
+        && (!('ncbPercent' in m) || m.ncbPercent in [0,20,25,35,45,50])
+        && isOptionalList(m,'addOnIds',30);
     }
     // Health-only details. Waiting periods follow IRDAI's 36-month cap.
     function isValidHealth(h) {

@@ -20,6 +20,7 @@ import '../domain/policy_status.dart';
 import '../domain/policy_type_fields.dart';
 import '../domain/premium_payment.dart';
 import 'health_details_cards.dart';
+import 'motor_details_cards.dart';
 import 'policy_labels.dart';
 import 'premium_actions.dart';
 import 'status_style.dart';
@@ -121,7 +122,7 @@ class _PolicyDetails extends ConsumerWidget {
                   : () => context.push(AppRoutes.clientDetails(proposer.id!)),
             ),
             // Health policies show their members in their own card.
-            if (policy.health == null)
+            if (policy.health == null && policy.motor == null)
               (
                 l10n.policyDetailsInsured,
                 switch (insured) {
@@ -182,6 +183,7 @@ class _PolicyDetails extends ConsumerWidget {
           ],
         ),
         ...healthDetailsCards(context, policy, clients),
+        ...motorDetailsCards(context, policy),
         if (_benefitRows(l10n, maturesOn, fields) case final rows
             when rows.isNotEmpty)
           _Section(

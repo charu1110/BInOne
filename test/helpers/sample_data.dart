@@ -1,6 +1,7 @@
 import 'package:binone/features/clients/domain/client.dart';
 import 'package:binone/features/codes/domain/agency_code.dart';
 import 'package:binone/features/policies/domain/health_details.dart';
+import 'package:binone/features/policies/domain/motor_details.dart';
 import 'package:binone/features/policies/domain/policy.dart';
 
 // Made-up data only — never real people's details in tests.
@@ -70,6 +71,7 @@ Policy samplePolicy({
   DateTime? paidUpTo,
   PolicySource source = const PolicySource.myCode('code-lic'),
   HealthDetails? health,
+  MotorDetails? motor,
 }) {
   return Policy(
     id: id,
@@ -96,5 +98,6 @@ Policy samplePolicy({
     source: source,
     paidUpTo: paidUpTo,
     health: health,
+    motor: motor,
   );
 }

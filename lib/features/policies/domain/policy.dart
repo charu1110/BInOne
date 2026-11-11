@@ -1,6 +1,7 @@
 import '../../../core/utils/dates.dart';
 import '../../clients/domain/client.dart';
 import 'health_details.dart';
+import 'motor_details.dart';
 
 /// The main kind of cover. Life and health are refined by a plan kind
 /// (plan_kinds.dart), e.g. life + pension plan.
@@ -247,6 +248,7 @@ class Policy {
     this.riders = const [],
     this.survivalBenefits = const [],
     this.health,
+    this.motor,
     this.note,
   });
 
@@ -311,6 +313,9 @@ class Policy {
 
   /// Health policies only.
   final HealthDetails? health;
+
+  /// Motor policies only.
+  final MotorDetails? motor;
   final String? note;
 
   Policy copyWith({String? id, DateTime? paidUpTo}) => Policy(
@@ -349,6 +354,7 @@ class Policy {
     riders: riders,
     survivalBenefits: survivalBenefits,
     health: health,
+    motor: motor,
     note: note,
   );
 
@@ -390,6 +396,7 @@ class Policy {
     if (survivalBenefits.isNotEmpty)
       'survivalBenefits': [for (final b in survivalBenefits) b.toMap()],
     if (health != null) 'health': health!.toMap(),
+    if (motor != null) 'motor': motor!.toMap(),
     'note': ?note,
   };
 
@@ -410,6 +417,7 @@ class Policy {
 
     final insured = map['insured'] as Map?;
     final health = map['health'] as Map?;
+    final motor = map['motor'] as Map?;
     final maturityType = map['maturityType'] as String?;
     final (type, kindId, kindName) = _readType(map);
 
@@ -460,6 +468,9 @@ class Policy {
       health: health == null
           ? null
           : HealthDetails.fromMap(Map<String, dynamic>.from(health)),
+      motor: motor == null
+          ? null
+          : MotorDetails.fromMap(Map<String, dynamic>.from(motor)),
       note: map['note'] as String?,
     );
   }

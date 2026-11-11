@@ -1,6 +1,7 @@
 import '../../../l10n/app_localizations.dart';
 import '../../codes/domain/agency_code.dart';
 import '../../codes/presentation/code_labels.dart';
+import '../domain/motor_rules.dart';
 import '../domain/policy.dart';
 
 extension PolicyTypeLabel on PolicyType {
@@ -58,6 +59,14 @@ extension PolicySourceLabel on PolicySource {
 }
 
 extension PolicyKindLabel on Policy {
-  /// The plan kind if there is one (e.g. "Pension plan"), else the type.
-  String kindLabel(AppLocalizations l10n) => kindName ?? type.label(l10n);
+  /// The plan kind if there is one (e.g. "Pension plan"), else the type —
+  /// and for motor the vehicle number ("Motor · PB 10 AB 1234") so a list
+  /// shows which vehicle it is.
+  String kindLabel(AppLocalizations l10n) {
+    final plate = motor?.registrationNumber;
+    if (plate != null) {
+      return '${type.label(l10n)} · ${formatRegistration(plate)}';
+    }
+    return kindName ?? type.label(l10n);
+  }
 }

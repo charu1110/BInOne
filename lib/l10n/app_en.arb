@@ -319,6 +319,73 @@
   "policyFormSectionPremium": "Premium",
   "policyFormSectionCover": "Cover & maturity",
   "policyFormSectionStatus": "Status & notes",
+  "vehicleCar": "Car",
+  "vehicleTwoWheeler": "Two-wheeler",
+  "vehicleGoods": "Goods vehicle",
+  "vehiclePassenger": "Taxi / bus",
+  "vehicleOther": "Other",
+  "fuelPetrol": "Petrol",
+  "fuelDiesel": "Diesel",
+  "fuelCng": "CNG",
+  "fuelElectric": "Electric",
+  "fuelHybrid": "Hybrid",
+  "motorVehicleTitle": "Vehicle",
+  "motorRegistration": "Registration number",
+  "motorRegistrationHint": "e.g. PB 10 AB 1234 — empty if not registered yet",
+  "motorRegistrationInvalid": "Check the number, e.g. PB10AB1234 or 22BH1234AA",
+  "motorNotRegistered": "Not registered yet",
+  "motorVehicleType": "Vehicle type",
+  "motorMakeModel": "Make & model",
+  "motorMakeModelHint": "e.g. Maruti Swift VXi",
+  "motorYear": "Year of manufacture",
+  "motorYearInvalid": "Enter a year like 2021",
+  "motorFuel": "Fuel",
+  "motorPartsTitle": "Cover parts",
+  "motorPartThirdParty": "Third-party liability",
+  "motorPartThirdPartyHelp": "Compulsory by law: injury or damage to others",
+  "motorPartOwnerPa": "Owner-driver accident cover",
+  "motorPartOwnerPaHelp": "Compulsory ₹15 lakh cover for the owner, unless exempt",
+  "motorPartOccupants": "Passengers / pillion",
+  "motorPartOccupantsHelp": "Optional: liability to people riding in the vehicle",
+  "motorPartOwnDamage": "Own damage",
+  "motorPartOwnDamageHelp": "Optional: the vehicle itself — accident, theft, fire, flood",
+  "motorOwnerPaExempt": "Not needed: the owner already has ₹15 lakh+ accident cover, or it's a company vehicle",
+  "motorOwnerPaExemptShort": "Not needed — owner has own cover",
+  "motorOwnerPaRequired": "Owner-driver cover is compulsory with third-party. Switch it on, or tick why it isn't needed.",
+  "motorPartsRequired": "Switch on at least one part",
+  "motorPartPremium": "Premium for this part (₹, optional)",
+  "motorPartExpiry": "Expiry date",
+  "motorPartsTotal": "Parts add up to {amount}",
+  "@motorPartsTotal": {
+    "placeholders": {"amount": {"type": "String"}}
+  },
+  "motorNotTaken": "Not taken",
+  "motorIdv": "IDV — insured value (₹, optional)",
+  "motorIdvShort": "IDV",
+  "motorIdvHelp": "From the policy schedule",
+  "motorNcb": "No-claim bonus (NCB)",
+  "motorNextNcb": "Next year if no claim: {percent}%",
+  "@motorNextNcb": {
+    "placeholders": {"percent": {"type": "int"}}
+  },
+  "motorNcbProtected": "Next year if no claim: {percent}% (NCB protector keeps it after a claim)",
+  "@motorNcbProtected": {
+    "placeholders": {"percent": {"type": "int"}}
+  },
+  "motorAddOns": "Add-ons",
+  "motorExpiresIn": "{days, plural, =0{Expires today ({date})} =1{Expires tomorrow ({date})} other{Expires in {days} days ({date})}}",
+  "@motorExpiresIn": {
+    "placeholders": {"days": {"type": "int"}, "date": {"type": "String"}}
+  },
+  "motorExpired": "Expired on {date}",
+  "@motorExpired": {
+    "placeholders": {"date": {"type": "String"}}
+  },
+  "motorNcbKeep": "Renew by {date} to keep the {percent}% NCB",
+  "@motorNcbKeep": {
+    "placeholders": {"date": {"type": "String"}, "percent": {"type": "int"}}
+  },
+  "motorNcbLost": "NCB lost — not renewed within 90 days of expiry",
   "healthMembersTitle": "Members covered",
   "healthMembersOnlyProposer": "Only {name} is covered. For a family floater, add the others.",
   "@healthMembersOnlyProposer": {
@@ -678,6 +745,19 @@
 
   "moreMyCodes": "My codes",
   "moreMyCodesSubtitle": "Agency, partner and POSP codes you sell under",
+  "demoTitle": "Demo data (testing only)",
+  "demoHelp": "Fill the app with {clients} made-up clients and {policies} policies (LIC, HDFC Life, Niva Bupa, HDFC Ergo, Star Health, Acko, Tata AIG) to try every screen. They are marked DEMO.",
+  "@demoHelp": {
+    "placeholders": {"clients": {"type": "int"}, "policies": {"type": "int"}}
+  },
+  "demoLoad": "Load demo data",
+  "demoReload": "Load demo data again",
+  "demoLoadTitle": "Load demo data?",
+  "demoLoadMessage": "Adds made-up codes, clients and policies marked DEMO, with dates around today so Dues has work in it. Their phone numbers are invented — don't send them WhatsApp reminders. You can remove them all later; your own records are never touched.",
+  "demoLoaded": "Demo data loaded — open Home or Dues",
+  "demoRemove": "Remove demo data",
+  "demoRemoveMessage": "Delete every DEMO code, client and policy (and their payments)? Your own records stay.",
+  "demoRemoved": "Demo data removed",
 
   "codesEmptyTitle": "No codes yet",
   "codesEmptyMessage": "Add the agency, partner or POSP codes you sell policies under.",

@@ -144,8 +144,14 @@ Most of the app's look, lists and rules live in **one file each**, so a change t
 | Which form fields each policy type/kind shows | `lib/features/policies/domain/policy_type_fields.dart` | |
 | Grace days (30 / 15 / 0) | `lib/features/policies/domain/grace_periods.dart` | |
 | Health waiting-period defaults (30 days / 36 / 24 months), IRDAI caps, policy-period choices | `lib/features/policies/domain/health_rules.dart` | Tested in `test/features/policies/health_rules_test.dart` |
+| Motor add-ons list (zero dep, roadside…) | `lib/features/policies/domain/motor_add_ons.dart` | Saved policies keep the ids of removed add-ons |
+| Motor rules: NCB slabs, 90-day NCB window, ₹15 lakh owner-PA exemption, number-plate formats, 1/3/5-year expiry choices | `lib/features/policies/domain/motor_rules.dart` | Tested in `test/features/policies/motor_rules_test.dart` |
 | Status rules (in force → in grace → lapsed) | `lib/features/policies/domain/policy_status.dart` | Covered by `test/features/policies/policy_status_test.dart` |
 | Who may read/write what | `firestore.rules` | Then `firebase deploy --only firestore:rules` |
+
+**Demo data:** in a debug build (`flutter run`), **More → Demo data** loads made-up clients and policies (ids start with `demo-`) and removes them again; edit them in `lib/features/demo/demo_data.dart`. Release builds don't show this.
+
+**What each policy field is for, and which ones should be scanned or calculated instead of typed:** see [docs/advisor-checklist.md](docs/advisor-checklist.md).
 
 **Adding a new screen:** create it in `lib/features/<feature>/`, add its path to `AppRoutes` and a `GoRoute` in `lib/core/router/app_router.dart`, and build it from the shared pieces in `lib/shared/widgets/` (`SectionCard`, `ToneBadge`, `StatTile`, `NameAvatar`, `EmptyState`, `showSuccess`) so it matches the rest of the app.
 

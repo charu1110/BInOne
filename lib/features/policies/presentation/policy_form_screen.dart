@@ -30,6 +30,7 @@ import '../domain/policy_rules.dart';
 import '../domain/policy_status.dart';
 import '../domain/policy_type_fields.dart';
 import 'health_form.dart';
+import 'motor_form.dart';
 import 'policy_item_dialogs.dart';
 import 'policy_labels.dart';
 import 'source_picker.dart';
@@ -213,6 +214,9 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     _initial?.health,
     olderInsured: _initial?.type == PolicyType.health ? _initialInsured : null,
   );
+
+  /// Motor-only parts: vehicle, cover parts, IDV, NCB, add-ons.
+  late final _motor = MotorFormData(_initial?.motor);
   bool _saving = false;
 
   bool get _isEditing => _initial != null;
@@ -251,6 +255,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       controller.dispose();
     }
     _health.dispose();
+    _motor.dispose();
     super.dispose();
   }
 
@@ -413,9 +418,13 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       surrenderValuePaise: initial?.surrenderValuePaise,
       valuesAsOn: initial?.valuesAsOn,
       // Health policies list their members instead of one insured person.
-      insured: fields.healthDetails || _insuredChoice == _InsuredChoice.proposer
+      insured:
+          fields.healthDetails ||
+              fields.motorDetails ||
+              _insuredChoice == _InsuredChoice.proposer
           ? null
           : _insured,
+      motor: fields.motorDetails ? _motor.build() : null,
       health: fields.healthDetails
           ? _health.build(withDeductible: fields.deductible)
           : null,
@@ -659,7 +668,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                       ),
                       child: Text(proposerName),
                     ),
-                    if (!fields.healthDetails) ...[
+                    if (!fields.healthDetails && !fields.motorDetails) ...[
                       gap,
                       label(l10n.policyFormInsured),
                       SegmentedButton<_InsuredChoice>(
@@ -797,6 +806,12 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                   ],
                 ),
               ),
+              if (fields.motorDetails)
+                MotorVehicleCard(
+                  key: const ValueKey('vehicle'),
+                  data: _motor,
+                  onChanged: _refresh,
+                ),
               SectionCard(
                 key: const ValueKey('premium'),
                 title: l10n.policyFormSectionPremium,
@@ -907,6 +922,13 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                   ],
                 ),
               ),
+              if (fields.motorDetails)
+                MotorPartsCard(
+                  key: const ValueKey('motorParts'),
+                  data: _motor,
+                  startDate: start,
+                  onChanged: _refresh,
+                ),
               if (fields.cover != CoverKind.none ||
                   fields.maturity ||
                   fields.pension)

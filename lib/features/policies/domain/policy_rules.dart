@@ -92,16 +92,24 @@ List<Policy> searchPolicies(
   PolicyType? type,
 }) {
   final text = query.trim().toLowerCase();
+  // Plates are stored without spaces, so "PB 10 AB" is searched as "pb10ab".
+  final plateText = text.replaceAll(RegExp(r'[^a-z0-9]'), '');
   String nameOf(Policy p) => (clientNames[p.clientId] ?? '').toLowerCase();
+
+  bool matchesPlate(Policy policy) {
+    final plate = policy.motor?.registrationNumber?.toLowerCase();
+    return plate != null && plateText.isNotEmpty && plate.contains(plateText);
+  }
 
   bool matches(Policy policy) {
     if (text.isEmpty) return true;
-    return [
-      policy.policyNumber,
-      policy.planName ?? '',
-      policy.insurerName,
-      nameOf(policy),
-    ].any((value) => value.toLowerCase().contains(text));
+    return matchesPlate(policy) ||
+        [
+          policy.policyNumber,
+          policy.planName ?? '',
+          policy.insurerName,
+          nameOf(policy),
+        ].any((value) => value.toLowerCase().contains(text));
   }
 
   return [
