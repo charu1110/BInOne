@@ -124,20 +124,36 @@ class DashboardScreen extends ConsumerWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        body: ListView(
-          // Room at the bottom so the + button never covers the last row.
-          padding: const EdgeInsets.only(bottom: 96),
+        body: Column(
           children: [
-            _HomeHeader(
-              today: today,
-              todayCount: todayItems.length,
-              inGraceCount: duesIn(dues, DueBucket.inGrace).length,
+            // A fixed blue strip behind the clock, so the list never
+            // scrolls under the status bar.
+            Container(
+              height: MediaQuery.paddingOf(context).top,
+              color: AppColors.brand,
             ),
-            for (final (i, section) in sections.indexed)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: FadeIn(index: i, child: section),
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: ListView(
+                  // Room at the bottom so the + never covers the last row.
+                  padding: const EdgeInsets.only(bottom: 96),
+                  children: [
+                    _HomeHeader(
+                      today: today,
+                      todayCount: todayItems.length,
+                      inGraceCount: duesIn(dues, DueBucket.inGrace).length,
+                    ),
+                    for (final (i, section) in sections.indexed)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: FadeIn(index: i, child: section),
+                      ),
+                  ],
+                ),
               ),
+            ),
           ],
         ),
       ),
