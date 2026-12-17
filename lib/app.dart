@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_sizes.dart';
 import 'core/theme/app_theme.dart';
+import 'features/lock/app_lock_gate.dart';
 import 'l10n/app_localizations.dart';
 
 class BinOneApp extends ConsumerWidget {
@@ -17,10 +18,14 @@ class BinOneApp extends ConsumerWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      // Always the light "fresh blue" look, even when the phone is in dark
+      // mode (owner, 2026-11-14). The dark theme stays for a later setting.
+      themeMode: ThemeMode.light,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: (context, child) => _AppTextScale(child: child!),
+      builder: (context, child) =>
+          _AppTextScale(child: AppLockGate(child: child!)),
     );
   }
 }

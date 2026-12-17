@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -9,23 +10,27 @@ import '../../core/utils/dates.dart';
 import '../../core/utils/formatters.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/error_state.dart';
+import '../../shared/widgets/fade_in.dart';
 import '../../shared/widgets/section_card.dart';
-import '../../shared/widgets/stat_tile.dart';
 import '../clients/data/clients_repository.dart';
-import '../clients/domain/client.dart';
 import '../codes/data/codes_repository.dart';
-import '../dues/due_bucket_style.dart';
+import '../dues/dues_screen.dart';
 import '../followups/follow_ups_card.dart';
+import '../followups/follow_ups_repository.dart';
+import '../followups/follow_ups_screen.dart';
 import '../occasions/occasions_card.dart';
 import '../policies/data/policies_repository.dart';
-import '../policies/domain/policy.dart';
+import '../policies/domain/money_rules.dart';
 import '../policies/domain/policy_status.dart';
-import '../policies/presentation/policy_labels.dart';
-import '../policies/presentation/status_style.dart';
+import '../policies/domain/renewal_rules.dart';
+import '../policies/presentation/premium_actions.dart';
 import 'dashboard_summary.dart';
+import 'today_checklist.dart';
+import '../../core/theme/app_icons.dart';
 
-/// The agent's home: a greeting, the key numbers as coloured tiles, the next
-/// premiums to collect and the mix of policy types.
+/// Home: today's checklist, then one row per list (in grace, due in 30
+/// days, lapsed, expired, follow-ups) — each opens a page with only that
+/// list.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -35,182 +40,279 @@ class DashboardScreen extends ConsumerWidget {
     final codes = ref.watch(codesProvider);
     final clients = ref.watch(clientsProvider);
     final policies = ref.watch(policiesProvider);
+    final followUps = ref.watch(followUpsProvider);
 
-    Widget body;
     if (codes.isLoading || clients.isLoading || policies.isLoading) {
-      body = const Center(child: CircularProgressIndicator());
-    } else if (codes.hasError || clients.hasError || policies.hasError) {
-      body = ErrorState(
-        onRetry: () => ref
-          ..invalidate(codesProvider)
-          ..invalidate(clientsProvider)
-          ..invalidate(policiesProvider),
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.appTitle)),
+        body: const Center(child: CircularProgressIndicator()),
       );
-    } else {
-      final today = todayInIndia();
-      body = _Dashboard(
-        summary: DashboardSummary.from(
-          clients.requireValue,
-          policies.requireValue,
-          today,
+    }
+    if (codes.hasError || clients.hasError || policies.hasError) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.appTitle)),
+        body: ErrorState(
+          onRetry: () => ref
+            ..invalidate(codesProvider)
+            ..invalidate(clientsProvider)
+            ..invalidate(policiesProvider),
         ),
-        clientsById: {for (final c in clients.requireValue) c.id: c},
-        clients: clients.requireValue,
-        policies: policies.requireValue,
-        hasCodes: codes.requireValue.isNotEmpty,
-        today: today,
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: body,
+    final today = todayInIndia();
+    final allFollowUps = followUps.value ?? const [];
+    final openFollowUps = allFollowUps.where((f) => !f.done).toList();
+    final payoutsSoon = upcomingPayouts(
+      policies.requireValue,
+      today,
+      until: today.add(const Duration(days: payoutsSoonDays)),
+    );
+    final overdueFollowUps = openFollowUps
+        .where((f) => f.date.isBefore(today))
+        .length;
+    final todayItems = todayChecklist(
+      policies: policies.requireValue,
+      clients: clients.requireValue,
+      followUps: allFollowUps,
+      today: today,
+    );
+    final dues = collectDues(policies.requireValue, today);
+
+    final sections = <Widget>[
+      if (codes.requireValue.isEmpty) const _FirstCodeCard(),
+      // With nothing today the "0 Today" tile already says so.
+      if (todayItems.isNotEmpty) _TodayCard(items: todayItems, today: today),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+        child: Text(
+          l10n.homeLists,
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+      ),
+      DueListTiles(
+        items: dues,
+        extra: [
+          ListRowCard(
+            color: AppColors.success,
+            icon: AppIcons.savingsOutlined,
+            title: l10n.listPayouts,
+            subtitle: payoutsSoon.isEmpty
+                ? l10n.listPayoutsHelp
+                : formatRupees(
+                    payoutsSoon.fold(0, (s, p) => s + p.countedPaise),
+                  ),
+            count: payoutsSoon.length,
+            onTap: () => context.push(AppRoutes.payouts),
+          ),
+          ListRowCard(
+            color: AppColors.people,
+            icon: AppIcons.phoneCallbackOutlined,
+            title: l10n.followUpsTitle,
+            subtitle: overdueFollowUps > 0
+                ? l10n.followUpsOverdueCount(overdueFollowUps)
+                : l10n.listFollowUpsHelp,
+            count: openFollowUps.length,
+            onTap: () => context.push(AppRoutes.followUps),
+          ),
+        ],
+      ),
+    ];
+
+    // The blue header runs under the status bar, so its icons turn white.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: ListView(
+          // Room at the bottom so the + button never covers the last row.
+          padding: const EdgeInsets.only(bottom: 96),
+          children: [
+            _HomeHeader(
+              today: today,
+              todayCount: todayItems.length,
+              inGraceCount: duesIn(dues, DueBucket.inGrace).length,
+            ),
+            for (final (i, section) in sections.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: FadeIn(index: i, child: section),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
 
-class _Dashboard extends StatelessWidget {
-  const _Dashboard({
-    required this.summary,
-    required this.clientsById,
-    required this.clients,
-    required this.policies,
-    required this.hasCodes,
+/// The blue top of Home: the app's icon and name, a greeting with the date,
+/// and today's two numbers on cards that overlap the blue.
+class _HomeHeader extends StatelessWidget {
+  const _HomeHeader({
     required this.today,
+    required this.todayCount,
+    required this.inGraceCount,
   });
 
-  final DashboardSummary summary;
-  final Map<String?, Client> clientsById;
-  final List<Client> clients;
-  final List<Policy> policies;
-  final bool hasCodes;
   final DateTime today;
+  final int todayCount;
+  final int inGraceCount;
+
+  /// How far the count cards reach up into the blue.
+  static const _overlap = 34.0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final greeting = switch (dayPartAt(hourInIndia())) {
+      DayPart.morning => l10n.dashboardGreetingMorning,
+      DayPart.afternoon => l10n.dashboardGreetingAfternoon,
+      DayPart.evening => l10n.dashboardGreetingEvening,
+    };
+    const onBrand = Colors.white;
+    final onBrandSoft = Colors.white.withValues(alpha: 0.82);
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+    return Stack(
       children: [
-        _Greeting(summary: summary, today: today),
-        const SizedBox(height: 16),
-        if (!hasCodes) ...[const _FirstCodeCard(), const SizedBox(height: 16)],
-        _StatGrid(summary: summary),
-        const SizedBox(height: 16),
-        SectionCard(
-          title: l10n.dashboardComingUp,
-          icon: Icons.event_available,
-          color: AppColors.warning,
-          action: TextButton(
-            onPressed: () => context.go(AppRoutes.dues),
-            child: Text(l10n.dashboardSeeAll),
-          ),
-          child: summary.upcoming.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(l10n.dashboardNothingDue),
-                )
-              : Column(
-                  children: [
-                    for (final item in summary.upcoming)
-                      _UpcomingRow(
-                        item: item,
-                        client: clientsById[item.policy.clientId],
-                        today: today,
-                      ),
-                  ],
+        Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.fromLTRB(
+                16,
+                MediaQuery.paddingOf(context).top + 6,
+                4,
+                _overlap + 22,
+              ),
+              decoration: const BoxDecoration(
+                color: AppColors.brand,
+                borderRadius: BorderRadius.vertical(
+                  bottom: Radius.circular(24),
                 ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset(
+                          'assets/brand/app_icon.png',
+                          width: 28,
+                          height: 28,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        l10n.appTitle,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: onBrand,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const Spacer(),
+                      // Any list or client as a PDF, whenever it's needed.
+                      IconButton(
+                        tooltip: l10n.reportsTitle,
+                        color: onBrand,
+                        icon: const Icon(AppIcons.pictureAsPdfOutlined),
+                        onPressed: () => context.push(AppRoutes.reports),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    greeting,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: onBrand,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${DateFormat('EEE, d MMM').format(today)} · '
+                    '${l10n.homeNeedsYou(todayCount)}',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: onBrandSoft,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: _overlap + 8),
+          ],
         ),
-        FollowUpsCard(clients: clients, today: today),
-        OccasionsCard(clients: clients, policies: policies, today: today),
-        SectionCard(
-          title: l10n.dashboardBook,
-          icon: Icons.donut_small_outlined,
-          color: AppColors.life,
-          child: summary.countByType.isEmpty
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Text(l10n.dashboardBookEmpty),
-                )
-              : _TypeMix(countByType: summary.countByType),
-        ),
-        const SizedBox(height: 4),
-        FilledButton.icon(
-          onPressed: () => context.go(AppRoutes.clientsAdd),
-          icon: const Icon(Icons.person_add_alt_1),
-          label: Text(l10n.clientsAdd),
+        Positioned(
+          left: 16,
+          right: 16,
+          bottom: 8,
+          child: Row(
+            children: [
+              Expanded(
+                child: _CountTile(
+                  count: todayCount,
+                  label: l10n.homeTileToday,
+                  color: AppColors.brand,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _CountTile(
+                  count: inGraceCount,
+                  label: l10n.homeTileInGrace,
+                  color: AppColors.graceAmber,
+                  onTap: () =>
+                      context.push(AppRoutes.dueList(DueBucket.inGrace)),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-/// A gradient banner: "Good morning 👋", today's date and the money to
-/// collect this month.
-class _Greeting extends StatelessWidget {
-  const _Greeting({required this.summary, required this.today});
+/// One of the two numbers on Home's header, on a white card.
+class _CountTile extends StatelessWidget {
+  const _CountTile({
+    required this.count,
+    required this.label,
+    required this.color,
+    this.onTap,
+  });
 
-  final DashboardSummary summary;
-  final DateTime today;
+  final int count;
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final greeting = switch (dayPartAt(hourInIndia())) {
-      DayPart.morning => l10n.dashboardGreetingMorning,
-      DayPart.afternoon => l10n.dashboardGreetingAfternoon,
-      DayPart.evening => l10n.dashboardGreetingEvening,
-    };
-    const white = TextStyle(color: Colors.white);
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.brand, AppColors.family],
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            greeting,
-            style: white.copyWith(fontSize: 24, fontWeight: FontWeight.w800),
-          ),
-          Text(
-            DateFormat('EEEE, d MMMM').format(today),
-            style: white.copyWith(color: Colors.white70),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.currency_rupee, color: Colors.white, size: 18),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(
-                    summary.dueCount == 0
-                        ? l10n.dashboardAllCollected
-                        : l10n.dashboardToCollect(
-                            formatRupees(summary.duePaise),
-                          ),
-                    style: white.copyWith(fontWeight: FontWeight.w700),
-                  ),
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      elevation: 3,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '$count',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: count == 0 ? theme.colorScheme.outline : color,
                 ),
-              ],
-            ),
+              ),
+              Text(label, style: theme.textTheme.bodySmall),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -224,7 +326,7 @@ class _FirstCodeCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return SectionCard(
       title: l10n.dashboardFirstCodeTitle,
-      icon: Icons.badge_outlined,
+      icon: AppIcons.badgeOutlined,
       color: AppColors.motor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +335,7 @@ class _FirstCodeCard extends StatelessWidget {
           const SizedBox(height: 12),
           FilledButton.tonalIcon(
             onPressed: () => context.go(AppRoutes.codesAdd),
-            icon: const Icon(Icons.add),
+            icon: const Icon(AppIcons.add),
             label: Text(l10n.dashboardFirstCodeAction),
           ),
         ],
@@ -242,159 +344,151 @@ class _FirstCodeCard extends StatelessWidget {
   }
 }
 
-class _StatGrid extends StatelessWidget {
-  const _StatGrid({required this.summary});
+/// Only what happens today, one row each with the button that does it.
+/// Shown only when there is something (the "Today" tile shows 0 otherwise).
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({required this.items, required this.today});
 
-  final DashboardSummary summary;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final tiles = [
-      StatTile(
-        icon: Icons.people,
-        color: AppColors.people,
-        value: '${summary.clientCount}',
-        label: l10n.dashboardTileClients,
-        onTap: () => context.go(AppRoutes.clients),
-      ),
-      StatTile(
-        icon: Icons.description,
-        color: AppColors.life,
-        value: '${summary.policyCount}',
-        label: l10n.dashboardTilePolicies,
-        onTap: () => context.go(AppRoutes.policies),
-      ),
-      StatTile(
-        icon: Icons.event,
-        color: AppColors.warning,
-        value: '${summary.dueCount}',
-        label: l10n.dashboardTileDue,
-        detail: summary.dueCount == 0 ? null : formatRupees(summary.duePaise),
-        onTap: () => context.go(AppRoutes.dues),
-      ),
-      StatTile(
-        icon: Icons.error_outline,
-        color: AppColors.danger,
-        value: '${summary.lapsedCount}',
-        label: l10n.dashboardTileLapsed,
-        onTap: () => context.go(AppRoutes.dues),
-      ),
-    ];
-
-    // Two tiles per row; rows size to their content so large text fits.
-    return Column(
-      children: [
-        for (var i = 0; i < tiles.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 12),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: tiles[i]),
-                const SizedBox(width: 12),
-                Expanded(child: tiles[i + 1]),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
-class _UpcomingRow extends StatelessWidget {
-  const _UpcomingRow({
-    required this.item,
-    required this.client,
-    required this.today,
-  });
-
-  final DueItem item;
-  final Client? client;
+  final List<TodayItem> items;
   final DateTime today;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tone = Tone.of(context, item.bucket.color);
-    final due = item.state.nextDue!;
-    final when = item.bucket == DueBucket.overdue
-        ? l10n.duesWasDue(formatDate(due))
-        : '${l10n.duesInDays(due.difference(today).inDays)} · '
-              '${formatDate(due)}';
-
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      onTap: () => context.push(AppRoutes.policyDetails(item.policy.id!)),
-      leading: CircleAvatar(
-        backgroundColor: tone.container,
-        child: Icon(item.bucket.icon, color: tone.onContainer, size: 20),
-      ),
-      title: Text(
-        client?.name ?? '—',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontWeight: FontWeight.w700),
-      ),
-      subtitle: Text(
-        when,
-        style: TextStyle(color: tone.color, fontWeight: FontWeight.w600),
-      ),
-      trailing: Text(
-        formatRupees(item.policy.premiumPaise),
-        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+    return SectionCard(
+      title: '${l10n.agendaToday} · ${items.length}',
+      icon: AppIcons.checklist,
+      color: AppColors.danger,
+      child: Column(
+        children: [
+          for (final item in items) _TodayRow(item: item, today: today),
+        ],
       ),
     );
   }
 }
 
-/// A coloured bar split by policy type, with a count per type below it.
-class _TypeMix extends StatelessWidget {
-  const _TypeMix({required this.countByType});
+extension on TodayKind {
+  Color get color => switch (this) {
+    TodayKind.lastDay => AppColors.danger,
+    TodayKind.dueToday => AppColors.warning,
+    TodayKind.maturity => AppColors.success,
+    TodayKind.survivalBenefit => AppColors.money,
+    TodayKind.followUp => AppColors.people,
+    TodayKind.birthday || TodayKind.wedding => AppColors.family,
+  };
 
-  final Map<PolicyType, int> countByType;
+  IconData get icon => switch (this) {
+    TodayKind.lastDay => AppIcons.errorOutline,
+    TodayKind.dueToday => AppIcons.event,
+    TodayKind.maturity => AppIcons.emojiEventsOutlined,
+    TodayKind.survivalBenefit => AppIcons.paymentsOutlined,
+    TodayKind.followUp => AppIcons.phoneCallbackOutlined,
+    TodayKind.birthday => AppIcons.cakeOutlined,
+    TodayKind.wedding => AppIcons.favoriteOutline,
+  };
+}
+
+class _TodayRow extends ConsumerWidget {
+  const _TodayRow({required this.item, required this.today});
+
+  final TodayItem item;
+  final DateTime today;
+
+  String _what(AppLocalizations l10n) {
+    final policy = item.policy;
+    final policyText = policy == null
+        ? ''
+        : l10n.policyTileTitle(policy.insurerName, policy.policyNumber);
+    String money(int? paise) =>
+        paise == null ? '' : ' · ${formatRupees(paise)}';
+    final occasion = item.occasion;
+    return switch (item.kind) {
+      TodayKind.lastDay =>
+        '${usesRenewal(policy!) ? l10n.todayExpiresTonight : l10n.todayLapsesTonight}'
+            ' · $policyText${money(policy.premiumPaise)}',
+      TodayKind.dueToday =>
+        '${l10n.agendaDueToday} · $policyText${money(policy!.premiumPaise)}',
+      TodayKind.maturity =>
+        '${l10n.todayMaturity} · $policyText${money(item.amountPaise)}',
+      TodayKind.survivalBenefit =>
+        '${l10n.todaySurvivalBenefit}${money(item.amountPaise)} · $policyText',
+      TodayKind.followUp => item.followUp!.note,
+      TodayKind.birthday when occasion!.personName != null =>
+        l10n.todayFamilyBirthday(occasion.years, occasion.client.name),
+      TodayKind.birthday => l10n.agendaBirthday(occasion!.years),
+      TodayKind.wedding => l10n.todayWedding(occasion!.years),
+    };
+  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final tone = Tone.of(context, item.kind.color);
+    final followUp = item.followUp;
+    final policy = item.policy;
+    final name = switch (item.kind) {
+      TodayKind.birthday || TodayKind.wedding => item.occasion!.name,
+      TodayKind.followUp when item.client == null =>
+        followUp!.name == null ? '—' : l10n.followUpProspect(followUp.name!),
+      _ => item.client?.name ?? '—',
+    };
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 4),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: SizedBox(
-            height: 14,
-            child: Row(
-              children: [
-                for (final MapEntry(key: type, value: count)
-                    in countByType.entries)
-                  Expanded(
-                    flex: count,
-                    child: ColoredBox(
-                      color: Tone.of(context, type.color).color,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final MapEntry(key: type, value: count) in countByType.entries)
-              ToneBadge(
-                label: '${type.label(l10n)} · $count',
-                color: type.color,
-                icon: type.icon,
-              ),
-          ],
-        ),
-      ],
+    VoidCallback? open;
+    Widget? action;
+    switch (item.kind) {
+      case TodayKind.lastDay || TodayKind.dueToday:
+        open = () => context.push(AppRoutes.policyDetails(policy!.id!));
+        action = usesRenewal(policy!)
+            ? IconButton.filledTonal(
+                tooltip: l10n.renew,
+                icon: const Icon(AppIcons.autorenew),
+                onPressed: () =>
+                    context.push(AppRoutes.policyRenew(policy.id!)),
+              )
+            : IconButton.filledTonal(
+                tooltip: l10n.markPaid,
+                icon: const Icon(AppIcons.check),
+                onPressed: () => markPremiumPaid(context, ref, policy),
+              );
+      case TodayKind.maturity || TodayKind.survivalBenefit:
+        open = () => context.push(AppRoutes.policyDetails(policy!.id!));
+      case TodayKind.followUp:
+        open = () => editFollowUp(context, ref, initial: followUp);
+        action = FollowUpActions(
+          followUp: followUp!,
+          mobile: item.client?.mobile ?? followUp.mobile,
+        );
+      case TodayKind.birthday || TodayKind.wedding:
+        open = () => context.push(AppRoutes.clientDetails(item.client!.id!));
+        action = IconButton.filledTonal(
+          tooltip: l10n.occasionGreet,
+          icon: const Icon(AppIcons.chat, color: AppColors.whatsapp),
+          onPressed: () => sendGreeting(context, item.occasion!),
+        );
+    }
+
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      onTap: open,
+      leading: CircleAvatar(
+        radius: 18,
+        backgroundColor: tone.container,
+        child: Icon(item.kind.icon, size: 18, color: tone.onContainer),
+      ),
+      title: Text(
+        name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+      subtitle: Text(
+        _what(l10n),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: tone.color),
+      ),
+      trailing: action,
     );
   }
 }

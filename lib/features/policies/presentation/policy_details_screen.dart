@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/blue_header.dart';
 import '../../../shared/widgets/error_state.dart';
 import '../../../shared/widgets/section_card.dart';
 import '../../clients/data/clients_repository.dart';
@@ -14,6 +15,10 @@ import '../../clients/domain/client.dart';
 import '../../clients/presentation/client_labels.dart';
 import '../../codes/data/codes_repository.dart';
 import '../data/policies_repository.dart';
+import '../domain/claim.dart';
+import '../domain/health_rules.dart';
+import '../domain/motor_rules.dart';
+import '../domain/paid_up_rules.dart';
 import '../domain/policy.dart';
 import '../domain/policy_rules.dart';
 import '../domain/policy_status.dart';
@@ -24,10 +29,13 @@ import '../domain/revival_rules.dart';
 import 'claims_section.dart';
 import 'health_details_cards.dart';
 import 'health_form.dart';
+import 'money_card.dart';
 import 'motor_details_cards.dart';
+import 'paid_up_summary.dart';
 import 'policy_labels.dart';
 import 'premium_actions.dart';
 import 'status_style.dart';
+import '../../../core/theme/app_icons.dart';
 
 class PolicyDetailsScreen extends ConsumerWidget {
   const PolicyDetailsScreen({super.key, required this.policyId});
@@ -56,13 +64,24 @@ class PolicyDetailsScreen extends ConsumerWidget {
             body: Center(child: Text(l10n.policyNotFound)),
           );
         }
+        final clients = ref.watch(clientsProvider).value ?? const <Client>[];
+        final owner = clients.where((c) => c.id == policy.clientId).firstOrNull;
         return Scaffold(
           appBar: AppBar(
-            title: Text(policy.policyNumber),
+            // Square bottom: the blue panel below continues it.
+            shape: const RoundedRectangleBorder(),
+            title: Text(owner?.name ?? policy.policyNumber),
             actions: [
+              // Fill money-backs, maturity etc. from an illustration or
+              // schedule.
+              IconButton(
+                tooltip: l10n.scanUpdateTitle,
+                icon: const Icon(AppIcons.documentScannerOutlined),
+                onPressed: () => context.push(AppRoutes.policyScan(policyId)),
+              ),
               IconButton(
                 tooltip: l10n.policyDetailsEdit,
-                icon: const Icon(Icons.edit_outlined),
+                icon: const Icon(AppIcons.editOutlined),
                 onPressed: () => context.push(AppRoutes.policyEdit(policyId)),
               ),
             ],
@@ -77,13 +96,25 @@ class PolicyDetailsScreen extends ConsumerWidget {
 /// One label/value line inside a section; with [onTap] it's a link.
 typedef _Row = (String label, String value, VoidCallback? onTap);
 
-class _PolicyDetails extends ConsumerWidget {
+/// Which part of the policy page is shown under the key facts.
+enum _Tab { details, payments, claims, documents }
+
+class _PolicyDetails extends ConsumerStatefulWidget {
   const _PolicyDetails({required this.policy});
 
   final Policy policy;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_PolicyDetails> createState() => _PolicyDetailsState();
+}
+
+class _PolicyDetailsState extends ConsumerState<_PolicyDetails> {
+  _Tab _tab = _Tab.details;
+
+  Policy get policy => widget.policy;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final clients = ref.watch(clientsProvider).value ?? const <Client>[];
     final codes = ref.watch(codesProvider).value ?? const [];
@@ -92,197 +123,231 @@ class _PolicyDetails extends ConsumerWidget {
           in ref.watch(paymentsProvider).value ?? const <PremiumPayment>[])
         if (payment.policyId == policy.id) payment,
     ]..sort((a, b) => b.dueDate.compareTo(a.dueDate));
+    final claimCount = [
+      for (final claim in ref.watch(claimsProvider).value ?? const <Claim>[])
+        if (claim.policyId == policy.id) claim,
+    ].length;
     Client? clientById(String? id) =>
         clients.where((c) => c.id == id).firstOrNull;
 
     final proposer = clientById(policy.clientId);
     final insured = policy.insured;
     final insuredClient = clientById(insured?.clientId);
-    final mode = policy.paymentMode;
     final payingYears = premiumPayingYears(policy);
-    final state = policyState(policy, todayInIndia());
+    final today = todayInIndia();
+    final state = policyState(policy, today);
     final maturesOn = maturityDate(policy);
     final fields = fieldsFor(policy.type, policy.kindId);
 
     String years(int count) => l10n.policyYears(count);
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      children: [
-        _Header(policy: policy),
-        const SizedBox(height: 12),
-        _StatusBanner(policy: policy, state: state, client: proposer),
-        const SizedBox(height: 12),
-        _Section(
-          title: l10n.policyDetailsPeople,
-          icon: Icons.people_outline,
-          color: AppColors.people,
-          rows: [
+    final details = <Widget>[
+      // Money first: what customers ask about most.
+      if (MoneyCard.hasContent(policy)) MoneyCard(policy: policy, today: today),
+      _Section(
+        title: l10n.policyDetailsPeople,
+        icon: AppIcons.peopleOutline,
+        color: AppColors.people,
+        rows: [
+          // Health policies show their members in their own card.
+          if (policy.health == null && policy.motor == null)
             (
-              l10n.policyDetailsProposer,
-              proposer?.name ?? '—',
-              proposer == null
+              l10n.policyDetailsInsured,
+              switch (insured) {
+                null => l10n.policyFormInsuredSame,
+                _ when insuredClient != null => insuredClient.name,
+                InsuredPerson(:final name, :final relation) => [
+                  name ?? '—',
+                  ?relation?.label(l10n),
+                ].join(' · '),
+              },
+              insuredClient == null
                   ? null
-                  : () => context.push(AppRoutes.clientDetails(proposer.id!)),
-            ),
-            // Health policies show their members in their own card.
-            if (policy.health == null && policy.motor == null)
-              (
-                l10n.policyDetailsInsured,
-                switch (insured) {
-                  null => l10n.policyFormInsuredSame,
-                  _ when insuredClient != null => insuredClient.name,
-                  InsuredPerson(:final name, :final relation) => [
-                    name ?? '—',
-                    ?relation?.label(l10n),
-                  ].join(' · '),
-                },
-                insuredClient == null
-                    ? null
-                    : () => context.push(
-                        AppRoutes.clientDetails(insuredClient.id!),
-                      ),
-              ),
-            (l10n.policyFormSource, policy.source.label(l10n, codes), null),
-          ],
-        ),
-        _Section(
-          title: l10n.policyDetailsPayment,
-          icon: Icons.currency_rupee,
-          color: AppColors.money,
-          rows: [
-            if (policy.planName != null)
-              (l10n.policyDetailsPlan, policy.planName!, null),
-            if (policy.planUin != null)
-              (l10n.policyFormUin, policy.planUin!, null),
-            (
-              l10n.policyDetailsPremium,
-              mode == null
-                  ? formatRupees(policy.premiumPaise)
-                  : l10n.policyPremiumEvery(
-                      formatRupees(policy.premiumPaise),
-                      mode.label(l10n),
+                  : () => context.push(
+                      AppRoutes.clientDetails(insuredClient.id!),
                     ),
-              null,
             ),
+          (l10n.policyFormSource, policy.source.label(l10n, codes), null),
+          for (final nominee in policy.nominees)
             (
-              l10n.policyFormPayType,
+              l10n.policyDetailsNominee,
               [
-                policy.payType.label(l10n),
-                if (policy.payType == PremiumPayType.limited &&
-                    payingYears != null)
-                  years(payingYears),
+                nominee.name,
+                ?nominee.relation?.label(l10n),
+                l10n.nomineeSummary(nominee.sharePercent),
+                if (nominee.appointeeName != null)
+                  l10n.nomineeAppointeeSummary(nominee.appointeeName!),
               ].join(' · '),
               null,
             ),
-            (l10n.policyDetailsStart, formatDate(policy.startDate), null),
-            if (policy.policyTermYears != null)
-              (l10n.policyDetailsTerm, years(policy.policyTermYears!), null),
-            if (policy.sumAssuredPaise != null)
-              (
-                fields.cover == CoverKind.sumInsured
-                    ? l10n.policyDetailsSumInsured
-                    : l10n.policyDetailsSumAssured,
-                formatRupees(policy.sumAssuredPaise!),
-                null,
-              ),
-          ],
-        ),
-        ...healthDetailsCards(context, policy, clients),
-        ...motorDetailsCards(context, policy),
+        ],
+      ),
+      _Section(
+        title: l10n.policyDetailsPlanTitle,
+        icon: AppIcons.articleOutlined,
+        color: AppColors.money,
+        rows: [
+          if (policy.planName != null)
+            (l10n.policyDetailsPlan, policy.planName!, null),
+          if (policy.planUin != null)
+            (l10n.policyFormUin, policy.planUin!, null),
+          (
+            l10n.policyFormPayType,
+            [
+              policy.payType.label(l10n),
+              if (policy.payType == PremiumPayType.limited &&
+                  payingYears != null)
+                years(payingYears),
+            ].join(' · '),
+            null,
+          ),
+          if (policy.policyTermYears != null)
+            (l10n.policyDetailsTerm, years(policy.policyTermYears!), null),
+        ],
+      ),
+      ...healthDetailsCards(context, policy, clients),
+      ...motorDetailsCards(context, policy),
+      // Life policies show these in the Money card.
+      if (!MoneyCard.hasContent(policy))
         if (_benefitRows(l10n, maturesOn, fields) case final rows
             when rows.isNotEmpty)
           _Section(
             title: l10n.policyDetailsBenefits,
-            icon: Icons.savings_outlined,
+            icon: AppIcons.savingsOutlined,
             color: AppColors.success,
             rows: rows,
           ),
-        if (policy.nominees.isNotEmpty)
-          _Section(
-            title: l10n.policyFormNominees,
-            icon: Icons.family_restroom,
-            color: AppColors.family,
-            rows: [
-              for (final nominee in policy.nominees)
-                (
-                  nominee.name,
-                  [
-                    ?nominee.relation?.label(l10n),
-                    l10n.nomineeSummary(nominee.sharePercent),
-                    if (nominee.appointeeName != null)
-                      l10n.nomineeAppointeeSummary(nominee.appointeeName!),
-                  ].join(' · '),
-                  null,
-                ),
-            ],
-          ),
-        if (policy.riders.isNotEmpty)
-          _Section(
-            title: l10n.policyFormRiders,
-            icon: Icons.add_moderator_outlined,
-            color: AppColors.life,
-            rows: [
-              for (final rider in policy.riders)
-                (
-                  rider.name,
-                  [
-                    if (rider.coverPaise != null)
-                      formatRupees(rider.coverPaise!),
-                    if (rider.premiumPaise != null)
-                      formatRupees(rider.premiumPaise!),
-                  ].join(' · '),
-                  null,
-                ),
-            ],
-          ),
-        if (policy.bonusAccruedPaise != null ||
-            policy.loanPaise != null ||
-            policy.surrenderValuePaise != null)
-          _Section(
-            title: l10n.policyFormCurrentValues,
-            icon: Icons.receipt_long_outlined,
-            color: AppColors.info,
-            rows: [
-              if (policy.valuesAsOn != null)
-                (
-                  l10n.policyDetailsValuesAsOn,
-                  formatDate(policy.valuesAsOn!),
-                  null,
-                ),
-              if (policy.bonusAccruedPaise != null)
-                (
-                  l10n.policyFormBonus,
-                  formatRupees(policy.bonusAccruedPaise!),
-                  null,
-                ),
-              if (policy.loanPaise != null)
-                (l10n.policyFormLoan, formatRupees(policy.loanPaise!), null),
-              if (policy.surrenderValuePaise != null)
-                (
-                  l10n.policyFormSurrenderValue,
-                  formatRupees(policy.surrenderValuePaise!),
-                  null,
-                ),
-            ],
-          ),
-        if (policy.paymentMode != null)
-          _PaymentsSection(policy: policy, payments: payments),
-        if (policy.history.isNotEmpty)
-          PolicyHistoryCard(history: policy.history),
-        ClaimsSection(
-          policy: policy,
-          memberNames: [
-            for (final member in policy.health?.members ?? const [])
-              healthMemberName(member, clients),
+      if (policy.riders.isNotEmpty)
+        _Section(
+          title: l10n.policyFormRiders,
+          icon: AppIcons.addModeratorOutlined,
+          color: AppColors.life,
+          rows: [
+            for (final rider in policy.riders)
+              (
+                rider.name,
+                [
+                  if (rider.coverPaise != null) formatRupees(rider.coverPaise!),
+                  if (rider.premiumPaise != null)
+                    formatRupees(rider.premiumPaise!),
+                ].join(' · '),
+                null,
+              ),
           ],
         ),
-        if (policy.note != null)
-          _Section(
-            title: l10n.policyFormNote,
-            icon: Icons.sticky_note_2_outlined,
+      if (policy.bonusAccruedPaise != null ||
+          policy.loanPaise != null ||
+          policy.surrenderValuePaise != null)
+        _Section(
+          title: l10n.policyFormCurrentValues,
+          icon: AppIcons.receiptLongOutlined,
+          color: AppColors.info,
+          rows: [
+            if (policy.valuesAsOn != null)
+              (
+                l10n.policyDetailsValuesAsOn,
+                formatDate(policy.valuesAsOn!),
+                null,
+              ),
+            if (policy.bonusAccruedPaise != null)
+              (
+                l10n.policyFormBonus,
+                formatRupees(policy.bonusAccruedPaise!),
+                null,
+              ),
+            if (policy.loanPaise != null)
+              (l10n.policyFormLoan, formatRupees(policy.loanPaise!), null),
+            if (policy.surrenderValuePaise != null)
+              (
+                l10n.policyFormSurrenderValue,
+                formatRupees(policy.surrenderValuePaise!),
+                null,
+              ),
+          ],
+        ),
+      if (policy.history.isNotEmpty) PolicyHistoryCard(history: policy.history),
+      if (policy.note != null)
+        _Section(
+          title: l10n.policyFormNote,
+          icon: AppIcons.stickyNote2Outlined,
+          color: AppColors.neutral,
+          rows: [(policy.note!, '', null)],
+        ),
+    ];
+
+    final parts = <Widget>[
+      _StatusBanner(policy: policy, state: state, client: proposer),
+      const SizedBox(height: 12),
+      _KeyFacts(policy: policy, state: state, fields: fields),
+      const SizedBox(height: 12),
+      ...switch (_tab) {
+        _Tab.details => details,
+        _Tab.payments => [
+          if (policy.paymentMode != null)
+            _PaymentsSection(policy: policy, payments: payments)
+          else
+            Text(l10n.paymentsNoSchedule),
+        ],
+        _Tab.claims => [
+          ClaimsSection(
+            policy: policy,
+            memberNames: [
+              for (final member in policy.health?.members ?? const [])
+                healthMemberName(member, clients),
+            ],
+          ),
+        ],
+        _Tab.documents => [
+          SectionCard(
+            title: l10n.tabDocs,
+            icon: AppIcons.folderOpenOutlined,
             color: AppColors.neutral,
-            rows: [(policy.note!, '', null)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.scanUpdateDocsHelp),
+                const SizedBox(height: 10),
+                FilledButton.tonalIcon(
+                  onPressed: () =>
+                      context.push(AppRoutes.policyScan(policy.id!)),
+                  icon: const Icon(AppIcons.documentScannerOutlined),
+                  label: Text(l10n.scanUpdateTitle),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  l10n.documentsSoon,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+        ],
+      },
+    ];
+
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        BlueHeader(
+          children: [
+            _Header(policy: policy, proposer: proposer),
+            HeaderTabs<_Tab>(
+              tabs: {
+                _Tab.details: l10n.tabDetails,
+                _Tab.payments: l10n.tabPayments(payments.length),
+                _Tab.claims: l10n.tabClaims(claimCount),
+                _Tab.documents: l10n.tabDocs,
+              },
+              selected: _tab,
+              onSelected: (tab) => setState(() => _tab = tab),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        for (final part in parts)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: part,
           ),
       ],
     );
@@ -339,45 +404,164 @@ class _PolicyDetails extends ConsumerWidget {
   }
 }
 
-/// Company, plan kind and type, in the type's colour.
+/// Company, kind, number and client, in white on the blue panel.
 class _Header extends StatelessWidget {
-  const _Header({required this.policy});
+  const _Header({required this.policy, required this.proposer});
 
   final Policy policy;
+  final Client? proposer;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tone = Tone.of(context, policy.type.color);
     final theme = Theme.of(context);
+    final client = proposer;
 
     return Row(
       children: [
         CircleAvatar(
-          radius: 26,
-          backgroundColor: tone.container,
-          child: Icon(policy.type.icon, color: tone.onContainer, size: 28),
+          radius: 22,
+          backgroundColor: Colors.white.withValues(alpha: 0.18),
+          child: Icon(policy.type.icon, color: Colors.white),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                policy.insurerName,
-                style: theme.textTheme.titleLarge?.copyWith(
+                '${policy.insurerName} · ${policy.kindLabel(l10n)}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: Colors.white,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 4),
-              ToneBadge(
-                label: policy.kindLabel(l10n),
-                color: policy.type.color,
+              Text(
+                l10n.policyNumberLine(policy.policyNumber),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.white70,
+                ),
               ),
+              if (client != null)
+                InkWell(
+                  onTap: () =>
+                      context.push(AppRoutes.clientDetails(client.id!)),
+                  child: Text(
+                    client.name,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                      decorationColor: Colors.white70,
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The facts an agent looks for first, two per row, on one screen.
+class _KeyFacts extends StatelessWidget {
+  const _KeyFacts({
+    required this.policy,
+    required this.state,
+    required this.fields,
+  });
+
+  final Policy policy;
+  final PolicyState state;
+  final PolicyTypeFields fields;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final mode = policy.paymentMode;
+    final motor = policy.motor;
+    final firstExpiry = motor == null ? null : firstMotorRenewal(motor);
+    final cover = switch (policy.type) {
+      PolicyType.health => totalHealthCoverPaise(policy),
+      PolicyType.motor => motor?.idvPaise,
+      _ => policy.sumAssuredPaise,
+    };
+    final maturesOn = maturityDate(policy);
+    final facts = <(String, String)>[
+      (
+        l10n.policyDetailsPremium,
+        mode == null
+            ? formatRupees(policy.premiumPaise)
+            : l10n.policyPremiumEvery(
+                formatRupees(policy.premiumPaise),
+                mode.label(l10n),
+              ),
+      ),
+      (
+        l10n.factNextDue,
+        state.nextDue == null ? '—' : formatDate(state.nextDue!),
+      ),
+      if (cover != null)
+        (
+          switch (policy.type) {
+            PolicyType.health => l10n.healthTotalCover,
+            PolicyType.motor => l10n.motorIdvShort,
+            _ =>
+              fields.cover == CoverKind.sumInsured
+                  ? l10n.policyDetailsSumInsured
+                  : l10n.policyDetailsSumAssured,
+          },
+          formatRupees(cover),
+        ),
+      (l10n.policyDetailsStart, formatDate(policy.startDate)),
+      if (firstExpiry != null) (l10n.factExpires, formatDate(firstExpiry)),
+      if (maturesOn != null && fields.maturity)
+        (l10n.policyDetailsMaturityDate, formatDate(maturesOn)),
+    ];
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = (constraints.maxWidth - 16) / 2;
+            return Wrap(
+              spacing: 16,
+              children: [
+                for (final (label, value) in facts)
+                  SizedBox(
+                    width: width,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          Text(
+                            value,
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
@@ -416,7 +600,9 @@ class _StatusBanner extends ConsumerWidget {
         formatDate(due!),
         formatDate(state.graceEnd!),
       ),
+      LiveStatus.expired => l10n.bannerExpired(formatDate(due!)),
       LiveStatus.matured => l10n.bannerMatured,
+      LiveStatus.paidUp => l10n.bannerPaidUp,
       _ => l10n.bannerClosed,
     };
     final canAct = due != null;
@@ -445,6 +631,15 @@ class _StatusBanner extends ConsumerWidget {
             ),
             const SizedBox(height: 6),
             Text(message, style: TextStyle(color: tone.onContainer)),
+            if (status == LiveStatus.paidUp)
+              if (paidUpFacts(policy) case final facts?) ...[
+                const SizedBox(height: 4),
+                PaidUpSummary(
+                  facts: facts,
+                  today: today,
+                  color: tone.onContainer,
+                ),
+              ],
             if (usualRevivalDeadline(policy, today) case final deadline?) ...[
               const SizedBox(height: 4),
               Text(
@@ -471,8 +666,8 @@ class _StatusBanner extends ConsumerWidget {
                           : () => markPremiumPaid(context, ref, policy),
                       icon: Icon(
                         usesRenewal(policy)
-                            ? Icons.autorenew
-                            : Icons.check_circle_outline,
+                            ? AppIcons.autorenew
+                            : AppIcons.checkCircleOutline,
                       ),
                       label: Text(
                         usesRenewal(policy) ? l10n.renew : l10n.markPaid,
@@ -494,7 +689,7 @@ class _StatusBanner extends ConsumerWidget {
                           policy: policy,
                           state: state,
                         ),
-                        icon: const Icon(Icons.chat_outlined),
+                        icon: const Icon(AppIcons.chatOutlined),
                         label: Text(l10n.remindWhatsApp),
                       ),
                     ),
@@ -543,7 +738,9 @@ class _Section extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyLarge
                           ?.copyWith(fontWeight: FontWeight.w600),
                     ),
-              trailing: onTap == null ? null : const Icon(Icons.chevron_right),
+              trailing: onTap == null
+                  ? null
+                  : const Icon(AppIcons.chevronRight),
               onTap: onTap,
             ),
         ],
@@ -602,7 +799,7 @@ class _PaymentsSection extends ConsumerWidget {
 
     return SectionCard(
       title: l10n.paymentsTitle,
-      icon: Icons.history,
+      icon: AppIcons.history,
       color: AppColors.success,
       child: payments.isEmpty
           ? Padding(
@@ -616,7 +813,7 @@ class _PaymentsSection extends ConsumerWidget {
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(
-                      Icons.check_circle,
+                      AppIcons.checkCircle,
                       color: AppColors.success,
                     ),
                     title: Text(
@@ -633,7 +830,7 @@ class _PaymentsSection extends ConsumerWidget {
                     trailing: index == 0
                         ? IconButton(
                             tooltip: l10n.paymentRemove,
-                            icon: const Icon(Icons.undo),
+                            icon: const Icon(AppIcons.undo),
                             onPressed: () => _remove(context, ref, payment),
                           )
                         : null,

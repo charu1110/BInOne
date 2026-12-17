@@ -108,9 +108,10 @@ void main() {
     expect(find.text('NCB 25% → 0%'), findsOneWidget);
   });
 
-  testWidgets('the Dues tab offers Renew for a motor policy', (tester) async {
+  testWidgets('the Dues list offers Renew for a motor policy', (tester) async {
     await _pump(tester, todayInIndia());
     await openTab(tester, 'Dues');
+    await tapOn(tester, find.text('Due in 30 days'));
     expect(find.widgetWithText(FilledButton, 'Renew'), findsOneWidget);
     expect(find.text('Mark paid'), findsNothing);
   });
@@ -120,6 +121,7 @@ void main() {
     final app = await _pump(tester, today);
     await _openCar(tester);
 
+    await tapOn(tester, find.textContaining('Claims ·'));
     await tapOn(tester, find.text('Add claim'));
     final date = formatDate(today.subtract(const Duration(days: 3)));
     await tester.enterText(

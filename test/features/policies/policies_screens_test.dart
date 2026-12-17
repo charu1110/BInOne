@@ -49,7 +49,7 @@ void main() {
 
     await tapOn(tester, find.text('Save'));
     expect(find.text('Who sold this policy?'), findsOneWidget);
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final saved = app.policies.policies.single;
     expect(saved.clientId, 'c1');
@@ -61,9 +61,9 @@ void main() {
     expect(saved.source.codeId, 'code-lic');
 
     // Opens the new policy, showing the calculated maturity date.
-    expect(find.text('987654321'), findsOneWidget);
-    await scrollTo(tester, find.text('01-04-2040'));
-    expect(find.text('01-04-2040'), findsOneWidget);
+    expect(find.text('No. 987654321'), findsOneWidget);
+    // Maturity shows in the key facts (and again under Benefits).
+    expect(find.text('01-04-2040'), findsWidgets);
   });
 
   testWidgets('an online policy saves the platform it came from', (
@@ -132,7 +132,7 @@ void main() {
       '950000',
     );
     await tapOn(tester, find.text('Save'));
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final saved = app.policies.policies.single;
     expect(saved.maturityType, MaturityType.nonGuaranteed);
@@ -198,7 +198,7 @@ void main() {
 
     expect(find.text('Karan Test'), findsOneWidget);
     await tapOn(tester, find.text('Save'));
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final karan = app.clients.byName('Karan Test');
     expect(app.policies.policies.single.insured?.clientId, karan.id);
@@ -224,7 +224,7 @@ void main() {
     );
     await tapOn(tester, find.text('OK'));
     await tapOn(tester, find.text('Save'));
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final payouts = app.policies.policies.single.survivalBenefits;
     expect(payouts, hasLength(3)); // years 5, 10, 15 of a 20-year term
@@ -327,7 +327,7 @@ void main() {
     expect(find.text('Ravi Test'), findsNothing);
     expect(find.text('Mohan Sample'), findsNothing);
 
-    await tapOn(tester, find.widgetWithText(ChoiceChip, 'LIC · TEST123'));
+    await tapOn(tester, find.widgetWithText(ChoiceChip, 'Me · LIC · TEST123'));
     expect(find.text('Ravi Test'), findsOneWidget);
     expect(find.text('Asha Test'), findsNothing);
   });
@@ -374,7 +374,7 @@ void main() {
     expect(find.text('Anu Test'), findsOneWidget);
 
     await tapOn(tester, find.text('Save'));
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final saved = app.policies.policies.single;
     expect(saved.insured, isNull);
@@ -389,7 +389,8 @@ void main() {
     expect(health.specificWaitingMonths, 24);
 
     // The policy page shows the total cover and the waiting timeline.
-    expect(find.text('₹5,50,000'), findsOneWidget);
+    // Total cover: in the key facts and on the health card.
+    expect(find.text('₹5,50,000'), findsWidgets);
     await scrollTo(tester, find.text('Pre-existing illnesses covered'));
     expect(find.text('From 01-04-2028'), findsOneWidget);
   });

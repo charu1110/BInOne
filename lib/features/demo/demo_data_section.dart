@@ -4,12 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/dates.dart';
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/section_card.dart';
+import '../../shared/widgets/settings_group.dart';
 import '../../shared/widgets/success_snackbar.dart';
 import '../clients/data/clients_repository.dart';
 import '../codes/data/codes_repository.dart';
 import '../policies/data/policies_repository.dart';
 import 'demo_data.dart';
+import '../../core/theme/app_icons.dart';
 
 /// "Demo data" on the More screen (debug builds only): fills the agent's
 /// account with made-up clients and policies to try every screen, and
@@ -110,52 +111,55 @@ class _DemoDataSectionState extends ConsumerState<DemoDataSection> {
     final hasDemo = policies.any((p) => isDemoId(p.id));
     final sample = buildDemoData(todayInIndia());
 
-    return SectionCard(
+    return SettingsGroup(
       title: l10n.demoTitle,
-      icon: Icons.science_outlined,
-      color: AppColors.family,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.demoHelp(sample.clients.length, sample.policies.length)),
-          const SizedBox(height: 12),
-          if (_busy)
-            const LinearProgressIndicator()
-          else ...[
-            FilledButton.icon(
-              onPressed: () async {
-                if (!await _confirm(
-                  l10n.demoLoadTitle,
-                  l10n.demoLoadMessage,
-                  l10n.demoLoad,
-                )) {
-                  return;
-                }
-                await _run(_loadDemo, l10n.demoLoaded);
-              },
-              icon: const Icon(Icons.auto_awesome),
-              label: Text(hasDemo ? l10n.demoReload : l10n.demoLoad),
-            ),
-            if (hasDemo) ...[
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () async {
+      children: [
+        ListTile(
+          leading: const Icon(
+            AppIcons.scienceOutlined,
+            color: AppColors.family,
+          ),
+          title: Text(hasDemo ? l10n.demoReload : l10n.demoLoad),
+          subtitle: Text(
+            l10n.demoHelp(sample.clients.length, sample.policies.length),
+          ),
+          trailing: _busy
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : null,
+          onTap: _busy
+              ? null
+              : () async {
                   if (!await _confirm(
-                    l10n.demoRemove,
-                    l10n.demoRemoveMessage,
-                    l10n.demoRemove,
+                    l10n.demoLoadTitle,
+                    l10n.demoLoadMessage,
+                    l10n.demoLoad,
                   )) {
                     return;
                   }
-                  await _run(_removeDemo, l10n.demoRemoved);
+                  await _run(_loadDemo, l10n.demoLoaded);
                 },
-                icon: const Icon(Icons.delete_sweep_outlined),
-                label: Text(l10n.demoRemove),
-              ),
-            ],
-          ],
-        ],
-      ),
+        ),
+        if (hasDemo)
+          ListTile(
+            leading: const Icon(AppIcons.deleteSweepOutlined),
+            title: Text(l10n.demoRemove),
+            onTap: _busy
+                ? null
+                : () async {
+                    if (!await _confirm(
+                      l10n.demoRemove,
+                      l10n.demoRemoveMessage,
+                      l10n.demoRemove,
+                    )) {
+                      return;
+                    }
+                    await _run(_removeDemo, l10n.demoRemoved);
+                  },
+          ),
+      ],
     );
   }
 }

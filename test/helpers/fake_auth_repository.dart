@@ -48,6 +48,26 @@ class FakeAuthRepository implements AuthRepository {
     _changes.add(_session);
   }
 
+  /// What the next Google sign-in does: sign in (default), or cancel.
+  bool googleCancels = false;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    if (googleCancels) return false;
+    _session = AuthSession(
+      uid: _session?.uid ?? 'agent-google',
+      isAnonymous: false,
+      email: 'agent@example.com',
+      emailVerified: true,
+    );
+    _changes.add(_session);
+    return true;
+  }
+
+  @override
+  Future<String?> idToken() async =>
+      _session == null ? null : 'token-${_session!.uid}';
+
   @override
   Future<void> signOut() async {
     _session = null;

@@ -17,6 +17,7 @@ import '../domain/health_details.dart';
 import '../domain/health_rules.dart';
 import '../domain/policy.dart';
 import 'policy_item_dialogs.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Everything typed into the health parts of the policy form. Waiting
 /// periods start with the usual values so the agent rarely has to type.
@@ -200,12 +201,12 @@ class HealthMembersCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.person_search_outlined),
+              leading: const Icon(AppIcons.personSearchOutlined),
               title: Text(l10n.healthAddMemberClient),
               onTap: () => Navigator.pop(context, true),
             ),
             ListTile(
-              leading: const Icon(Icons.edit_outlined),
+              leading: const Icon(AppIcons.editOutlined),
               title: Text(l10n.healthAddMemberPerson),
               subtitle: Text(l10n.healthAddMemberPersonHint),
               onTap: () => Navigator.pop(context, false),
@@ -268,7 +269,7 @@ class HealthMembersCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.healthMembersTitle,
-      icon: Icons.groups_outlined,
+      icon: AppIcons.groupsOutlined,
       color: AppColors.health,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -306,7 +307,7 @@ class HealthMembersCard extends StatelessWidget {
               onTap: () => _edit(context, index),
               trailing: IconButton(
                 tooltip: l10n.actionRemove,
-                icon: const Icon(Icons.close),
+                icon: const Icon(AppIcons.close),
                 onPressed: () {
                   data.members.removeAt(index);
                   onChanged();
@@ -321,12 +322,12 @@ class HealthMembersCard extends StatelessWidget {
               if (othersToAdd > 0)
                 FilledButton.tonalIcon(
                   onPressed: _addFamily,
-                  icon: const Icon(Icons.family_restroom),
+                  icon: const Icon(AppIcons.familyRestroom),
                   label: Text(l10n.healthAddFamily(othersToAdd)),
                 ),
               OutlinedButton.icon(
                 onPressed: () => _add(context),
-                icon: const Icon(Icons.person_add_alt),
+                icon: const Icon(AppIcons.personAddAlt),
                 label: Text(l10n.healthAddMember),
               ),
             ],
@@ -456,7 +457,7 @@ class HealthWaitingCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.healthWaitingTitle,
-      icon: Icons.hourglass_bottom,
+      icon: AppIcons.hourglassBottom,
       color: AppColors.warning,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -482,7 +483,7 @@ class HealthWaitingCard extends StatelessWidget {
                   data.showMore = true;
                   onChanged();
                 },
-                icon: const Icon(Icons.tune),
+                icon: const Icon(AppIcons.tune),
                 label: Text(l10n.healthWaitingChange),
               ),
             ),

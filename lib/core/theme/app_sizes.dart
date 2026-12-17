@@ -14,6 +14,17 @@ abstract final class AppSizes {
   static const inputRadius = 12.0;
   static const chipRadius = 20.0;
 
+  /// Bottom corners of the blue top bars (Home's header uses a bit more).
+  static const barRadius = 18.0;
+
+  /// How long list rows take to fade in when a screen opens (gentle, not
+  /// playful), and the extra delay for each following row.
+  static const fadeInDuration = Duration(milliseconds: 320);
+  static const fadeInStagger = Duration(milliseconds: 50);
+
+  /// How strongly list cards are washed with their own colour (0 = white).
+  static const listTint = 0.07;
+
   /// Height of the main buttons (Save, Mark paid, …). 44+ stays easy to tap.
   static const buttonHeight = 44.0;
 }

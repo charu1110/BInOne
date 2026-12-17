@@ -7,6 +7,7 @@ import '../domain/policy.dart';
 import '../domain/policy_status.dart';
 import '../domain/premium_payment.dart';
 import 'policy_labels.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// How each live status looks everywhere: same colour, icon and word.
 extension LiveStatusStyle on LiveStatus {
@@ -14,6 +15,7 @@ extension LiveStatusStyle on LiveStatus {
     LiveStatus.inForce => AppColors.success,
     LiveStatus.inGrace => AppColors.warning,
     LiveStatus.lapsed => AppColors.danger,
+    LiveStatus.expired => AppColors.otherType,
     LiveStatus.matured => AppColors.info,
     LiveStatus.paidUp ||
     LiveStatus.surrendered ||
@@ -21,19 +23,21 @@ extension LiveStatusStyle on LiveStatus {
   };
 
   IconData get icon => switch (this) {
-    LiveStatus.inForce => Icons.verified_outlined,
-    LiveStatus.inGrace => Icons.hourglass_bottom,
-    LiveStatus.lapsed => Icons.error_outline,
-    LiveStatus.matured => Icons.celebration_outlined,
-    LiveStatus.paidUp => Icons.pause_circle_outline,
-    LiveStatus.surrendered => Icons.logout,
-    LiveStatus.claimed => Icons.task_alt,
+    LiveStatus.inForce => AppIcons.verifiedOutlined,
+    LiveStatus.inGrace => AppIcons.hourglassBottom,
+    LiveStatus.lapsed => AppIcons.errorOutline,
+    LiveStatus.expired => AppIcons.eventBusyOutlined,
+    LiveStatus.matured => AppIcons.celebrationOutlined,
+    LiveStatus.paidUp => AppIcons.pauseCircleOutline,
+    LiveStatus.surrendered => AppIcons.logout,
+    LiveStatus.claimed => AppIcons.taskAlt,
   };
 
   String label(AppLocalizations l10n) => switch (this) {
     LiveStatus.inForce => l10n.statusInForce,
     LiveStatus.inGrace => l10n.statusInGrace,
     LiveStatus.lapsed => l10n.statusLapsed,
+    LiveStatus.expired => l10n.statusExpired,
     LiveStatus.matured => l10n.statusMatured,
     LiveStatus.paidUp => PolicyStatus.paidUp.label(l10n),
     LiveStatus.surrendered => PolicyStatus.surrendered.label(l10n),
@@ -51,10 +55,10 @@ extension PolicyTypeStyle on PolicyType {
   };
 
   IconData get icon => switch (this) {
-    PolicyType.life => Icons.favorite_outline,
-    PolicyType.health => Icons.local_hospital_outlined,
-    PolicyType.motor => Icons.directions_car_outlined,
-    PolicyType.other => Icons.shield_outlined,
+    PolicyType.life => AppIcons.favoriteOutline,
+    PolicyType.health => AppIcons.localHospitalOutlined,
+    PolicyType.motor => AppIcons.directionsCarOutlined,
+    PolicyType.other => AppIcons.shieldOutlined,
   };
 }
 

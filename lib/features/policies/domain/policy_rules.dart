@@ -66,6 +66,21 @@ List<SurvivalBenefit> survivalBenefitsByPattern({
   ];
 }
 
+/// What's wrong with a limited-pay paying term, if anything.
+enum PayTermProblem { longerThanTerm, sameAsTerm }
+
+/// Limited pay means paying for fewer years than the policy runs; paying
+/// for every year of the term is regular pay. Null while the term is unknown.
+PayTermProblem? limitedPayTermProblem({
+  required int payingYears,
+  required int? policyTermYears,
+}) {
+  if (policyTermYears == null) return null;
+  if (payingYears > policyTermYears) return PayTermProblem.longerThanTerm;
+  if (payingYears == policyTermYears) return PayTermProblem.sameAsTerm;
+  return null;
+}
+
 int totalSharePercent(List<Nominee> nominees) =>
     nominees.fold(0, (sum, nominee) => sum + nominee.sharePercent);
 

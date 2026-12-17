@@ -16,6 +16,7 @@ class AgencyCode {
     this.holder = CodeHolder.self,
     this.holderName,
     this.holderRelation,
+    this.shortName,
     this.note,
   });
 
@@ -31,6 +32,10 @@ class AgencyCode {
   final CodeHolder holder;
   final String? holderName;
   final String? holderRelation;
+
+  /// The agent's own name for the code, e.g. "LIC main" — shown first, so
+  /// codes are told apart without remembering numbers.
+  final String? shortName;
   final String? note;
 
   AgencyCode copyWith({String? id}) {
@@ -43,6 +48,7 @@ class AgencyCode {
       holder: holder,
       holderName: holderName,
       holderRelation: holderRelation,
+      shortName: shortName,
       note: note,
     );
   }
@@ -60,6 +66,7 @@ class AgencyCode {
         'holderName': holderName!,
       if (holder == CodeHolder.family && holderRelation != null)
         'holderRelation': holderRelation!,
+      'shortName': ?shortName,
       'note': ?note,
     };
   }
@@ -74,6 +81,7 @@ class AgencyCode {
       holder: CodeHolder.values.byName(map['holder'] as String),
       holderName: map['holderName'] as String?,
       holderRelation: map['holderRelation'] as String?,
+      shortName: map['shortName'] as String?,
       note: map['note'] as String?,
     );
   }

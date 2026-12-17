@@ -10,6 +10,7 @@ import '../../clients/presentation/client_labels.dart';
 import '../../codes/domain/code_rules.dart';
 import '../domain/policy.dart';
 import '../domain/policy_rules.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Validator for an optional rupee amount.
 String? Function(String?) optionalAmount(AppLocalizations l10n) => (value) {
@@ -65,6 +66,67 @@ class _ItemDialog extends StatelessWidget {
       ],
     );
   }
+}
+
+/// What the agent picked in "Is the nominee one of the family?".
+sealed class FamilyNomineeChoice {
+  const FamilyNomineeChoice();
+}
+
+class FamilyMemberNominee extends FamilyNomineeChoice {
+  const FamilyMemberNominee(this.person);
+  final Client person;
+}
+
+class SomeoneElseNominee extends FamilyNomineeChoice {
+  const SomeoneElseNominee();
+}
+
+/// Lists [choices] (with their relation to the insured when known) and
+/// "Someone else"; null if dismissed.
+Future<FamilyNomineeChoice?> askFamilyNominee(
+  BuildContext context, {
+  required List<Client> choices,
+  required FamilyRelation? Function(Client) relationOf,
+}) {
+  final l10n = AppLocalizations.of(context);
+  final today = todayInIndia();
+  return showModalBottomSheet<FamilyNomineeChoice>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Text(
+              l10n.nomineeFromFamilyTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          for (final person in choices)
+            ListTile(
+              leading: const Icon(AppIcons.personOutline),
+              title: Text(person.name),
+              subtitle: Text(
+                [
+                  ?relationOf(person)?.label(l10n),
+                  l10n.nomineeAge(ageOn(person.dateOfBirth, today)),
+                ].join(' · '),
+              ),
+              onTap: () => Navigator.pop(context, FamilyMemberNominee(person)),
+            ),
+          ListTile(
+            leading: const Icon(AppIcons.personAddAlt),
+            title: Text(l10n.nomineeSomeoneElse),
+            onTap: () => Navigator.pop(context, const SomeoneElseNominee()),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 Future<Nominee?> showNomineeDialog(

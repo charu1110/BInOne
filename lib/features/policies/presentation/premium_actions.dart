@@ -18,6 +18,7 @@ import '../domain/policy_status.dart';
 import '../domain/premium_payment.dart';
 import 'policy_item_dialogs.dart';
 import 'status_style.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Asks for the payment details of the next unpaid premium and records it,
 /// then celebrates with the next due date. Used on the policy page and the
@@ -191,6 +192,10 @@ String reminderMessage(
   final hindi = language == ReminderLanguage.hindi;
 
   switch (state.status) {
+    case LiveStatus.expired:
+      return hindi
+          ? l10n.reminderExpiredHi(name, company, number, date)
+          : l10n.reminderExpiredEn(name, company, number, date);
     case LiveStatus.lapsed:
       return hindi
           ? l10n.reminderLapsedHi(name, company, number, amount, date)
@@ -242,7 +247,7 @@ Future<ReminderLanguage?> pickReminderLanguage(BuildContext context) {
             (ReminderLanguage.hindi, l10n.reminderHindi),
           ])
             ListTile(
-              leading: const Icon(Icons.chat, color: AppColors.whatsapp),
+              leading: const Icon(AppIcons.chat, color: AppColors.whatsapp),
               title: Text(label),
               onTap: () => Navigator.pop(context, language),
             ),

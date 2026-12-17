@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/agency_code.dart';
+import '../../../core/theme/app_icons.dart';
 
 extension CodeTypeLabel on CodeType {
   String label(AppLocalizations l10n) => switch (this) {
@@ -23,10 +24,10 @@ extension CodeTypeStyle on CodeType {
   };
 
   IconData get icon => switch (this) {
-    CodeType.agent => Icons.badge,
-    CodeType.partner => Icons.handshake,
-    CodeType.posp => Icons.storefront,
-    CodeType.other => Icons.label,
+    CodeType.agent => AppIcons.badge,
+    CodeType.partner => AppIcons.handshake,
+    CodeType.posp => AppIcons.storefront,
+    CodeType.other => AppIcons.label,
   };
 }
 
@@ -34,13 +35,21 @@ extension AgencyCodeLabels on AgencyCode {
   String title(AppLocalizations l10n) =>
       l10n.codeTitle(type.label(l10n), codeNumber);
 
-  /// "LIC · 0123456X", plus the family member's name for their codes.
-  String shortLabel(AppLocalizations l10n) {
-    final label = l10n.codeShortLabel(insurerName, codeNumber);
-    return holder == CodeHolder.family && holderName != null
-        ? l10n.codeHolderFamilyLabel(label, holderName!)
-        : label;
-  }
+  /// Who the code is known by: its short name, else whose it is ("Me",
+  /// or the family member's name).
+  String whose(AppLocalizations l10n) =>
+      shortName ??
+      (holder == CodeHolder.family && holderName != null
+          ? holderName!
+          : l10n.codeHolderSelf);
+
+  /// "Me · LIC · 0123456X" — whose first, so codes are recognised by name.
+  String shortLabel(AppLocalizations l10n) =>
+      l10n.codeLabelWithWhose(whose(l10n), insurerName, codeNumber);
+
+  /// "LIC · Agent code · 0123456X", under [whose] in pickers.
+  String details(AppLocalizations l10n) =>
+      l10n.codeDetails(insurerName, type.label(l10n), codeNumber);
 
   String holderLabel(AppLocalizations l10n) {
     if (holder == CodeHolder.self) return l10n.codeHolderSelf;

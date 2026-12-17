@@ -10,6 +10,7 @@ import '../domain/motor_details.dart';
 import '../domain/motor_rules.dart';
 import '../domain/policy.dart';
 import 'motor_labels.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// The motor parts of a policy page: the vehicle, each cover part with its
 /// expiry countdown, and own-damage details with the NCB.
@@ -108,7 +109,7 @@ class _VehicleCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.motorVehicleTitle,
-      icon: motor.vehicleType?.icon ?? Icons.directions_car,
+      icon: motor.vehicleType?.icon ?? AppIcons.directionsCar,
       color: AppColors.motor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,7 +150,7 @@ class _PartsCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.motorPartsTitle,
-      icon: Icons.layers_outlined,
+      icon: AppIcons.layersOutlined,
       color: AppColors.info,
       child: Column(
         children: [
@@ -198,15 +199,15 @@ class _PartsCard extends StatelessWidget {
                                     : daysLeft <= 30
                                     ? AppColors.warning
                                     : AppColors.success,
-                                icon: Icons.event,
+                                icon: AppIcons.event,
                               ),
                             ],
                           ],
                         ),
                   trailing: Icon(
                     cover == null
-                        ? Icons.remove_circle_outline
-                        : Icons.check_circle,
+                        ? AppIcons.removeCircleOutline
+                        : AppIcons.checkCircle,
                     color: cover == null
                         ? AppColors.neutral
                         : AppColors.success,
@@ -260,7 +261,7 @@ class _OwnDamageCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.warning_amber, color: warnTone.onContainer),
+            Icon(AppIcons.warningAmber, color: warnTone.onContainer),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -280,7 +281,7 @@ class _OwnDamageCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.motorPartOwnDamage,
-      icon: Icons.car_crash_outlined,
+      icon: AppIcons.carCrashOutlined,
       color: AppColors.motor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,7 +349,7 @@ class _OwnDamageCard extends StatelessWidget {
                   ToneBadge(
                     label: motorAddOnName(id),
                     color: AppColors.motor,
-                    icon: Icons.add_task,
+                    icon: AppIcons.addTask,
                   ),
               ],
             ),

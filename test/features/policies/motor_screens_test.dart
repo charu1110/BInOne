@@ -45,7 +45,7 @@ void main() {
     await tapOn(tester, find.widgetWithText(FilterChip, 'Zero depreciation'));
 
     await tapOn(tester, find.text('Save'));
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final motor = app.policies.policies.single.motor!;
     expect(motor.registrationNumber, 'PB10AB1234');
@@ -88,7 +88,7 @@ void main() {
 
     await tapOn(tester, find.textContaining('already has ₹15 lakh+'));
     await tapOn(tester, find.text('Save'));
-    await tapOn(tester, find.text('LIC · TEST123'));
+    await tapOn(tester, find.text('LIC · Agent · TEST123'));
 
     final motor = app.policies.policies.single.motor!;
     expect(motor.parts.containsKey(MotorPart.ownerDriverPa), isFalse);

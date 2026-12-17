@@ -169,86 +169,44 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardGreetingMorning.
   ///
   /// In en, this message translates to:
-  /// **'Good morning 👋'**
+  /// **'Good morning'**
   String get dashboardGreetingMorning;
 
   /// No description provided for @dashboardGreetingAfternoon.
   ///
   /// In en, this message translates to:
-  /// **'Good afternoon 👋'**
+  /// **'Good afternoon'**
   String get dashboardGreetingAfternoon;
 
   /// No description provided for @dashboardGreetingEvening.
   ///
   /// In en, this message translates to:
-  /// **'Good evening 👋'**
+  /// **'Good evening'**
   String get dashboardGreetingEvening;
 
-  /// No description provided for @dashboardToCollect.
+  /// No description provided for @homeNeedsYou.
   ///
   /// In en, this message translates to:
-  /// **'{amount} to collect in the next 30 days'**
-  String dashboardToCollect(String amount);
+  /// **'{count, plural, =0{Nothing needs you today} =1{1 thing needs you today} other{{count} things need you today}}'**
+  String homeNeedsYou(int count);
 
-  /// No description provided for @dashboardAllCollected.
+  /// No description provided for @homeTileToday.
   ///
   /// In en, this message translates to:
-  /// **'Nothing to collect in the next 30 days'**
-  String get dashboardAllCollected;
+  /// **'Today'**
+  String get homeTileToday;
 
-  /// No description provided for @dashboardTileClients.
+  /// No description provided for @homeTileInGrace.
   ///
   /// In en, this message translates to:
-  /// **'Clients'**
-  String get dashboardTileClients;
+  /// **'In grace'**
+  String get homeTileInGrace;
 
-  /// No description provided for @dashboardTilePolicies.
+  /// No description provided for @backAgainToExit.
   ///
   /// In en, this message translates to:
-  /// **'Policies'**
-  String get dashboardTilePolicies;
-
-  /// No description provided for @dashboardTileDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Due in 30 days'**
-  String get dashboardTileDue;
-
-  /// No description provided for @dashboardTileLapsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Lapsed'**
-  String get dashboardTileLapsed;
-
-  /// No description provided for @dashboardComingUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming up'**
-  String get dashboardComingUp;
-
-  /// No description provided for @dashboardSeeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get dashboardSeeAll;
-
-  /// No description provided for @dashboardNothingDue.
-  ///
-  /// In en, this message translates to:
-  /// **'No premiums due in the next 30 days 🎉'**
-  String get dashboardNothingDue;
-
-  /// No description provided for @dashboardBook.
-  ///
-  /// In en, this message translates to:
-  /// **'Your policies'**
-  String get dashboardBook;
-
-  /// No description provided for @dashboardBookEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a policy to see your mix of Life, Health and Motor.'**
-  String get dashboardBookEmpty;
+  /// **'Press back again to exit'**
+  String get backAgainToExit;
 
   /// No description provided for @dashboardFirstCodeTitle.
   ///
@@ -382,6 +340,30 @@ abstract class AppLocalizations {
   /// **'Family of {name}'**
   String clientFamilyOf(String name);
 
+  /// No description provided for @clientsFamilyOfCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Family of {count}'**
+  String clientsFamilyOfCount(int count);
+
+  /// No description provided for @clientsHeaderCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{clients, plural, =1{1 client} other{{clients} clients}} · {families, plural, =0{no families} =1{1 family} other{{families} families}}'**
+  String clientsHeaderCounts(int clients, int families);
+
+  /// No description provided for @clientsBadgeDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get clientsBadgeDue;
+
+  /// No description provided for @clientsBadgeGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace'**
+  String get clientsBadgeGrace;
+
   /// No description provided for @clientFormAddTitle.
   ///
   /// In en, this message translates to:
@@ -423,6 +405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DD-MM-YYYY'**
   String get clientFormDobHint;
+
+  /// No description provided for @clientFormUseHeadMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {name}\'s number ({mobile})'**
+  String clientFormUseHeadMobile(String name, String mobile);
 
   /// No description provided for @clientFormDobInvalid.
   ///
@@ -724,6 +712,36 @@ abstract class AppLocalizations {
   /// **'Family'**
   String get familyTitle;
 
+  /// No description provided for @followUpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get followUpShort;
+
+  /// No description provided for @clientScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get clientScan;
+
+  /// No description provided for @clientScanNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New policy from a document'**
+  String get clientScanNew;
+
+  /// No description provided for @clientScanNewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo or PDF — the form opens filled in for this client'**
+  String get clientScanNewHelp;
+
+  /// No description provided for @clientScanUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Or update one of their policies'**
+  String get clientScanUpdate;
+
   /// No description provided for @familyNone.
   ///
   /// In en, this message translates to:
@@ -757,14 +775,44 @@ abstract class AppLocalizations {
   /// No description provided for @familyChooseExisting.
   ///
   /// In en, this message translates to:
-  /// **'Or choose an existing client'**
+  /// **'Or search your clients'**
   String get familyChooseExisting;
 
-  /// No description provided for @familyNoneFree.
+  /// No description provided for @familyNoMatch.
   ///
   /// In en, this message translates to:
-  /// **'All your other clients are already in a family.'**
-  String get familyNoneFree;
+  /// **'No client matches.'**
+  String get familyNoMatch;
+
+  /// No description provided for @familyNowIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Now in {name}\'s family — will be moved'**
+  String familyNowIn(String name);
+
+  /// No description provided for @familyHeadElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Heads another family — move its members first'**
+  String get familyHeadElsewhere;
+
+  /// No description provided for @familyMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name}?'**
+  String familyMoveTitle(String name);
+
+  /// No description provided for @familyMoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in {from}\'s family now. Move them to {to}\'s family?'**
+  String familyMoveMessage(String name, String from, String to);
+
+  /// No description provided for @familyMoveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get familyMoveAction;
 
   /// No description provided for @familyChangeRelation.
   ///
@@ -1246,6 +1294,24 @@ abstract class AppLocalizations {
   /// **'Can\'t be longer than the policy term'**
   String get policyFormPptTooLong;
 
+  /// No description provided for @policyFormPptSameAsTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the policy term — that\'s Regular pay'**
+  String get policyFormPptSameAsTerm;
+
+  /// No description provided for @policyFormPptHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be shorter than the policy term'**
+  String get policyFormPptHelp;
+
+  /// No description provided for @policyFormSwitchToRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Regular pay'**
+  String get policyFormSwitchToRegular;
+
   /// No description provided for @policyFormMaturityType.
   ///
   /// In en, this message translates to:
@@ -1372,23 +1438,167 @@ abstract class AppLocalizations {
   /// **'Status & notes'**
   String get policyFormSectionStatus;
 
-  /// No description provided for @occasionsTitle.
+  /// No description provided for @accountSafeShort.
   ///
   /// In en, this message translates to:
-  /// **'This week: birthdays & anniversaries'**
-  String get occasionsTitle;
+  /// **'Saved online — sign in on any phone to get it back'**
+  String get accountSafeShort;
 
-  /// No description provided for @occasionBirthday.
+  /// No description provided for @exportHelp.
   ///
   /// In en, this message translates to:
-  /// **'{name} turns {age}'**
-  String occasionBirthday(String name, int age);
+  /// **'Your own copy: clients, policies, payments, claims'**
+  String get exportHelp;
 
-  /// No description provided for @occasionAnniversary.
+  /// No description provided for @moreBusiness.
   ///
   /// In en, this message translates to:
-  /// **'{name}\'s policy: {years, plural, =1{1 year} other{{years} years}}'**
-  String occasionAnniversary(String name, int years);
+  /// **'Business'**
+  String get moreBusiness;
+
+  /// No description provided for @tabDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get tabDetails;
+
+  /// No description provided for @tabDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Docs'**
+  String get tabDocs;
+
+  /// No description provided for @paymentsNoSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Single premium — nothing more to pay.'**
+  String get paymentsNoSchedule;
+
+  /// No description provided for @documentsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy PDFs and photos will be kept here once document scanning is on.'**
+  String get documentsSoon;
+
+  /// No description provided for @policyDetailsNominee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee'**
+  String get policyDetailsNominee;
+
+  /// No description provided for @policyDetailsPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get policyDetailsPlanTitle;
+
+  /// No description provided for @factNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due'**
+  String get factNextDue;
+
+  /// No description provided for @factExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get factExpires;
+
+  /// No description provided for @tabPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {count}'**
+  String tabPayments(int count);
+
+  /// No description provided for @tabClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'Claims · {count}'**
+  String tabClaims(int count);
+
+  /// No description provided for @policyNumberLine.
+  ///
+  /// In en, this message translates to:
+  /// **'No. {number}'**
+  String policyNumberLine(String number);
+
+  /// No description provided for @agendaToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get agendaToday;
+
+  /// No description provided for @agendaDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get agendaDueToday;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add policy'**
+  String get quickAddPolicy;
+
+  /// No description provided for @quickAddPolicyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the client, then fill in the policy'**
+  String get quickAddPolicyHelp;
+
+  /// No description provided for @quickAddFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get quickAddFollowUp;
+
+  /// No description provided for @quickAddFollowUpHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to call a client or a new person'**
+  String get quickAddFollowUpHelp;
+
+  /// No description provided for @quickAddImportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in your existing book from Excel'**
+  String get quickAddImportHelp;
+
+  /// No description provided for @quickAddScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan policy document'**
+  String get quickAddScan;
+
+  /// No description provided for @quickAddScanHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo or PDF of the policy fills the form for you'**
+  String get quickAddScanHelp;
+
+  /// No description provided for @quickAddWhoseClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose policy? Search client'**
+  String get quickAddWhoseClient;
+
+  /// No description provided for @followUpNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New follow-up'**
+  String get followUpNew;
+
+  /// No description provided for @agendaBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday · turns {age}'**
+  String agendaBirthday(int age);
 
   /// No description provided for @occasionGreet.
   ///
@@ -1408,28 +1618,6 @@ abstract class AppLocalizations {
   /// **'जन्मदिन की हार्दिक शुभकामनाएँ, {name} जी! 🎂 आपका आने वाला साल स्वस्थ, खुशहाल और शानदार हो।'**
   String greetBirthdayHi(String name);
 
-  /// No description provided for @greetAnniversaryEn.
-  ///
-  /// In en, this message translates to:
-  /// **'Dear {name} ji, your {company} policy {number} completes {years} years with you today. Thank you for your trust — I\'m always here for any help.'**
-  String greetAnniversaryEn(
-    String name,
-    String company,
-    String number,
-    int years,
-  );
-
-  /// No description provided for @greetAnniversaryHi.
-  ///
-  /// In en, this message translates to:
-  /// **'प्रिय {name} जी, आपकी {company} पॉलिसी {number} ने आज {years} वर्ष पूरे किए। आपके भरोसे के लिए धन्यवाद — किसी भी मदद के लिए मैं हमेशा उपलब्ध हूँ।'**
-  String greetAnniversaryHi(
-    String name,
-    String company,
-    String number,
-    int years,
-  );
-
   /// No description provided for @followUpsTitle.
   ///
   /// In en, this message translates to:
@@ -1441,12 +1629,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to follow up. When someone says \"call me next week\", add it here.'**
   String get followUpsNone;
-
-  /// No description provided for @followUpAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get followUpAdd;
 
   /// No description provided for @followUpAddForClient.
   ///
@@ -1670,18 +1852,6 @@ abstract class AppLocalizations {
   /// **'Your account'**
   String get accountTitle;
 
-  /// No description provided for @accountSignedInAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Signed in as {number}'**
-  String accountSignedInAs(String number);
-
-  /// No description provided for @accountSafe.
-  ///
-  /// In en, this message translates to:
-  /// **'Your data is saved online under this number. Sign in with it on a new phone to get everything back.'**
-  String get accountSafe;
-
   /// No description provided for @accountSignOut.
   ///
   /// In en, this message translates to:
@@ -1705,12 +1875,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data'**
   String get dataTitle;
-
-  /// No description provided for @dataHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Bring in clients and policies you already have, or download everything as an Excel file to keep your own copy.'**
-  String get dataHelp;
 
   /// No description provided for @exportButton.
   ///
@@ -2954,6 +3118,24 @@ abstract class AppLocalizations {
   /// **'Nominee\'s name'**
   String get nomineeName;
 
+  /// No description provided for @nomineeFromFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the nominee one of the family?'**
+  String get nomineeFromFamilyTitle;
+
+  /// No description provided for @nomineeSomeoneElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get nomineeSomeoneElse;
+
+  /// No description provided for @nomineeAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} yrs'**
+  String nomineeAge(int age);
+
   /// No description provided for @personName.
   ///
   /// In en, this message translates to:
@@ -3170,12 +3352,6 @@ abstract class AppLocalizations {
   /// **'People'**
   String get policyDetailsPeople;
 
-  /// No description provided for @policyDetailsProposer.
-  ///
-  /// In en, this message translates to:
-  /// **'Proposer'**
-  String get policyDetailsProposer;
-
   /// No description provided for @policyDetailsInsured.
   ///
   /// In en, this message translates to:
@@ -3188,12 +3364,6 @@ abstract class AppLocalizations {
   /// **'Premium'**
   String get policyDetailsPremium;
 
-  /// No description provided for @policyDetailsPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment'**
-  String get policyDetailsPayment;
-
   /// No description provided for @policyDetailsStart.
   ///
   /// In en, this message translates to:
@@ -3205,12 +3375,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Policy term'**
   String get policyDetailsTerm;
-
-  /// No description provided for @policyDetailsPpt.
-  ///
-  /// In en, this message translates to:
-  /// **'Pays premiums for'**
-  String get policyDetailsPpt;
 
   /// No description provided for @policyDetailsMaturityDate.
   ///
@@ -3247,12 +3411,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pension starts'**
   String get policyDetailsPensionStart;
-
-  /// No description provided for @policyDetailsKind.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan kind'**
-  String get policyDetailsKind;
 
   /// No description provided for @policyDetailsBenefits.
   ///
@@ -3311,14 +3469,26 @@ abstract class AppLocalizations {
   /// No description provided for @policyFormPaidUpTo.
   ///
   /// In en, this message translates to:
-  /// **'Premiums paid up to (optional)'**
+  /// **'Last premium paid — its due date (optional)'**
   String get policyFormPaidUpTo;
 
-  /// No description provided for @policyFormPaidUpToHint.
+  /// No description provided for @policyFormPaidUpToHelp.
   ///
   /// In en, this message translates to:
-  /// **'Empty = paid every premium so far'**
-  String get policyFormPaidUpToHint;
+  /// **'The due date of the most recent premium the client has paid. If they haven\'t paid the latest one, pick the one before. Leave empty if every premium so far is paid.'**
+  String get policyFormPaidUpToHelp;
+
+  /// No description provided for @policyFormNextDuePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due will be {date}'**
+  String policyFormNextDuePreview(String date);
+
+  /// No description provided for @policyFormNoMoreDues.
+  ///
+  /// In en, this message translates to:
+  /// **'All premiums are paid — nothing more due'**
+  String get policyFormNoMoreDues;
 
   /// No description provided for @bannerNextDue.
   ///
@@ -3475,54 +3645,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The premium due on {date} will show as unpaid again.'**
   String paymentRemoveMessage(String date);
-
-  /// No description provided for @duesOverdue.
-  ///
-  /// In en, this message translates to:
-  /// **'Overdue · in grace'**
-  String get duesOverdue;
-
-  /// No description provided for @duesToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Due today'**
-  String get duesToday;
-
-  /// No description provided for @duesThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get duesThisWeek;
-
-  /// No description provided for @duesThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get duesThisMonth;
-
-  /// No description provided for @duesLapsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Lapsed · needs revival'**
-  String get duesLapsed;
-
-  /// No description provided for @duesToCollect.
-  ///
-  /// In en, this message translates to:
-  /// **'To collect in the next 30 days'**
-  String get duesToCollect;
-
-  /// No description provided for @duesAllClearTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'All clear! 🎉'**
-  String get duesAllClearTitle;
-
-  /// No description provided for @duesAllClearMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No premiums are due in the next 30 days.'**
-  String get duesAllClearMessage;
 
   /// No description provided for @duesInDays.
   ///
@@ -3832,6 +3954,18 @@ abstract class AppLocalizations {
   /// **'Relation (e.g. Wife, Son)'**
   String get codeFormHolderRelation;
 
+  /// No description provided for @codeFormShortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Short name (optional)'**
+  String get codeFormShortName;
+
+  /// No description provided for @codeFormShortNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. LIC main, Wife\'s HDFC — shown first everywhere'**
+  String get codeFormShortNameHint;
+
   /// No description provided for @codeFormNote.
   ///
   /// In en, this message translates to:
@@ -3880,11 +4014,23 @@ abstract class AppLocalizations {
   /// **'This code no longer exists.'**
   String get codeNotFound;
 
-  /// No description provided for @codeShortLabel.
+  /// No description provided for @codeLabelWithWhose.
   ///
   /// In en, this message translates to:
-  /// **'{company} · {number}'**
-  String codeShortLabel(String company, String number);
+  /// **'{whose} · {company} · {number}'**
+  String codeLabelWithWhose(String whose, String company, String number);
+
+  /// No description provided for @codeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} · {type} · {number}'**
+  String codeDetails(String company, String type, String number);
+
+  /// No description provided for @codeTitleNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} — {title}'**
+  String codeTitleNamed(String name, String title);
 
   /// No description provided for @companyPickerSearch.
   ///
@@ -3903,6 +4049,1954 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching company. Type the full name to add it.'**
   String get companyPickerNoResults;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan policy document'**
+  String get scanTitle;
+
+  /// No description provided for @scanIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of each page of the policy, or choose the PDF the company sent. The details are read for you and the policy form opens filled in. You check everything before saving.'**
+  String get scanIntro;
+
+  /// No description provided for @scanDocumentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get scanDocumentTitle;
+
+  /// No description provided for @scanTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get scanTakePhoto;
+
+  /// No description provided for @scanAddPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add page'**
+  String get scanAddPage;
+
+  /// No description provided for @scanFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get scanFromGallery;
+
+  /// No description provided for @scanChoosePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose PDF'**
+  String get scanChoosePdf;
+
+  /// No description provided for @scanPdfChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF chosen'**
+  String get scanPdfChosen;
+
+  /// No description provided for @scanPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String scanPages(int count);
+
+  /// No description provided for @scanOnlyPolicyDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan only policy papers (schedule, illustration, renewal notice). Don\'t scan Aadhaar, PAN, bank or medical papers.'**
+  String get scanOnlyPolicyDocs;
+
+  /// No description provided for @scanConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'The client agrees to this document being read by Claude, an AI service by Anthropic. BInOne deletes the copy there right after reading.'**
+  String get scanConsent;
+
+  /// No description provided for @scanRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read document'**
+  String get scanRead;
+
+  /// No description provided for @scanReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the document… this usually takes 20 to 60 seconds.'**
+  String get scanReading;
+
+  /// No description provided for @scanFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What was read'**
+  String get scanFoundTitle;
+
+  /// No description provided for @scanFactCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get scanFactCompany;
+
+  /// No description provided for @scanFactPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get scanFactPlan;
+
+  /// No description provided for @scanFactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy no.'**
+  String get scanFactNumber;
+
+  /// No description provided for @scanFactProposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposer'**
+  String get scanFactProposer;
+
+  /// No description provided for @scanReaderNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Please double-check:'**
+  String get scanReaderNotes;
+
+  /// No description provided for @scanWhoseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose policy is this?'**
+  String get scanWhoseTitle;
+
+  /// No description provided for @scanAddAsClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name} as a new client'**
+  String scanAddAsClient(String name);
+
+  /// No description provided for @scanOtherClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another client'**
+  String get scanOtherClient;
+
+  /// No description provided for @scanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another document'**
+  String get scanAgain;
+
+  /// No description provided for @scanNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing could be read'**
+  String get scanNothingTitle;
+
+  /// No description provided for @scanNothingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This doesn\'t look like an insurance document, or the pages weren\'t clear. Try the PDF from the company, or photos taken flat in good light.'**
+  String get scanNothingHelp;
+
+  /// No description provided for @scanProblemNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning isn\'t switched on in this version of the app yet.'**
+  String get scanProblemNotSetUp;
+
+  /// No description provided for @scanProblemSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign out and sign in again, then try once more.'**
+  String get scanProblemSignIn;
+
+  /// No description provided for @scanProblemTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too big (over 30 MB). Try photos of the main pages instead.'**
+  String get scanProblemTooLarge;
+
+  /// No description provided for @scanProblemDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s scan limit is used up. It starts again after midnight.'**
+  String get scanProblemDailyLimit;
+
+  /// No description provided for @scanProblemNotReadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The document couldn\'t be read. Try a clearer photo in good light, or the PDF.'**
+  String get scanProblemNotReadable;
+
+  /// No description provided for @scanProblemNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection, or the reply took too long. Please try again.'**
+  String get scanProblemNoConnection;
+
+  /// No description provided for @scanProblemFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong while reading. Please try again in a minute.'**
+  String get scanProblemFailed;
+
+  /// No description provided for @scanBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Filled from the scan: 1 detail read} other{Filled from the scan: {count} details read}}'**
+  String scanBannerTitle(int count);
+
+  /// No description provided for @scanBannerCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check every field against the document before saving — the reader can make mistakes.'**
+  String get scanBannerCheck;
+
+  /// No description provided for @scanBannerMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found, please fill in: {fields}'**
+  String scanBannerMissing(String fields);
+
+  /// No description provided for @scanGapCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'company'**
+  String get scanGapCompany;
+
+  /// No description provided for @scanGapNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'policy number'**
+  String get scanGapNumber;
+
+  /// No description provided for @scanGapStart.
+  ///
+  /// In en, this message translates to:
+  /// **'start date'**
+  String get scanGapStart;
+
+  /// No description provided for @scanGapPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'premium'**
+  String get scanGapPremium;
+
+  /// No description provided for @scanNoteInsuredSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s date of birth wasn\'t on the document, so they weren\'t added as the insured person.'**
+  String scanNoteInsuredSkipped(String name);
+
+  /// No description provided for @scanNoteMemberSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wasn\'t added as a member: no date of birth on the document.'**
+  String scanNoteMemberSkipped(String name);
+
+  /// No description provided for @scanNoteSharesSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee shares weren\'t printed, so they were split equally.'**
+  String get scanNoteSharesSplit;
+
+  /// No description provided for @homeLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lists'**
+  String get homeLists;
+
+  /// No description provided for @listsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a list to see only those policies.'**
+  String get listsHelp;
+
+  /// No description provided for @duesSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 needs attention} other{{count} need attention}} · {amount} to collect'**
+  String duesSummary(int count, String amount);
+
+  /// No description provided for @duesSummaryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due or in grace right now'**
+  String get duesSummaryNone;
+
+  /// No description provided for @policiesHeaderCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 policy} other{{count} policies}}'**
+  String policiesHeaderCount(int count);
+
+  /// No description provided for @listInGrace.
+  ///
+  /// In en, this message translates to:
+  /// **'In grace'**
+  String get listInGrace;
+
+  /// No description provided for @listInGraceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date passed — can still be paid without a break'**
+  String get listInGraceHelp;
+
+  /// No description provided for @listInGraceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is in grace'**
+  String get listInGraceEmpty;
+
+  /// No description provided for @listDueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in 30 days'**
+  String get listDueSoon;
+
+  /// No description provided for @listDueSoonHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums and renewals coming up'**
+  String get listDueSoonHelp;
+
+  /// No description provided for @listDueSoonEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due in the next 30 days'**
+  String get listDueSoonEmpty;
+
+  /// No description provided for @listLapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapsed'**
+  String get listLapsed;
+
+  /// No description provided for @listLapsedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Life policies not paid after grace — can usually be revived'**
+  String get listLapsedHelp;
+
+  /// No description provided for @listLapsedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No lapsed policies'**
+  String get listLapsedEmpty;
+
+  /// No description provided for @listExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get listExpired;
+
+  /// No description provided for @listExpiredHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Motor and health policies not renewed in time'**
+  String get listExpiredHelp;
+
+  /// No description provided for @listExpiredEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No expired policies'**
+  String get listExpiredEmpty;
+
+  /// No description provided for @listExpiredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}'**
+  String listExpiredOn(String date);
+
+  /// No description provided for @listNcbUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'renew by {date} to keep {percent}% NCB'**
+  String listNcbUntil(String date, int percent);
+
+  /// No description provided for @listFollowUpsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'People to call back'**
+  String get listFollowUpsHelp;
+
+  /// No description provided for @followUpsOverdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String followUpsOverdueCount(int count);
+
+  /// No description provided for @followUpsOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get followUpsOverdue;
+
+  /// No description provided for @followUpsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get followUpsLater;
+
+  /// No description provided for @followUpsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No follow-ups'**
+  String get followUpsEmptyTitle;
+
+  /// No description provided for @duesShareAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Share all lists on WhatsApp'**
+  String get duesShareAll;
+
+  /// No description provided for @todayLapsesTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Lapses tonight if not paid'**
+  String get todayLapsesTonight;
+
+  /// No description provided for @todayExpiresTonight.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires tonight if not renewed'**
+  String get todayExpiresTonight;
+
+  /// No description provided for @todayMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Matures today'**
+  String get todayMaturity;
+
+  /// No description provided for @todaySurvivalBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money-back payout due today'**
+  String get todaySurvivalBenefit;
+
+  /// No description provided for @todayFamilyBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday · turns {age} · {holder}\'s family'**
+  String todayFamilyBirthday(int age, String holder);
+
+  /// No description provided for @todayWedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding anniversary · {years, plural, =1{1 year} other{{years} years}}'**
+  String todayWedding(int years);
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get statusExpired;
+
+  /// No description provided for @bannerExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not renewed in time (was due {date}). Renew to restore cover.'**
+  String bannerExpired(String date);
+
+  /// No description provided for @reminderExpiredEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste {name} ji, your {company} policy {number} was not renewed and has expired ({date}). Please renew it as soon as possible so you stay covered — I can help. Thank you.'**
+  String reminderExpiredEn(
+    String name,
+    String company,
+    String number,
+    String date,
+  );
+
+  /// No description provided for @reminderExpiredHi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते {name} जी, आपकी {company} पॉलिसी {number} रिन्यू नहीं हुई और समाप्त हो गई है ({date})। कृपया जल्द से जल्द रिन्यू करवाएँ ताकि आपका कवर बना रहे — मैं मदद कर दूँगा। धन्यवाद।'**
+  String reminderExpiredHi(
+    String name,
+    String company,
+    String number,
+    String date,
+  );
+
+  /// No description provided for @greetFamilyBirthdayEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dear {holder} ji, wishing {name} a very happy birthday! 🎂 May the year ahead bring good health and happiness to your family.'**
+  String greetFamilyBirthdayEn(String holder, String name);
+
+  /// No description provided for @greetFamilyBirthdayHi.
+  ///
+  /// In en, this message translates to:
+  /// **'प्रिय {holder} जी, {name} को जन्मदिन की हार्दिक शुभकामनाएँ! 🎂 आपके परिवार के लिए आने वाला साल स्वस्थ और खुशहाल हो।'**
+  String greetFamilyBirthdayHi(String holder, String name);
+
+  /// No description provided for @greetWeddingEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy wedding anniversary, {name} ji! 💐 Wishing you both many more years of love and happiness together.'**
+  String greetWeddingEn(String name);
+
+  /// No description provided for @greetWeddingHi.
+  ///
+  /// In en, this message translates to:
+  /// **'शादी की सालगिरह की हार्दिक शुभकामनाएँ, {name} जी! 💐 आप दोनों का साथ यूँ ही खुशियों से भरा रहे।'**
+  String greetWeddingHi(String name);
+
+  /// No description provided for @morningPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 maturity or payout} other{{count} maturities or payouts}}'**
+  String morningPayouts(int count);
+
+  /// No description provided for @weddingAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding anniversary'**
+  String get weddingAnniversary;
+
+  /// No description provided for @clientFormWedding.
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding anniversary (optional)'**
+  String get clientFormWedding;
+
+  /// No description provided for @clientFormWeddingPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the wedding date'**
+  String get clientFormWeddingPick;
+
+  /// No description provided for @clientFormWeddingInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a real date, not in the future (DD-MM-YYYY)'**
+  String get clientFormWeddingInvalid;
+
+  /// No description provided for @clientDetailsMarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Married {date} · {years, plural, =1{1 year} other{{years} years}}'**
+  String clientDetailsMarried(String date, int years);
+
+  /// No description provided for @statusAutoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto: the app works out In force, In grace, Lapsed or Expired from the payments you record. Paid-up, Surrendered and Claimed are decided by the company, so you set them here.'**
+  String get statusAutoHelp;
+
+  /// No description provided for @paidUpDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid-up'**
+  String get paidUpDialogTitle;
+
+  /// No description provided for @paidUpDialogHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums have stopped and the cover continues at a reduced sum assured. The company\'s statement shows these dates.'**
+  String get paidUpDialogHelp;
+
+  /// No description provided for @paidUpLastPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Last premium paid (its due date)'**
+  String get paidUpLastPaid;
+
+  /// No description provided for @paidUpFup.
+  ///
+  /// In en, this message translates to:
+  /// **'First unpaid premium (FUP) — optional'**
+  String get paidUpFup;
+
+  /// No description provided for @paidUpFupIfUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'If not known, leave empty: the app uses {date}.'**
+  String paidUpFupIfUnknown(String date);
+
+  /// No description provided for @paidUpDateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a real date (DD-MM-YYYY), not in the future'**
+  String get paidUpDateInvalid;
+
+  /// No description provided for @paidUpFupBeforeLastPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The FUP comes after the last paid premium'**
+  String get paidUpFupBeforeLastPaid;
+
+  /// No description provided for @paidUpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid-up'**
+  String get paidUpConfirm;
+
+  /// No description provided for @paidUpChangeDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Change dates'**
+  String get paidUpChangeDates;
+
+  /// No description provided for @paidUpFupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First unpaid premium (FUP): {date}'**
+  String paidUpFupLabel(String date);
+
+  /// No description provided for @paidUpPremiumsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums paid: {paid} of {payable}'**
+  String paidUpPremiumsPaid(int paid, int payable);
+
+  /// No description provided for @paidUpPremiumsPaidCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums paid: {paid}'**
+  String paidUpPremiumsPaidCount(int paid);
+
+  /// No description provided for @paidUpEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid-up sum assured ≈ {amount} plus bonus already earned (estimate — the company\'s statement decides)'**
+  String paidUpEstimate(String amount);
+
+  /// No description provided for @paidUpMayHaveNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, =0{Not even 1 full year} =1{Only 1 full year} other{Only {years} full years}} of premiums paid — many plans need 2–3 years before any paid-up value. Check with the company.'**
+  String paidUpMayHaveNoValue(int years);
+
+  /// No description provided for @paidUpRevivable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can usually be revived (back to full cover) until {date}'**
+  String paidUpRevivable(String date);
+
+  /// No description provided for @paidUpRevivalOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual revival period ended on {date}'**
+  String paidUpRevivalOver(String date);
+
+  /// No description provided for @bannerPaidUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums have stopped; the cover continues at a reduced sum assured.'**
+  String get bannerPaidUp;
+
+  /// No description provided for @moneyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get moneyTitle;
+
+  /// No description provided for @moneyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid so far'**
+  String get moneyPaid;
+
+  /// No description provided for @moneyToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to pay'**
+  String get moneyToPay;
+
+  /// No description provided for @moneyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about {amount}'**
+  String moneyAbout(String amount);
+
+  /// No description provided for @moneyPremiumsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {total} premiums'**
+  String moneyPremiumsOf(int paid, int total);
+
+  /// No description provided for @moneyPremiumsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 premium} other{{count} premiums}}'**
+  String moneyPremiumsCount(int count);
+
+  /// No description provided for @moneyAllPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'All paid ✓'**
+  String get moneyAllPaid;
+
+  /// No description provided for @moneyComingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Money coming back'**
+  String get moneyComingBack;
+
+  /// No description provided for @moneyMaturity.
+  ///
+  /// In en, this message translates to:
+  /// **'Maturity'**
+  String get moneyMaturity;
+
+  /// No description provided for @moneyMoneyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Money-back'**
+  String get moneyMoneyBack;
+
+  /// No description provided for @moneyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'next'**
+  String get moneyNext;
+
+  /// No description provided for @moneyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'received'**
+  String get moneyReceived;
+
+  /// No description provided for @moneyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total coming back'**
+  String get moneyTotal;
+
+  /// No description provided for @moneyTotalAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Total coming back (at least)'**
+  String get moneyTotalAtLeast;
+
+  /// No description provided for @moneyPensionFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {date}'**
+  String moneyPensionFrom(String date);
+
+  /// No description provided for @payoutsClientTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts coming'**
+  String get payoutsClientTitle;
+
+  /// No description provided for @payoutsFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family payouts coming'**
+  String get payoutsFamilyTitle;
+
+  /// No description provided for @payoutsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still to come'**
+  String payoutsTotal(String amount);
+
+  /// No description provided for @listPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Money-backs & maturities'**
+  String get listPayouts;
+
+  /// No description provided for @listPayoutsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts to clients in the next 30 days'**
+  String get listPayoutsHelp;
+
+  /// No description provided for @payoutsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 30 days'**
+  String get payoutsSoon;
+
+  /// No description provided for @payoutsThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Later in the next 12 months'**
+  String get payoutsThisYear;
+
+  /// No description provided for @payoutsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Money-backs and maturities coming to your clients. Call them before the money arrives.'**
+  String get payoutsHelp;
+
+  /// No description provided for @payoutsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No payouts in the next 12 months'**
+  String get payoutsEmptyTitle;
+
+  /// No description provided for @payoutsTellClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the client on WhatsApp'**
+  String get payoutsTellClient;
+
+  /// No description provided for @payoutMoneyBackEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste {name} ji, good news! Your {company} policy {number} has a money-back of {amount} due on {date}. Please keep your bank details updated with the company. Call me for any help.'**
+  String payoutMoneyBackEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @payoutMoneyBackHi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते {name} जी, खुशखबरी! आपकी {company} पॉलिसी {number} का {amount} का मनी-बैक {date} को मिलने वाला है। कृपया कंपनी के पास अपने बैंक विवरण अपडेट रखें। किसी भी मदद के लिए मुझे कॉल करें।'**
+  String payoutMoneyBackHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @payoutMaturityEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Namaste {name} ji, good news! Your {company} policy {number} matures on {date} — about {amount}. Please keep your bank details updated with the company. Let\'s also talk about where to invest it.'**
+  String payoutMaturityEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @payoutMaturityHi.
+  ///
+  /// In en, this message translates to:
+  /// **'नमस्ते {name} जी, खुशखबरी! आपकी {company} पॉलिसी {number} {date} को मैच्योर हो रही है — लगभग {amount}। कृपया कंपनी के पास अपने बैंक विवरण अपडेट रखें। इसे कहाँ निवेश करें, इस पर भी बात कर लेते हैं।'**
+  String payoutMaturityHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @scanUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update from document'**
+  String get scanUpdateTitle;
+
+  /// No description provided for @scanUpdateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the benefit illustration or policy schedule of this policy. The app shows what it would add or change — you tick what to keep.'**
+  String get scanUpdateIntro;
+
+  /// No description provided for @scanUpdateDocsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Got the benefit illustration or schedule? Scan it to add the money-backs, maturity and plan details to this policy.'**
+  String get scanUpdateDocsHelp;
+
+  /// No description provided for @scanUpdateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick what to save. Empty fields are ticked for you; changes to saved values are up to you.'**
+  String get scanUpdateHelp;
+
+  /// No description provided for @scanUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get scanUpdateNow;
+
+  /// No description provided for @scanUpdateDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get scanUpdateDocument;
+
+  /// No description provided for @scanUpdateNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'— (not saved yet)'**
+  String get scanUpdateNothingSaved;
+
+  /// No description provided for @scanUpdateGuaranteed.
+  ///
+  /// In en, this message translates to:
+  /// **'guaranteed'**
+  String get scanUpdateGuaranteed;
+
+  /// No description provided for @scanUpdateSumAssured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum assured'**
+  String get scanUpdateSumAssured;
+
+  /// No description provided for @scanUpdatePremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get scanUpdatePremium;
+
+  /// No description provided for @scanUpdatePpt.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium paying term'**
+  String get scanUpdatePpt;
+
+  /// No description provided for @scanUpdateApply.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Save 1 change} other{Save {count} changes}}'**
+  String scanUpdateApply(int count);
+
+  /// No description provided for @scanUpdateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy updated from the document'**
+  String get scanUpdateSaved;
+
+  /// No description provided for @scanUpdateNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get scanUpdateNothingTitle;
+
+  /// No description provided for @scanUpdateNothingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This document has nothing that isn\'t already saved on this policy.'**
+  String get scanUpdateNothingHelp;
+
+  /// No description provided for @scanNotePayoutsNoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Money-backs were listed by policy year, but the start date wasn\'t found — add them after filling in the start date.'**
+  String get scanNotePayoutsNoStart;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports (PDF)'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsMoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Any client, family or list as a PDF to share or print'**
+  String get reportsMoreSubtitle;
+
+  /// No description provided for @reportsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each report is made on this phone as a PDF. Share it on WhatsApp, save it, or print it from a PDF app.'**
+  String get reportsHelp;
+
+  /// No description provided for @reportsNameOnReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on reports'**
+  String get reportsNameOnReports;
+
+  /// No description provided for @reportsNameNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set — reports show \"BInOne\" and your phone number'**
+  String get reportsNameNotSet;
+
+  /// No description provided for @reportsNameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown at the top of every report page, with your phone number.'**
+  String get reportsNameHelp;
+
+  /// No description provided for @reportsYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get reportsYourName;
+
+  /// No description provided for @reportsFirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Firm / agency name (optional)'**
+  String get reportsFirm;
+
+  /// No description provided for @reportsNameSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get reportsNameSaved;
+
+  /// No description provided for @reportsForClient.
+  ///
+  /// In en, this message translates to:
+  /// **'For a client (to give them)'**
+  String get reportsForClient;
+
+  /// No description provided for @reportsOneClient.
+  ///
+  /// In en, this message translates to:
+  /// **'One client\'s policies'**
+  String get reportsOneClient;
+
+  /// No description provided for @reportsOneClientHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies, cover, premiums, money-backs and nominees'**
+  String get reportsOneClientHelp;
+
+  /// No description provided for @reportsFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole family'**
+  String get reportsFamily;
+
+  /// No description provided for @reportsFamilyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Every member\'s policies and the family\'s payouts'**
+  String get reportsFamilyHelp;
+
+  /// No description provided for @reportsNext12Months.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 12 months'**
+  String get reportsNext12Months;
+
+  /// No description provided for @reportsNext5Years.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 5 years'**
+  String get reportsNext5Years;
+
+  /// No description provided for @reportsAllComing.
+  ///
+  /// In en, this message translates to:
+  /// **'All still to come'**
+  String get reportsAllComing;
+
+  /// No description provided for @reportsLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists (for you)'**
+  String get reportsLists;
+
+  /// No description provided for @reportsPolicyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No policies} =1{1 policy} other{{count} policies}}'**
+  String reportsPolicyCount(int count);
+
+  /// No description provided for @reportsChoosePolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies by company, type or code'**
+  String get reportsChoosePolicies;
+
+  /// No description provided for @reportsChooseHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick what you want; nothing ticked means all.'**
+  String get reportsChooseHelp;
+
+  /// No description provided for @reportsCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get reportsCompany;
+
+  /// No description provided for @reportsCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold under code'**
+  String get reportsCode;
+
+  /// No description provided for @reportsMakePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No policies match} =1{Make PDF of 1 policy} other{Make PDF of {count} policies}}'**
+  String reportsMakePdf(int count);
+
+  /// No description provided for @reportsAllPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'All policies'**
+  String get reportsAllPolicies;
+
+  /// No description provided for @reportsClientPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Report (PDF)'**
+  String get reportsClientPdf;
+
+  /// No description provided for @reportsJustClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String reportsJustClient(String name);
+
+  /// No description provided for @reportsWholeFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole family ({count} people)'**
+  String reportsWholeFamily(int count);
+
+  /// No description provided for @reportMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making the PDF…'**
+  String get reportMaking;
+
+  /// No description provided for @reportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF couldn\'t be made. Please try again.'**
+  String get reportFailed;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get reportSend;
+
+  /// No description provided for @reportSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to phone'**
+  String get reportSave;
+
+  /// No description provided for @reportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved'**
+  String get reportSaved;
+
+  /// No description provided for @reportSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF couldn\'t be saved. Please try again.'**
+  String get reportSaveFailed;
+
+  /// No description provided for @reportGeneratedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with BInOne on'**
+  String get reportGeneratedOn;
+
+  /// No description provided for @reportPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String reportPageOf(int page, int total);
+
+  /// No description provided for @reportCustomerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared by your insurance advisor from the details on record. The insurance company\'s documents are final.'**
+  String get reportCustomerNote;
+
+  /// No description provided for @reportClientSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your insurance policies'**
+  String get reportClientSubtitle;
+
+  /// No description provided for @reportFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} family'**
+  String reportFamilyTitle(String name);
+
+  /// No description provided for @reportFamilySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people · insurance policies'**
+  String reportFamilySubtitle(int count);
+
+  /// No description provided for @reportPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies'**
+  String get reportPolicies;
+
+  /// No description provided for @reportClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get reportClients;
+
+  /// No description provided for @reportLifeCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Life cover'**
+  String get reportLifeCover;
+
+  /// No description provided for @reportHealthCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Health cover'**
+  String get reportHealthCover;
+
+  /// No description provided for @reportVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles insured'**
+  String get reportVehicles;
+
+  /// No description provided for @reportYearlyPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium per year'**
+  String get reportYearlyPremium;
+
+  /// No description provided for @reportPaidSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums paid so far (about)'**
+  String get reportPaidSoFar;
+
+  /// No description provided for @reportMoneyToCome.
+  ///
+  /// In en, this message translates to:
+  /// **'Money still to come'**
+  String get reportMoneyToCome;
+
+  /// No description provided for @reportPoliciesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies'**
+  String get reportPoliciesTitle;
+
+  /// No description provided for @reportPayoutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money-backs & maturity'**
+  String get reportPayoutsTitle;
+
+  /// No description provided for @reportNomineesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominees'**
+  String get reportNomineesTitle;
+
+  /// No description provided for @reportMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get reportMember;
+
+  /// No description provided for @reportClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get reportClient;
+
+  /// No description provided for @reportPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get reportPhone;
+
+  /// No description provided for @reportPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy'**
+  String get reportPolicy;
+
+  /// No description provided for @reportType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get reportType;
+
+  /// No description provided for @reportStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get reportStart;
+
+  /// No description provided for @reportPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get reportPremium;
+
+  /// No description provided for @reportCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get reportCover;
+
+  /// No description provided for @reportStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get reportStatus;
+
+  /// No description provided for @reportDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get reportDate;
+
+  /// No description provided for @reportWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get reportWhat;
+
+  /// No description provided for @reportAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get reportAmount;
+
+  /// No description provided for @reportNominee.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee'**
+  String get reportNominee;
+
+  /// No description provided for @reportRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get reportRelation;
+
+  /// No description provided for @reportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reportShare;
+
+  /// No description provided for @reportStillToCome.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to come'**
+  String get reportStillToCome;
+
+  /// No description provided for @reportNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'next due {date}'**
+  String reportNextDue(String date);
+
+  /// No description provided for @reportNoPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'No policies.'**
+  String get reportNoPolicies;
+
+  /// No description provided for @reportPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String reportPeriod(String from, String to);
+
+  /// No description provided for @reportPayoutsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get reportPayoutsCount;
+
+  /// No description provided for @reportTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get reportTotal;
+
+  /// No description provided for @reportByYear.
+  ///
+  /// In en, this message translates to:
+  /// **'By year'**
+  String get reportByYear;
+
+  /// No description provided for @reportYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get reportYear;
+
+  /// No description provided for @reportAsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'As on {date}'**
+  String reportAsOn(String date);
+
+  /// No description provided for @reportPremiumTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Premiums'**
+  String get reportPremiumTotal;
+
+  /// No description provided for @reportDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get reportDueDate;
+
+  /// No description provided for @reportNothingInList.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this list right now.'**
+  String get reportNothingInList;
+
+  /// No description provided for @reportPaidUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid-up policies'**
+  String get reportPaidUpTitle;
+
+  /// No description provided for @reportFup.
+  ///
+  /// In en, this message translates to:
+  /// **'FUP'**
+  String get reportFup;
+
+  /// No description provided for @reportPaidUpCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid-up cover'**
+  String get reportPaidUpCover;
+
+  /// No description provided for @reportRevivableUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Revive by'**
+  String get reportRevivableUntil;
+
+  /// No description provided for @loginGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get loginGoogle;
+
+  /// No description provided for @loginOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'or use your mobile number'**
+  String get loginOrPhone;
+
+  /// No description provided for @loginGoogleNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in isn\'t switched on for this app yet. Please try the mobile number, or ask for help.'**
+  String get loginGoogleNotSetUp;
+
+  /// No description provided for @accountGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in with Google'**
+  String get accountGoogle;
+
+  /// No description provided for @accountSignedInPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in with your mobile number'**
+  String get accountSignedInPhone;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne is locked'**
+  String get lockTitle;
+
+  /// No description provided for @lockHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint or your phone\'s screen lock to open it.'**
+  String get lockHelp;
+
+  /// No description provided for @lockUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// No description provided for @lockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock BInOne'**
+  String get lockReason;
+
+  /// No description provided for @lockConfirmReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get lockConfirmReason;
+
+  /// No description provided for @lockSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get lockSetting;
+
+  /// No description provided for @lockSettingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint or phone PIN when BInOne opens'**
+  String get lockSettingHelp;
+
+  /// No description provided for @lockNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a screen lock or fingerprint in your phone\'s settings first.'**
+  String get lockNotAvailable;
+
+  /// No description provided for @lockTurnedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is on'**
+  String get lockTurnedOn;
+
+  /// No description provided for @lockTurnedOff.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is off'**
+  String get lockTurnedOff;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {date}'**
+  String privacyUpdated(String date);
+
+  /// No description provided for @privacyWhoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who this is for'**
+  String get privacyWhoTitle;
+
+  /// No description provided for @privacyWho.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne helps insurance agents keep their clients\' policies in one place. You, the agent, decide what to record about your clients; BInOne stores it for you and shows it only to you.'**
+  String get privacyWho;
+
+  /// No description provided for @privacyWhatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is stored'**
+  String get privacyWhatTitle;
+
+  /// No description provided for @privacyWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in (Google account email or mobile number); the clients, families, policies, payments, claims and follow-ups you add; your name for reports. PAN and Aadhaar are optional, saved only with the client\'s consent, and shown masked. Health details you note are visible only to you.'**
+  String get privacyWhat;
+
+  /// No description provided for @privacyWhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it is kept'**
+  String get privacyWhereTitle;
+
+  /// No description provided for @privacyWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Firebase (Cloud Firestore, Mumbai region), protected in transit and at rest. Security rules let only your account read or change your records — no other agent can see them. App lock (fingerprint or phone PIN) protects the app on your phone.'**
+  String get privacyWhere;
+
+  /// No description provided for @privacyScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned documents'**
+  String get privacyScanTitle;
+
+  /// No description provided for @privacyScan.
+  ///
+  /// In en, this message translates to:
+  /// **'When you scan a policy document, it is sent securely to Anthropic\'s Claude AI to read the details, only after you confirm the client agrees. BInOne deletes the copy there right after reading and keeps none itself. Anthropic may keep request data for a limited time for safety checks under its own terms.'**
+  String get privacyScan;
+
+  /// No description provided for @privacyCrashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get privacyCrashTitle;
+
+  /// No description provided for @privacyCrash.
+  ///
+  /// In en, this message translates to:
+  /// **'If the app breaks, a crash report (the error and where in the app it happened) goes to Firebase Crashlytics so it can be fixed. It contains no client data.'**
+  String get privacyCrash;
+
+  /// No description provided for @privacyNeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What we never do'**
+  String get privacyNeverTitle;
+
+  /// No description provided for @privacyNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads. Your data is not sold or shared with insurance companies, other agents or anyone else. BInOne never asks for or stores your passwords for insurer portals.'**
+  String get privacyNever;
+
+  /// No description provided for @privacyConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your clients\' consent'**
+  String get privacyConsentTitle;
+
+  /// No description provided for @privacyConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a client only with their consent (the app records when). Under India\'s Digital Personal Data Protection Act 2023, they can ask you to correct or delete their details, and you can do so in the app.'**
+  String get privacyConsent;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRights.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a copy of everything: More → Export my data. Correct anything by editing it. Delete everything, including your account: More → Delete my account and data.'**
+  String get privacyRights;
+
+  /// No description provided for @privacyContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get privacyContactTitle;
+
+  /// No description provided for @privacyContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions or data requests: {email}'**
+  String privacyContact(String email);
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account and data'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes everything you saved, for good'**
+  String get deleteAccountHelp;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and every client, policy, payment, claim and follow-up you saved. It cannot be undone.\n\nTip: first save a copy with More → Export my data.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @deleteWord.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get deleteWord;
+
+  /// No description provided for @deleteTypeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String deleteTypeWord(String word);
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get deleteForever;
+
+  /// No description provided for @deleteSignInAgainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again first'**
+  String get deleteSignInAgainTitle;
+
+  /// No description provided for @deleteSignInAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'For your safety, deleting needs a fresh sign-in. Sign out, sign in again, and then delete within a few minutes.'**
+  String get deleteSignInAgain;
+
+  /// No description provided for @deleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete everything. Check the internet connection and try again.'**
+  String get deleteFailed;
+
+  /// No description provided for @privacyAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see your data'**
+  String get privacyAccessTitle;
+
+  /// No description provided for @privacyAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Other agents never can — the database\'s security rules stop them. The people who run BInOne can technically reach the database to keep it working, as with any app; they look at your records only when you ask for help, and their accounts are protected with 2-step verification.'**
+  String get privacyAccess;
+
+  /// No description provided for @scanProblemNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning isn\'t switched on for your account yet. Ask BInOne support to add you.'**
+  String get scanProblemNotAllowed;
+
+  /// No description provided for @privacyPurposeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it is used'**
+  String get privacyPurposeTitle;
+
+  /// No description provided for @privacyPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Only to run BInOne for you: show your clients and policies, work out dues and reminders, make your reports, and read documents you choose to scan. Never for advertising, profiling or selling.'**
+  String get privacyPurpose;
+
+  /// No description provided for @privacySharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service providers we use'**
+  String get privacySharingTitle;
+
+  /// No description provided for @privacySharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Google (Firebase): sign-in, the database (Mumbai, India) and crash reports. Cloudflare: runs the small server that passes scanned documents on; it stores nothing. Anthropic (USA): its Claude AI reads documents you scan. Each is bound by its own terms to protect the data. Some of this happens outside India, which India\'s data protection law allows unless the Government restricts a country.'**
+  String get privacySharing;
+
+  /// No description provided for @privacyRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long it is kept'**
+  String get privacyRetentionTitle;
+
+  /// No description provided for @privacyRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records stay as long as your account exists. When you delete your account, they are removed from the database at once; Google clears its own copies within its standard deletion time. Scanned documents are deleted right after reading (at most one hour). Crash reports are kept for up to 90 days.'**
+  String get privacyRetention;
+
+  /// No description provided for @privacySecurityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is protected'**
+  String get privacySecurityTitle;
+
+  /// No description provided for @privacySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything travels encrypted (HTTPS) and is stored encrypted by Google. Security rules let each agent reach only their own records. App lock adds your fingerprint or phone PIN. No system is perfectly secure; if a breach ever affected your data, we would tell you and the authorities as the law requires.'**
+  String get privacySecurity;
+
+  /// No description provided for @privacyChildrenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get privacyChildrenTitle;
+
+  /// No description provided for @privacyChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne is for insurance professionals aged 18 or over. Agents may record a client\'s children (for example as insured persons or nominees) only with a parent\'s or guardian\'s consent.'**
+  String get privacyChildren;
+
+  /// No description provided for @privacyGrievanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions and complaints'**
+  String get privacyGrievanceTitle;
+
+  /// No description provided for @privacyGrievance.
+  ///
+  /// In en, this message translates to:
+  /// **'To ask a question, correct something, or complain about how your data is handled, write to {email}. We reply as soon as possible and within the time the law sets. If you are not satisfied, you can approach the Data Protection Board of India.'**
+  String privacyGrievance(String email);
+
+  /// No description provided for @privacyGrievanceNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'To ask a question, correct something, or complain about how your data is handled, contact the person who gave you BInOne. If you are not satisfied, you can approach the Data Protection Board of India.'**
+  String get privacyGrievanceNoEmail;
+
+  /// No description provided for @privacyChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to this policy'**
+  String get privacyChangesTitle;
+
+  /// No description provided for @privacyChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'If this policy changes, the new version appears here with a new date. Big changes will also be shown when you open the app.'**
+  String get privacyChanges;
+
+  /// No description provided for @waitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get waitingTitle;
+
+  /// No description provided for @waitingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne is invite-only for now. Ask to join and you\'ll get in as soon as you\'re approved — this screen opens the app by itself.'**
+  String get waitingHelp;
+
+  /// No description provided for @waitingSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get waitingSentTitle;
+
+  /// No description provided for @waitingSentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get in as soon as you\'re approved. Keep this screen open or come back later.'**
+  String get waitingSentHelp;
+
+  /// No description provided for @waitingSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who}'**
+  String waitingSignedInAs(String who);
+
+  /// No description provided for @waitingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name (so they know who you are)'**
+  String get waitingName;
+
+  /// No description provided for @waitingRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get waitingRequest;
+
+  /// No description provided for @approveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve agents'**
+  String get approveTitle;
+
+  /// No description provided for @approveMoreSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who may use BInOne'**
+  String get approveMoreSubtitle;
+
+  /// No description provided for @approveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'BInOne is invite-only. Approve people who asked to join, or add someone by the Gmail address or mobile number they sign in with. Approved people can also scan documents.'**
+  String get approveHelp;
+
+  /// No description provided for @approveWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Waiting} other{Waiting · {count}}}'**
+  String approveWaiting(int count);
+
+  /// No description provided for @approveNobodyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is waiting.'**
+  String get approveNobodyWaiting;
+
+  /// No description provided for @approveApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approveApprove;
+
+  /// No description provided for @approveDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get approveDecline;
+
+  /// No description provided for @approveDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get approveDone;
+
+  /// No description provided for @approveDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get approveDeclined;
+
+  /// No description provided for @approveAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone'**
+  String get approveAddTitle;
+
+  /// No description provided for @approveAddLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gmail address or mobile number'**
+  String get approveAddLabel;
+
+  /// No description provided for @approveInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a Gmail address or a 10-digit mobile number'**
+  String get approveInvalid;
+
+  /// No description provided for @approveApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Approved} other{Approved · {count}}}'**
+  String approveApproved(int count);
+
+  /// No description provided for @approveRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove access?'**
+  String get approveRemoveTitle;
+
+  /// No description provided for @approveRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} won\'t be able to open BInOne any more. Their saved data stays, and comes back if you approve them again.'**
+  String approveRemoveMessage(String who);
+
+  /// No description provided for @approveRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Access removed'**
+  String get approveRemoved;
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,7 @@ import '../domain/policy.dart';
 import '../domain/policy_status.dart';
 import 'policy_labels.dart';
 import 'status_style.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// One policy in a list: the type's coloured icon, company and number, who
 /// it's for and the premium, and a coloured status badge. Tapping opens it.
@@ -82,7 +83,7 @@ class PolicyTile extends StatelessWidget {
           ],
         ),
       ),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(AppIcons.chevronRight),
       onTap: () => context.push(AppRoutes.policyDetails(policy.id!)),
     );
   }

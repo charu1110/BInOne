@@ -246,6 +246,7 @@ class Policy {
     this.valuesAsOn,
     this.insured,
     this.paidUpTo,
+    this.firstUnpaidPremium,
     this.nominees = const [],
     this.riders = const [],
     this.survivalBenefits = const [],
@@ -311,6 +312,11 @@ class Policy {
   /// The latest due date whose premium is paid. Later dues are worked out
   /// from here; null means none paid yet.
   final DateTime? paidUpTo;
+
+  /// First unpaid premium (FUP) as the insurer states it, typed when the
+  /// policy is marked paid-up. Optional: without it the app uses the due
+  /// date after [paidUpTo].
+  final DateTime? firstUnpaidPremium;
   final InsuredPerson? insured;
   final List<Nominee> nominees;
   final List<Rider> riders;
@@ -340,6 +346,16 @@ class Policy {
     HealthDetails? health,
     MotorDetails? motor,
     List<PolicyYear>? history,
+    String? planName,
+    String? planUin,
+    PremiumPayType? payType,
+    int? policyTermYears,
+    int? premiumPayingTermYears,
+    MaturityType? maturityType,
+    int? maturityGuaranteedPaise,
+    int? maturityAt4Paise,
+    int? maturityAt8Paise,
+    List<SurvivalBenefit>? survivalBenefits,
   }) => Policy(
     id: id ?? this.id,
     clientId: clientId ?? this.clientId,
@@ -352,18 +368,20 @@ class Policy {
     status: status,
     startDate: startDate ?? this.startDate,
     premiumPaise: premiumPaise ?? this.premiumPaise,
-    payType: payType,
+    payType: payType ?? this.payType,
     source: source,
     paymentMode: paymentMode,
-    premiumPayingTermYears: premiumPayingTermYears,
-    policyTermYears: policyTermYears,
-    planName: planName,
-    planUin: planUin,
+    premiumPayingTermYears:
+        premiumPayingTermYears ?? this.premiumPayingTermYears,
+    policyTermYears: policyTermYears ?? this.policyTermYears,
+    planName: planName ?? this.planName,
+    planUin: planUin ?? this.planUin,
     sumAssuredPaise: sumAssuredPaise ?? this.sumAssuredPaise,
-    maturityType: maturityType,
-    maturityGuaranteedPaise: maturityGuaranteedPaise,
-    maturityAt4Paise: maturityAt4Paise,
-    maturityAt8Paise: maturityAt8Paise,
+    maturityType: maturityType ?? this.maturityType,
+    maturityGuaranteedPaise:
+        maturityGuaranteedPaise ?? this.maturityGuaranteedPaise,
+    maturityAt4Paise: maturityAt4Paise ?? this.maturityAt4Paise,
+    maturityAt8Paise: maturityAt8Paise ?? this.maturityAt8Paise,
     pensionAmountPaise: pensionAmountPaise,
     pensionFrequency: pensionFrequency,
     pensionStartDate: pensionStartDate,
@@ -372,10 +390,11 @@ class Policy {
     surrenderValuePaise: surrenderValuePaise,
     valuesAsOn: valuesAsOn,
     paidUpTo: paidUpTo ?? this.paidUpTo,
+    firstUnpaidPremium: firstUnpaidPremium,
     insured: insured,
     nominees: nominees,
     riders: riders,
-    survivalBenefits: survivalBenefits,
+    survivalBenefits: survivalBenefits ?? this.survivalBenefits,
     health: health ?? this.health,
     motor: motor ?? this.motor,
     history: history ?? this.history,
@@ -415,6 +434,8 @@ class Policy {
     'surrenderValuePaise': ?surrenderValuePaise,
     if (valuesAsOn != null) 'valuesAsOn': toIsoDate(valuesAsOn!),
     if (paidUpTo != null) 'paidUpTo': toIsoDate(paidUpTo!),
+    if (firstUnpaidPremium != null)
+      'firstUnpaidPremium': toIsoDate(firstUnpaidPremium!),
     if (insured != null) 'insured': insured!.toMap(),
     if (nominees.isNotEmpty) 'nominees': [for (final n in nominees) n.toMap()],
     if (riders.isNotEmpty) 'riders': [for (final r in riders) r.toMap()],
@@ -486,6 +507,7 @@ class Policy {
       surrenderValuePaise: map['surrenderValuePaise'] as int?,
       valuesAsOn: date('valuesAsOn'),
       paidUpTo: date('paidUpTo'),
+      firstUnpaidPremium: date('firstUnpaidPremium'),
       insured: insured == null
           ? null
           : InsuredPerson.fromMap(Map<String, dynamic>.from(insured)),

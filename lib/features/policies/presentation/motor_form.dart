@@ -14,6 +14,7 @@ import '../domain/motor_details.dart';
 import '../domain/motor_rules.dart';
 import 'motor_labels.dart';
 import 'policy_item_dialogs.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// What's typed for one cover part.
 class MotorPartInput {
@@ -158,7 +159,7 @@ class MotorVehicleCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.motorVehicleTitle,
-      icon: data.vehicleType?.icon ?? Icons.directions_car,
+      icon: data.vehicleType?.icon ?? AppIcons.directionsCar,
       color: AppColors.motor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -304,7 +305,7 @@ class MotorPartsCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.motorPartsTitle,
-      icon: Icons.layers_outlined,
+      icon: AppIcons.layersOutlined,
       color: AppColors.info,
       child: FormField<void>(
         validator: (_) {
@@ -448,7 +449,7 @@ class _PartTile extends StatelessWidget {
                       children: [
                         for (final years in partYearChoices)
                           ActionChip(
-                            avatar: const Icon(Icons.bolt, size: 16),
+                            avatar: const Icon(AppIcons.bolt, size: 16),
                             label: Text(l10n.policyYears(years)),
                             onPressed: () {
                               input.expiry.text = formatDate(

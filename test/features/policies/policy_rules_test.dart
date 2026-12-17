@@ -311,4 +311,38 @@ void main() {
 
     expect(copy.toMap(), policy.toMap());
   });
+
+  group('limitedPayTermProblem', () {
+    test('paying for fewer years than the term is fine', () {
+      expect(
+        limitedPayTermProblem(payingYears: 12, policyTermYears: 16),
+        isNull,
+      );
+      expect(
+        limitedPayTermProblem(payingYears: 20, policyTermYears: 21),
+        isNull,
+      );
+    });
+
+    test('paying for every year of the term is regular pay', () {
+      expect(
+        limitedPayTermProblem(payingYears: 16, policyTermYears: 16),
+        PayTermProblem.sameAsTerm,
+      );
+    });
+
+    test('paying longer than the term is impossible', () {
+      expect(
+        limitedPayTermProblem(payingYears: 17, policyTermYears: 16),
+        PayTermProblem.longerThanTerm,
+      );
+    });
+
+    test('nothing to say while the term is unknown', () {
+      expect(
+        limitedPayTermProblem(payingYears: 10, policyTermYears: null),
+        isNull,
+      );
+    });
+  });
 }

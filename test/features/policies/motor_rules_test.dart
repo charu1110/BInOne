@@ -118,7 +118,7 @@ void main() {
       expect(nextUnpaidDue(policy), DateTime.utc(2026, 12, 11));
     });
 
-    test('no grace: lapsed the day after expiry', () {
+    test('no grace: expired the day after expiry', () {
       final policy = _motor(motor)
           .copyWith(paidUpTo: DateTime.utc(2025, 12, 11));
       expect(
@@ -127,7 +127,7 @@ void main() {
       );
       expect(
         policyState(policy, DateTime.utc(2026, 12, 11)).status,
-        LiveStatus.lapsed,
+        LiveStatus.expired,
       );
     });
   });

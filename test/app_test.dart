@@ -29,12 +29,12 @@ void main() {
     );
 
     expect(find.text('Start with your codes'), findsNothing);
-    expect(find.text('Clients'), findsWidgets);
-    expect(find.text('Due in 30 days'), findsOneWidget);
-    // The due premium is listed under "Coming up".
-    expect(find.text('Coming up'), findsOneWidget);
+    // Today's checklist is empty; the premium in 3 days is counted on the
+    // "Due in 30 days" list, which opens on its own page.
+    expect(find.textContaining('Nothing needs you today'), findsOneWidget);
+    await tapOn(tester, find.text('Due in 30 days'));
     expect(find.text('Asha Verma'), findsOneWidget);
-    expect(find.text('Life · 1'), findsOneWidget);
+    expect(find.textContaining('In 3 days'), findsOneWidget);
   });
 
   testWidgets('bottom navigation switches between tabs', (tester) async {
@@ -43,7 +43,7 @@ void main() {
     final tabs = {
       'Clients': 'No clients yet',
       'Policies': 'No policies yet',
-      'Dues': 'All clear! 🎉',
+      'Dues': 'Tap a list to see only those policies.',
       'More': 'My codes',
       'Home': 'Start with your codes',
     };

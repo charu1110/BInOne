@@ -58,8 +58,8 @@ void main() {
     await pumpApp(tester, auth: auth);
     await openTab(tester, 'More');
 
-    expect(find.text('Signed in as +91 98123 45678'), findsOneWidget);
-    await tapOn(tester, find.widgetWithText(OutlinedButton, 'Sign out'));
+    expect(find.text('+91 98123 45678'), findsOneWidget);
+    await tapOn(tester, find.widgetWithText(TextButton, 'Sign out'));
     await tapOn(
       tester,
       find.descendant(
@@ -70,5 +70,31 @@ void main() {
 
     expect(auth.session, isNull);
     expect(find.text('Send code'), findsOneWidget);
+  });
+
+  testWidgets('Continue with Google signs in', (tester) async {
+    final auth = FakeAuthRepository.signedOut();
+    await pumpApp(tester, auth: auth);
+
+    await tapOn(tester, find.text('Continue with Google'));
+
+    expect(auth.session!.email, 'agent@example.com');
+    expect(find.byType(NavigationBar), findsOneWidget);
+    // More shows the Google account instead of a phone number.
+    await openTab(tester, 'More');
+    expect(find.text('agent@example.com'), findsOneWidget);
+  });
+
+  testWidgets('closing the Google chooser stays on login quietly', (
+    tester,
+  ) async {
+    final auth = FakeAuthRepository.signedOut()..googleCancels = true;
+    await pumpApp(tester, auth: auth);
+
+    await tapOn(tester, find.text('Continue with Google'));
+
+    expect(auth.session, isNull);
+    expect(find.text('Send code'), findsOneWidget);
+    expect(find.textContaining('try'), findsNothing);
   });
 }

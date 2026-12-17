@@ -90,6 +90,7 @@ DemoData buildDemoData(DateTime today) {
     String? occupation,
     int? incomeRupees,
     String? spouseName,
+    DateTime? weddingAnniversary,
   }) => Client(
     id: 'demo-$id',
     name: name,
@@ -105,6 +106,7 @@ DemoData buildDemoData(DateTime today) {
     occupation: occupation,
     annualIncomePaise: incomeRupees == null ? null : incomeRupees * 100,
     spouseName: spouseName,
+    weddingAnniversary: weddingAnniversary,
     familyHeadId: familyHeadId == null ? null : 'demo-$familyHeadId',
     relation: relation,
   );
@@ -126,6 +128,8 @@ DemoData buildDemoData(DateTime today) {
       occupation: 'Business (textiles)',
       incomeRupees: 1800000,
       spouseName: 'Sunita Sharma',
+      // Married 24 years ago today, so Home shows the anniversary.
+      weddingAnniversary: addYears(today, -24),
     ),
     client(
       'sunita',

@@ -33,6 +33,7 @@ class Client {
     this.fatherName,
     this.motherName,
     this.spouseName,
+    this.weddingAnniversary,
     this.email,
     this.address,
     this.city,
@@ -71,6 +72,9 @@ class Client {
   final String? fatherName;
   final String? motherName;
   final String? spouseName;
+
+  /// The day they married, for a greeting on the anniversary. Optional.
+  final DateTime? weddingAnniversary;
   final String? email;
   final String? address;
   final String? city;
@@ -113,6 +117,7 @@ class Client {
       fatherName: fatherName,
       motherName: motherName,
       spouseName: spouseName,
+      weddingAnniversary: weddingAnniversary,
       email: email,
       address: address,
       city: city,
@@ -140,6 +145,8 @@ class Client {
       'fatherName': ?fatherName,
       'motherName': ?motherName,
       'spouseName': ?spouseName,
+      if (weddingAnniversary != null)
+        'weddingAnniversary': toIsoDate(weddingAnniversary!),
       'email': ?email,
       'address': ?address,
       'city': ?city,
@@ -158,6 +165,7 @@ class Client {
   factory Client.fromMap(String id, Map<String, dynamic> map) {
     final gender = map['gender'] as String?;
     final relation = map['relation'] as String?;
+    final wedding = map['weddingAnniversary'] as String?;
     return Client(
       id: id,
       name: map['name'] as String,
@@ -170,6 +178,7 @@ class Client {
       fatherName: map['fatherName'] as String?,
       motherName: map['motherName'] as String?,
       spouseName: map['spouseName'] as String?,
+      weddingAnniversary: wedding == null ? null : parseIsoDate(wedding),
       email: map['email'] as String?,
       address: map['address'] as String?,
       city: map['city'] as String?,

@@ -1,0 +1,29 @@
+# Cloudflare Worker that reads policy documents with Claude for BInOne.
+# Setup and deploy steps: scan-server/README.md
+name = "binone-scan"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+# No usage data sent to Cloudflare from this machine.
+send_metrics = false
+
+[vars]
+# Only sign-in tokens from this Firebase project are accepted.
+FIREBASE_PROJECT_ID = "binone-dev"
+# Scans one agent may run per day (India time) - a safety stop against loops.
+DAILY_SCAN_LIMIT = "100"
+# Scans per day for everyone together — a hard stop on the sponsor's bill.
+TOTAL_DAILY_SCAN_LIMIT = "300"
+# Claude Haiku 5.5: about 40x cheaper than Opus and made for reading fields
+# out of documents. Back to "claude-opus-5-5" if a document type reads badly.
+MODEL = "claude-haiku-5-5"
+# low | medium | high: more effort reads harder documents better but costs more.
+EFFORT = "medium"
+MAX_UPLOAD_MB = "30"
+
+# Holds only the daily scan counts. Create it once with
+#   npx wrangler kv namespace create SCAN_COUNTS
+# and paste the id it prints here.
+[[kv_namespaces]]
+binding = "SCAN_COUNTS"
+id = "ba7ee3f6efc84198892295f69baa2614"

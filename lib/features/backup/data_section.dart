@@ -3,15 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/utils/dates.dart';
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/section_card.dart';
+import '../../shared/widgets/settings_group.dart';
 import '../clients/data/clients_repository.dart';
 import '../codes/data/codes_repository.dart';
 import '../policies/data/policies_repository.dart';
 import 'excel_files.dart';
 import 'share_file.dart';
+import '../../core/theme/app_icons.dart';
 
 /// "Your data": export everything to Excel (the agent's own copy) and
 /// import an existing book.
@@ -63,31 +63,29 @@ class _DataSectionState extends ConsumerState<DataSection> {
       ..watch(claimsProvider)
       ..watch(codesProvider);
 
-    return SectionCard(
+    return SettingsGroup(
       title: l10n.dataTitle,
-      icon: Icons.storage_outlined,
-      color: AppColors.money,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.dataHelp),
-          const SizedBox(height: 12),
-          FilledButton.tonalIcon(
-            onPressed: () => context.push(AppRoutes.importBook),
-            icon: const Icon(Icons.upload_file_outlined),
-            label: Text(l10n.importTitle),
-          ),
-          const SizedBox(height: 8),
-          if (_exporting)
-            const LinearProgressIndicator()
-          else
-            OutlinedButton.icon(
-              onPressed: _export,
-              icon: const Icon(Icons.download_outlined),
-              label: Text(l10n.exportButton),
-            ),
-        ],
-      ),
+      children: [
+        ListTile(
+          leading: const Icon(AppIcons.uploadFileOutlined),
+          title: Text(l10n.importTitle),
+          subtitle: Text(l10n.quickAddImportHelp),
+          trailing: const Icon(AppIcons.chevronRight),
+          onTap: () => context.push(AppRoutes.importBook),
+        ),
+        ListTile(
+          leading: const Icon(AppIcons.downloadOutlined),
+          title: Text(l10n.exportButton),
+          subtitle: Text(l10n.exportHelp),
+          trailing: _exporting
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : null,
+          onTap: _exporting ? null : _export,
+        ),
+      ],
     );
   }
 }

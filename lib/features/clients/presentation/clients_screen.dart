@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/config/client_classes.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/formatters.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/error_state.dart';
@@ -21,6 +20,11 @@ import '../data/clients_repository.dart';
 import '../domain/client.dart';
 import '../domain/client_rules.dart';
 import '../domain/family_rules.dart';
+import '../../../shared/widgets/fade_in.dart';
+import '../../../core/theme/app_sizes.dart';
+import '../../../core/utils/dates.dart';
+import '../../policies/domain/policy_status.dart';
+import '../../../core/theme/app_icons.dart';
 
 class ClientsScreen extends ConsumerWidget {
   const ClientsScreen({super.key});
@@ -45,7 +49,7 @@ class ClientsScreen extends ConsumerWidget {
       );
     } else if (!hasClients) {
       body = EmptyState(
-        icon: Icons.people_outline,
+        icon: AppIcons.peopleOutline,
         title: l10n.clientsEmptyTitle,
         message: l10n.clientsEmptyMessage,
         actionLabel: l10n.clientsAdd,
@@ -60,14 +64,29 @@ class ClientsScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navClients)),
-      floatingActionButton: hasClients
-          ? FloatingActionButton.extended(
-              onPressed: () => context.push(AppRoutes.clientsAdd),
-              icon: const Icon(Icons.person_add_alt),
-              label: Text(l10n.clientsAdd),
-            )
-          : null,
+      appBar: AppBar(
+        // Square bottom: the blue strip with the search bar continues it.
+        shape: hasClients ? const RoundedRectangleBorder() : null,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.navClients),
+            if (hasClients)
+              Text(
+                l10n.clientsHeaderCounts(
+                  clients.requireValue.length,
+                  familyCount(clients.requireValue),
+                ),
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white70,
+                ),
+              ),
+          ],
+        ),
+      ),
+      // Adding is done with the app-wide + button.
       body: body,
     );
   }
@@ -129,20 +148,29 @@ class _ClientsListState extends State<_ClientsList> {
     for (final policy in widget.policies) {
       policyCounts.update(policy.clientId, (n) => n + 1, ifAbsent: () => 1);
     }
+    final dueFlags = clientDueFlags(widget.policies, todayInIndia());
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          decoration: const BoxDecoration(
+            color: AppColors.brand,
+            borderRadius: BorderRadius.vertical(
+              bottom: Radius.circular(AppSizes.barRadius),
+            ),
+          ),
           child: SearchBar(
             hintText: l10n.clientsSearch,
-            leading: const Icon(Icons.search),
+            leading: const Icon(AppIcons.search, color: AppColors.neutral),
+            constraints: const BoxConstraints(minHeight: 44),
             elevation: const WidgetStatePropertyAll(0),
+            backgroundColor: const WidgetStatePropertyAll(Colors.white),
             onChanged: (value) => setState(() => _query = value),
           ),
         ),
         _FilterRow(
-          icon: Icons.star_outline,
+          icon: AppIcons.starOutline,
           allLabel: l10n.clientsAllClasses,
           options: {for (final c in clientClasses) c.id: c.name},
           colors: {for (final c in clientClasses) c.id: c.color},
@@ -150,7 +178,7 @@ class _ClientsListState extends State<_ClientsList> {
           onSelected: (id) => setState(() => _clientClass = id),
         ),
         _FilterRow(
-          icon: Icons.badge_outlined,
+          icon: AppIcons.badgeOutlined,
           allLabel: l10n.clientsAllCodes,
           options: sources,
           colors: const {},
@@ -176,10 +204,16 @@ class _ClientsListState extends State<_ClientsList> {
                   // Leaves room so the last row isn't hidden behind the button.
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
                   itemCount: shown.length,
-                  itemBuilder: (context, index) => _ClientCard(
-                    client: shown[index],
-                    all: widget.clients,
-                    policyCount: policyCounts[shown[index].id] ?? 0,
+                  // Only the first rows are staggered; later ones (while
+                  // scrolling) fade in at once.
+                  itemBuilder: (context, index) => FadeIn(
+                    index: index < 8 ? index : 0,
+                    child: _ClientCard(
+                      client: shown[index],
+                      all: widget.clients,
+                      policyCount: policyCounts[shown[index].id] ?? 0,
+                      due: dueFlags[shown[index].id],
+                    ),
                   ),
                 ),
         ),
@@ -218,8 +252,12 @@ class _FilterRow extends StatelessWidget {
       label: Text(label),
       selected: isSelected,
       showCheckmark: false,
+      visualDensity: VisualDensity.compact,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       selectedColor: tone.color,
       labelStyle: TextStyle(
+        fontSize: 13,
         color: isSelected ? Colors.white : tone.onContainer,
         fontWeight: FontWeight.w600,
       ),
@@ -248,18 +286,20 @@ class _FilterRow extends StatelessWidget {
   }
 }
 
-/// One client: coloured initials, name, mobile, and badges for class,
-/// family and number of policies.
+/// One client in a compact row: initials, name, family and number of
+/// policies, and a badge when a premium is due or in grace.
 class _ClientCard extends StatelessWidget {
   const _ClientCard({
     required this.client,
     required this.all,
     required this.policyCount,
+    this.due,
   });
 
   final Client client;
   final List<Client> all;
   final int policyCount;
+  final ClientDue? due;
 
   @override
   Widget build(BuildContext context) {
@@ -268,17 +308,25 @@ class _ClientCard extends StatelessWidget {
     final family = familyOf(client, all);
     final clientClass = clientClassById(client.clientClass);
     final isHead = family != null && family.head.id == client.id;
+    final line = [
+      if (family != null)
+        isHead
+            ? l10n.clientsFamilyOfCount(family.everyone.length)
+            : l10n.clientFamilyOf(family.head.name),
+      l10n.clientsPolicyCount(policyCount),
+      if (clientClass != null) l10n.clientClassLabel(clientClass.name),
+    ].join(' · ');
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 8),
       child: InkWell(
         onTap: () => context.push(AppRoutes.clientDetails(client.id!)),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
           child: Row(
             children: [
-              NameAvatar(name: client.name),
-              const SizedBox(width: 14),
+              NameAvatar(name: client.name, radius: 20),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -287,48 +335,32 @@ class _ClientCard extends StatelessWidget {
                       client.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(
+                      style: theme.textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
-                      formatMobile(client.mobile),
-                      style: theme.textTheme.bodyMedium?.copyWith(
+                      line,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        if (clientClass != null)
-                          ToneBadge(
-                            label: clientClass.name,
-                            color: clientClass.color,
-                            icon: Icons.star,
-                          ),
-                        if (family != null)
-                          ToneBadge(
-                            label: isHead
-                                ? l10n.familyHead
-                                : l10n.clientFamilyOf(family.head.name),
-                            color: AppColors.family,
-                            icon: Icons.family_restroom,
-                          ),
-                        ToneBadge(
-                          label: l10n.clientsPolicyCount(policyCount),
-                          color: policyCount == 0
-                              ? AppColors.neutral
-                              : AppColors.life,
-                          icon: Icons.description_outlined,
-                        ),
-                      ],
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.neutral),
+              if (due != null) ...[
+                const SizedBox(width: 8),
+                ToneBadge(
+                  label: due == ClientDue.inGrace
+                      ? l10n.clientsBadgeGrace
+                      : l10n.clientsBadgeDue,
+                  color: due == ClientDue.inGrace
+                      ? AppColors.danger
+                      : AppColors.warning,
+                ),
+              ],
             ],
           ),
         ),

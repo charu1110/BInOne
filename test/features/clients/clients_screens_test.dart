@@ -38,9 +38,10 @@ void main() {
 
     // Now on the details screen, with the briefing at the top.
     expect(find.text('Call after 6 pm'), findsOneWidget);
-    expect(find.text('Class Super'), findsOneWidget);
-    expect(find.text('Ravi Test'), findsOneWidget);
-    expect(find.text('+91 98765 43210'), findsOneWidget);
+    // Phone and class share one line on the blue header.
+    expect(find.textContaining('Class Super'), findsOneWidget);
+    expect(find.text('Ravi Test'), findsWidgets);
+    expect(find.textContaining('+91 98765 43210'), findsOneWidget);
   });
 
   testWidgets('shows what is missing before saving', (tester) async {
@@ -115,6 +116,7 @@ void main() {
     );
     await openTab(tester, 'Clients');
     await tapOn(tester, find.text('Ravi Test'));
+    await tapOn(tester, find.text('Family'));
     await tapOn(tester, find.text('Add family member'));
     await tapOn(tester, find.text('Asha Test'));
     await tapOn(tester, find.text('Spouse (husband/wife)'));
@@ -141,6 +143,8 @@ void main() {
     );
     await openTab(tester, 'Clients');
     await tapOn(tester, find.text('Ravi Test'));
+    // PAN and Aadhaar are on the Details tab.
+    await tapOn(tester, find.text('Details'));
 
     expect(find.text('XXXXXX234F'), findsOneWidget);
     expect(find.text('XXXX-XXXX-0123'), findsOneWidget);

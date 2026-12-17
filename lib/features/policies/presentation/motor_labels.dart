@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/motor_details.dart';
+import '../../../core/theme/app_icons.dart';
 
 extension VehicleTypeLabel on VehicleType {
   String label(AppLocalizations l10n) => switch (this) {
@@ -14,11 +15,11 @@ extension VehicleTypeLabel on VehicleType {
   };
 
   IconData get icon => switch (this) {
-    VehicleType.car => Icons.directions_car,
-    VehicleType.twoWheeler => Icons.two_wheeler,
-    VehicleType.goodsVehicle => Icons.local_shipping,
-    VehicleType.passengerVehicle => Icons.airport_shuttle,
-    VehicleType.other => Icons.commute,
+    VehicleType.car => AppIcons.directionsCar,
+    VehicleType.twoWheeler => AppIcons.twoWheeler,
+    VehicleType.goodsVehicle => AppIcons.localShipping,
+    VehicleType.passengerVehicle => AppIcons.airportShuttle,
+    VehicleType.other => AppIcons.commute,
   };
 }
 
@@ -48,10 +49,10 @@ extension MotorPartStyle on MotorPart {
   };
 
   IconData get icon => switch (this) {
-    MotorPart.thirdParty => Icons.groups_2_outlined,
-    MotorPart.ownerDriverPa => Icons.personal_injury_outlined,
-    MotorPart.occupantLiability => Icons.airline_seat_recline_normal,
-    MotorPart.ownDamage => Icons.car_crash_outlined,
+    MotorPart.thirdParty => AppIcons.groups2Outlined,
+    MotorPart.ownerDriverPa => AppIcons.personalInjuryOutlined,
+    MotorPart.occupantLiability => AppIcons.airlineSeatReclineNormal,
+    MotorPart.ownDamage => AppIcons.carCrashOutlined,
   };
 
   Color get color => switch (this) {

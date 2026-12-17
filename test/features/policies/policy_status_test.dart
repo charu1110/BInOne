@@ -1,3 +1,4 @@
+import 'package:binone/features/policies/domain/motor_details.dart';
 import 'package:binone/features/policies/domain/policy.dart';
 import 'package:binone/features/policies/domain/policy_status.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -127,7 +128,7 @@ void main() {
         policyTermYears: null,
         paidUpTo: DateTime.utc(2025, 11, 5),
       );
-      expect(policyState(policy, today).status, LiveStatus.lapsed);
+      expect(policyState(policy, today).status, LiveStatus.expired);
     });
 
     test('maturity date reached: matured', () {
@@ -152,7 +153,7 @@ void main() {
     });
   });
 
-  test('collectDues sorts policies into Dues tab buckets', () {
+  test('collectDues sorts policies into the lists', () {
     Policy due(String id, DateTime nextDue, {DateTime? paidUpTo}) =>
         samplePolicy(
           id: id,
@@ -173,14 +174,63 @@ void main() {
     expect(
       {for (final item in items) item.policy.id: item.bucket},
       {
-        'today': DueBucket.today,
-        'week': DueBucket.thisWeek,
-        'month': DueBucket.thisMonth,
-        'grace': DueBucket.overdue,
+        'today': DueBucket.dueSoon,
+        'week': DueBucket.dueSoon,
+        'month': DueBucket.dueSoon,
+        'grace': DueBucket.inGrace,
         'lapsed': DueBucket.lapsed,
       },
     );
-    // Oldest first.
-    expect(items.first.policy.id, 'lapsed');
+    // Lists in order; due soon is soonest first.
+    expect(items.map((i) => i.policy.id), [
+      'grace',
+      'today',
+      'week',
+      'month',
+      'lapsed',
+    ]);
+  });
+
+  test('motor has no grace: it expires the day after its expiry', () {
+    final car = samplePolicy(
+      id: 'car',
+      type: PolicyType.motor,
+      startDate: DateTime.utc(2025, 11, 7),
+      paidUpTo: DateTime.utc(2025, 11, 7),
+      motor: MotorDetails(
+        parts: {
+          MotorPart.ownDamage: MotorPartCover(
+            expiry: DateTime.utc(2026, 11, 6),
+          ),
+        },
+      ),
+    );
+    expect(
+      policyState(car, DateTime.utc(2026, 11, 6)).status,
+      LiveStatus.inForce,
+    );
+    final after = policyState(car, DateTime.utc(2026, 11, 7));
+    expect(after.status, LiveStatus.expired);
+    expect(
+      collectDues([car], DateTime.utc(2026, 11, 7)).single.bucket,
+      DueBucket.expired,
+    );
+  });
+
+  test('a yearly health policy expires (not lapses) after its grace', () {
+    final health = samplePolicy(
+      id: 'h',
+      type: PolicyType.health,
+      startDate: DateTime.utc(2025, 9, 1),
+      paidUpTo: DateTime.utc(2025, 9, 1),
+    );
+    expect(
+      policyState(health, DateTime.utc(2026, 9, 20)).status,
+      LiveStatus.inGrace,
+    );
+    expect(
+      policyState(health, DateTime.utc(2026, 10, 2)).status,
+      LiveStatus.expired,
+    );
   });
 }

@@ -11,6 +11,7 @@ import '../data/clients_repository.dart';
 import '../domain/client.dart';
 import '../domain/family_rules.dart';
 import 'client_labels.dart';
+import '../../../core/theme/app_icons.dart';
 
 enum _MemberAction { changeRelation, makeHead, remove }
 
@@ -42,45 +43,14 @@ class FamilySection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final headId = headIdForNewMember(client);
     final head = all.firstWhere((c) => c.id == headId);
-    final free = clientsFreeToJoin(all, headId);
+    final options = familyJoinOptions(all, headId);
 
-    // null = add a new client; a Client = join that existing client.
+    // 'new' = add a new client; a JoinOption = bring in that client.
     final choice = await showModalBottomSheet<Object>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-          ),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.person_add_alt),
-                title: Text(l10n.familyAddNew),
-                onTap: () => Navigator.pop(context, 'new'),
-              ),
-              const Divider(),
-              ListTile(
-                title: Text(
-                  free.isEmpty
-                      ? l10n.familyNoneFree
-                      : l10n.familyChooseExisting,
-                ),
-                enabled: false,
-              ),
-              for (final other in free)
-                ListTile(
-                  leading: NameAvatar(name: other.name, radius: 18),
-                  title: Text(other.name),
-                  onTap: () => Navigator.pop(context, other),
-                ),
-            ],
-          ),
-        ),
-      ),
+      builder: (context) => _JoinPicker(options: options),
     );
     if (!context.mounted || choice == null) return;
 
@@ -88,7 +58,34 @@ class FamilySection extends ConsumerWidget {
       await context.push(AppRoutes.clientAddToFamily(headId));
       return;
     }
-    final member = choice as Client;
+    final option = choice as JoinOption;
+    final member = option.client;
+    if (option.kind == JoinKind.move) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.familyMoveTitle(member.name)),
+          content: Text(
+            l10n.familyMoveMessage(
+              member.name,
+              option.currentHead!.name,
+              head.name,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l10n.actionCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.familyMoveAction),
+            ),
+          ],
+        ),
+      );
+      if (!context.mounted || ok != true) return;
+    }
     final relation = await _askRelation(context, member, head);
     if (!context.mounted || relation == null) return;
     await _save(context, ref, [
@@ -124,7 +121,7 @@ class FamilySection extends ConsumerWidget {
 
     return SectionCard(
       title: l10n.familyTitle,
-      icon: Icons.family_restroom,
+      icon: AppIcons.familyRestroom,
       color: AppColors.family,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -183,7 +180,7 @@ class FamilySection extends ConsumerWidget {
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: () => _addMember(context, ref),
-            icon: const Icon(Icons.group_add_outlined),
+            icon: const Icon(AppIcons.groupAddOutlined),
             label: Text(l10n.familyAddMember),
           ),
         ],
@@ -217,4 +214,100 @@ Future<({FamilyRelation? value})?> _askRelation(
       ],
     ),
   );
+}
+
+/// "Add a new client", then every other client with a search box: free ones
+/// first, members of other families (to move), heads of other families
+/// greyed out. Returns 'new' or the picked [JoinOption].
+class _JoinPicker extends StatefulWidget {
+  const _JoinPicker({required this.options});
+
+  final List<JoinOption> options;
+
+  @override
+  State<_JoinPicker> createState() => _JoinPickerState();
+}
+
+class _JoinPickerState extends State<_JoinPicker> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final query = _query.trim().toLowerCase();
+    final shown = [
+      for (final option in widget.options)
+        if (query.isEmpty ||
+            option.client.name.toLowerCase().contains(query) ||
+            option.client.mobile.contains(query))
+          option,
+    ];
+
+    String? subtitle(JoinOption option) => switch (option.kind) {
+      JoinKind.free => null,
+      JoinKind.move => l10n.familyNowIn(option.currentHead!.name),
+      JoinKind.blocked => l10n.familyHeadElsewhere,
+    };
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(AppIcons.personAddAlt),
+                title: Text(l10n.familyAddNew),
+                onTap: () => Navigator.pop(context, 'new'),
+              ),
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: l10n.familyChooseExisting,
+                    prefixIcon: const Icon(AppIcons.search),
+                    isDense: true,
+                  ),
+                  onChanged: (value) => setState(() => _query = value),
+                ),
+              ),
+              Flexible(
+                child: shown.isEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(l10n.familyNoMatch),
+                      )
+                    : ListView(
+                        shrinkWrap: true,
+                        children: [
+                          for (final option in shown)
+                            ListTile(
+                              enabled: option.kind != JoinKind.blocked,
+                              leading: NameAvatar(
+                                name: option.client.name,
+                                radius: 18,
+                              ),
+                              title: Text(option.client.name),
+                              subtitle: switch (subtitle(option)) {
+                                null => null,
+                                final text => Text(text),
+                              },
+                              onTap: () => Navigator.pop(context, option),
+                            ),
+                        ],
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

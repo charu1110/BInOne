@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../core/theme/app_icons.dart';
 
 /// Shown when data couldn't be loaded, with a button to try again.
 class ErrorState extends StatelessWidget {
@@ -19,7 +20,7 @@ class ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.cloud_off, size: 64, color: theme.colorScheme.error),
+            Icon(AppIcons.cloudOff, size: 64, color: theme.colorScheme.error),
             const SizedBox(height: 16),
             Text(
               l10n.errorNoConnection,

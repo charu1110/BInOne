@@ -11,14 +11,13 @@ class NameAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = Tone.of(context, avatarColor(name));
     return CircleAvatar(
       radius: radius,
-      backgroundColor: tone.container,
+      backgroundColor: avatarColor(name),
       child: Text(
         initialsOf(name),
         style: TextStyle(
-          color: tone.onContainer,
+          color: Colors.white,
           fontWeight: FontWeight.w800,
           fontSize: radius * 0.75,
         ),

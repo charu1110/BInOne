@@ -19,9 +19,11 @@ import '../../policies/data/policies_repository.dart';
 import '../../policies/domain/policy_rules.dart';
 import '../data/clients_repository.dart';
 import '../domain/client.dart';
+import '../domain/client_prefill.dart';
 import '../domain/client_rules.dart';
 import '../domain/family_rules.dart';
 import 'client_labels.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Adds a client, edits the client with [clientId], or adds a new member
 /// to the family headed by [familyHeadId].
@@ -31,10 +33,14 @@ class ClientFormScreen extends ConsumerWidget {
     this.clientId,
     this.familyHeadId,
     this.returnNewId = false,
+    this.prefill,
   });
 
   final String? clientId;
   final String? familyHeadId;
+
+  /// Details to start a new client with, e.g. read from a scanned policy.
+  final ClientPrefill? prefill;
 
   /// Adding a client from inside another form (e.g. a policy's proposer):
   /// saving returns the new client's id to that form instead of opening
@@ -78,8 +84,10 @@ class ClientFormScreen extends ConsumerWidget {
       key: ValueKey(clientId),
       title: title,
       initial: initial,
-      familyHead: find(familyHeadId),
+      // Also when editing a member, so "Use the head's number" is offered.
+      familyHead: find(familyHeadId ?? initial?.familyHeadId),
       returnNewId: returnNewId,
+      prefill: clientId == null ? prefill : null,
     );
   }
 }
@@ -91,12 +99,14 @@ class _ClientForm extends ConsumerStatefulWidget {
     this.initial,
     this.familyHead,
     this.returnNewId = false,
+    this.prefill,
   });
 
   final String title;
   final Client? initial;
   final Client? familyHead;
   final bool returnNewId;
+  final ClientPrefill? prefill;
 
   @override
   ConsumerState<_ClientForm> createState() => _ClientFormState();
@@ -105,23 +115,42 @@ class _ClientForm extends ConsumerStatefulWidget {
 class _ClientFormState extends ConsumerState<_ClientForm> {
   final _formKey = GlobalKey<FormState>();
   late final Client? _initial = widget.initial;
+  late final ClientPrefill? _prefill = widget.prefill;
 
-  late final _name = TextEditingController(text: _initial?.name);
+  late final _name = TextEditingController(
+    text: _initial?.name ?? _prefill?.name,
+  );
   // Only the 10 digits are typed; "+91" is shown as a prefix.
   late final _mobile = TextEditingController(
-    text: _initial?.mobile.substring(3),
+    text: (_initial?.mobile ?? _prefill?.mobile)?.substring(3),
   );
   late final _dateOfBirth = TextEditingController(
-    text: _initial == null ? null : formatDate(_initial.dateOfBirth),
+    text: switch (_initial?.dateOfBirth ?? _prefill?.dateOfBirth) {
+      final date? => formatDate(date),
+      null => null,
+    },
   );
   late final _remarks = TextEditingController(text: _initial?.remarks);
   late final _fatherName = TextEditingController(text: _initial?.fatherName);
   late final _motherName = TextEditingController(text: _initial?.motherName);
   late final _spouseName = TextEditingController(text: _initial?.spouseName);
-  late final _email = TextEditingController(text: _initial?.email);
-  late final _address = TextEditingController(text: _initial?.address);
-  late final _city = TextEditingController(text: _initial?.city);
-  late final _pinCode = TextEditingController(text: _initial?.pinCode);
+  late final _wedding = TextEditingController(
+    text: _initial?.weddingAnniversary == null
+        ? null
+        : formatDate(_initial!.weddingAnniversary!),
+  );
+  late final _email = TextEditingController(
+    text: _initial?.email ?? _prefill?.email,
+  );
+  late final _address = TextEditingController(
+    text: _initial?.address ?? _prefill?.address,
+  );
+  late final _city = TextEditingController(
+    text: _initial?.city ?? _prefill?.city,
+  );
+  late final _pinCode = TextEditingController(
+    text: _initial?.pinCode ?? _prefill?.pinCode,
+  );
   late final _occupation = TextEditingController(text: _initial?.occupation);
   late final _income = TextEditingController(
     text: _initial?.annualIncomePaise == null
@@ -134,24 +163,31 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
   final _aadhaar = TextEditingController();
 
   FamilyRelation? _relation;
-  late Gender? _gender = _initial?.gender;
+  late Gender? _gender = _initial?.gender ?? _prefill?.gender;
   late String? _clientClass = _initial?.clientClass;
   bool _consent = false;
   late bool _showMore =
-      _initial != null &&
       [
-        _initial.fatherName,
-        _initial.motherName,
-        _initial.spouseName,
-        _initial.email,
-        _initial.address,
-        _initial.city,
-        _initial.pinCode,
-        _initial.occupation,
-        _initial.annualIncomePaise,
-        _initial.pan,
-        _initial.aadhaar,
-      ].any((value) => value != null);
+        _prefill?.email,
+        _prefill?.address,
+        _prefill?.city,
+        _prefill?.pinCode,
+      ].any((value) => value != null) ||
+      _initial != null &&
+          [
+            _initial.fatherName,
+            _initial.motherName,
+            _initial.spouseName,
+            _initial.weddingAnniversary,
+            _initial.email,
+            _initial.address,
+            _initial.city,
+            _initial.pinCode,
+            _initial.occupation,
+            _initial.annualIncomePaise,
+            _initial.pan,
+            _initial.aadhaar,
+          ].any((value) => value != null);
   late bool _editingPan = _initial?.pan == null;
   late bool _editingAadhaar = _initial?.aadhaar == null;
   bool _saving = false;
@@ -168,6 +204,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
       _fatherName,
       _motherName,
       _spouseName,
+      _wedding,
       _email,
       _address,
       _city,
@@ -199,6 +236,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
       fatherName: cleanOptional(_fatherName.text),
       motherName: cleanOptional(_motherName.text),
       spouseName: cleanOptional(_spouseName.text),
+      weddingAnniversary: parseIndianDate(_wedding.text),
       email: cleanOptional(_email.text),
       address: cleanOptional(_address.text),
       city: cleanOptional(_city.text),
@@ -332,6 +370,16 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
     };
   }
 
+  /// Optional; when typed it must be a real date, not in the future.
+  String? _validateWedding(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return null;
+    final date = parseIndianDate(text);
+    return date == null || date.isAfter(todayInIndia())
+        ? AppLocalizations.of(context).clientFormWeddingInvalid
+        : null;
+  }
+
   String? _validateDateOfBirth(String? value) {
     final l10n = AppLocalizations.of(context);
     if (value == null || value.isEmpty) return l10n.validationRequired;
@@ -356,7 +404,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
             IconButton(
               tooltip: l10n.clientFormDelete,
               onPressed: _saving ? null : _delete,
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(AppIcons.deleteOutline),
             ),
         ],
       ),
@@ -369,7 +417,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
             children: [
               SectionCard(
                 title: l10n.clientFormBasic,
-                icon: Icons.person_outline,
+                icon: AppIcons.personOutline,
                 color: AppColors.people,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -401,6 +449,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
                         FilteringTextInputFormatter.digitsOnly,
                         LengthLimitingTextInputFormatter(10),
                       ],
+                      onChanged: (_) => setState(() {}),
                       validator: (value) {
                         if (_required(value) != null) return _required(value);
                         return normalizeMobile(value!) == null
@@ -408,6 +457,24 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
                             : null;
                       },
                     ),
+                    // A child or a parent often shares the head's phone.
+                    if (head != null &&
+                        _mobile.text != head.mobile.substring(3))
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: ActionChip(
+                          avatar: const Icon(AppIcons.phoneOutlined, size: 18),
+                          label: Text(
+                            l10n.clientFormUseHeadMobile(
+                              head.name,
+                              formatMobile(head.mobile),
+                            ),
+                          ),
+                          onPressed: () => setState(
+                            () => _mobile.text = head.mobile.substring(3),
+                          ),
+                        ),
+                      ),
                     gap,
                     DateFormField(
                       controller: _dateOfBirth,
@@ -445,7 +512,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
               ),
               SectionCard(
                 title: l10n.clientFormRanking,
-                icon: Icons.star_outline,
+                icon: AppIcons.starOutline,
                 color: AppColors.gold,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -496,14 +563,14 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     onPressed: () => setState(() => _showMore = true),
-                    icon: const Icon(Icons.expand_more),
+                    icon: const Icon(AppIcons.expandMore),
                     label: Text(l10n.clientFormMoreDetails),
                   ),
                 )
               else ...[
                 SectionCard(
                   title: l10n.clientDetailsRelatives,
-                  icon: Icons.diversity_3_outlined,
+                  icon: AppIcons.diversity3Outlined,
                   color: AppColors.family,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -519,12 +586,22 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
                           textCapitalization: TextCapitalization.words,
                           maxLength: 100,
                         ),
+                      // For a greeting on Home on the day.
+                      DateFormField(
+                        controller: _wedding,
+                        labelText: l10n.clientFormWedding,
+                        hintText: l10n.clientFormDobHint,
+                        pickerTooltip: l10n.clientFormWeddingPick,
+                        firstDate: DateTime(today.year - maxClientAge),
+                        lastDate: DateTime(today.year, today.month, today.day),
+                        validator: _validateWedding,
+                      ),
                     ],
                   ),
                 ),
                 SectionCard(
                   title: l10n.clientDetailsContact,
-                  icon: Icons.home_outlined,
+                  icon: AppIcons.homeOutlined,
                   color: AppColors.info,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -587,7 +664,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
                 ),
                 SectionCard(
                   title: l10n.clientDetailsWork,
-                  icon: Icons.work_outline,
+                  icon: AppIcons.workOutline,
                   color: AppColors.money,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -616,7 +693,7 @@ class _ClientFormState extends ConsumerState<_ClientForm> {
                 ),
                 SectionCard(
                   title: l10n.clientDetailsIds,
-                  icon: Icons.badge_outlined,
+                  icon: AppIcons.badgeOutlined,
                   color: AppColors.neutral,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -47,49 +47,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t reach the server. Check your internet connection and try again.';
 
   @override
-  String get dashboardGreetingMorning => 'Good morning 👋';
+  String get dashboardGreetingMorning => 'Good morning';
 
   @override
-  String get dashboardGreetingAfternoon => 'Good afternoon 👋';
+  String get dashboardGreetingAfternoon => 'Good afternoon';
 
   @override
-  String get dashboardGreetingEvening => 'Good evening 👋';
+  String get dashboardGreetingEvening => 'Good evening';
 
   @override
-  String dashboardToCollect(String amount) {
-    return '$amount to collect in the next 30 days';
+  String homeNeedsYou(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things need you today',
+      one: '1 thing needs you today',
+      zero: 'Nothing needs you today',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get dashboardAllCollected => 'Nothing to collect in the next 30 days';
+  String get homeTileToday => 'Today';
 
   @override
-  String get dashboardTileClients => 'Clients';
+  String get homeTileInGrace => 'In grace';
 
   @override
-  String get dashboardTilePolicies => 'Policies';
-
-  @override
-  String get dashboardTileDue => 'Due in 30 days';
-
-  @override
-  String get dashboardTileLapsed => 'Lapsed';
-
-  @override
-  String get dashboardComingUp => 'Coming up';
-
-  @override
-  String get dashboardSeeAll => 'See all';
-
-  @override
-  String get dashboardNothingDue => 'No premiums due in the next 30 days 🎉';
-
-  @override
-  String get dashboardBook => 'Your policies';
-
-  @override
-  String get dashboardBookEmpty =>
-      'Add a policy to see your mix of Life, Health and Motor.';
+  String get backAgainToExit => 'Press back again to exit';
 
   @override
   String get dashboardFirstCodeTitle => 'Start with your codes';
@@ -177,6 +162,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String clientsFamilyOfCount(int count) {
+    return 'Family of $count';
+  }
+
+  @override
+  String clientsHeaderCounts(int clients, int families) {
+    String _temp0 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients clients',
+      one: '1 client',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      families,
+      locale: localeName,
+      other: '$families families',
+      one: '1 family',
+      zero: 'no families',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get clientsBadgeDue => 'Due';
+
+  @override
+  String get clientsBadgeGrace => 'Grace';
+
+  @override
   String get clientFormAddTitle => 'Add client';
 
   @override
@@ -196,6 +210,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientFormDobHint => 'DD-MM-YYYY';
+
+  @override
+  String clientFormUseHeadMobile(String name, String mobile) {
+    return 'Use $name\'s number ($mobile)';
+  }
 
   @override
   String get clientFormDobInvalid => 'Enter a real date of birth as DD-MM-YYYY';
@@ -366,6 +385,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyTitle => 'Family';
 
   @override
+  String get followUpShort => 'Follow-up';
+
+  @override
+  String get clientScan => 'Scan';
+
+  @override
+  String get clientScanNew => 'New policy from a document';
+
+  @override
+  String get clientScanNewHelp =>
+      'Photo or PDF — the form opens filled in for this client';
+
+  @override
+  String get clientScanUpdate => 'Or update one of their policies';
+
+  @override
   String get familyNone =>
       'Not part of a family yet. Add family members to see a household\'s policies together.';
 
@@ -382,11 +417,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyAddNew => 'Add a new client';
 
   @override
-  String get familyChooseExisting => 'Or choose an existing client';
+  String get familyChooseExisting => 'Or search your clients';
 
   @override
-  String get familyNoneFree =>
-      'All your other clients are already in a family.';
+  String get familyNoMatch => 'No client matches.';
+
+  @override
+  String familyNowIn(String name) {
+    return 'Now in $name\'s family — will be moved';
+  }
+
+  @override
+  String get familyHeadElsewhere =>
+      'Heads another family — move its members first';
+
+  @override
+  String familyMoveTitle(String name) {
+    return 'Move $name?';
+  }
+
+  @override
+  String familyMoveMessage(String name, String from, String to) {
+    return '$name is in $from\'s family now. Move them to $to\'s family?';
+  }
+
+  @override
+  String get familyMoveAction => 'Move';
 
   @override
   String get familyChangeRelation => 'Change relation';
@@ -650,6 +706,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get policyFormPptTooLong => 'Can\'t be longer than the policy term';
 
   @override
+  String get policyFormPptSameAsTerm =>
+      'Same as the policy term — that\'s Regular pay';
+
+  @override
+  String get policyFormPptHelp => 'Must be shorter than the policy term';
+
+  @override
+  String get policyFormSwitchToRegular => 'Switch to Regular pay';
+
+  @override
   String get policyFormMaturityType => 'Maturity amount';
 
   @override
@@ -714,22 +780,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get policyFormSectionStatus => 'Status & notes';
 
   @override
-  String get occasionsTitle => 'This week: birthdays & anniversaries';
+  String get accountSafeShort =>
+      'Saved online — sign in on any phone to get it back';
 
   @override
-  String occasionBirthday(String name, int age) {
-    return '$name turns $age';
+  String get exportHelp => 'Your own copy: clients, policies, payments, claims';
+
+  @override
+  String get moreBusiness => 'Business';
+
+  @override
+  String get tabDetails => 'Details';
+
+  @override
+  String get tabDocs => 'Docs';
+
+  @override
+  String get paymentsNoSchedule => 'Single premium — nothing more to pay.';
+
+  @override
+  String get documentsSoon =>
+      'Policy PDFs and photos will be kept here once document scanning is on.';
+
+  @override
+  String get policyDetailsNominee => 'Nominee';
+
+  @override
+  String get policyDetailsPlanTitle => 'Plan';
+
+  @override
+  String get factNextDue => 'Next due';
+
+  @override
+  String get factExpires => 'Expires';
+
+  @override
+  String tabPayments(int count) {
+    return 'Paid · $count';
   }
 
   @override
-  String occasionAnniversary(String name, int years) {
-    String _temp0 = intl.Intl.pluralLogic(
-      years,
-      locale: localeName,
-      other: '$years years',
-      one: '1 year',
-    );
-    return '$name\'s policy: $_temp0';
+  String tabClaims(int count) {
+    return 'Claims · $count';
+  }
+
+  @override
+  String policyNumberLine(String number) {
+    return 'No. $number';
+  }
+
+  @override
+  String get agendaToday => 'Today';
+
+  @override
+  String get agendaDueToday => 'Due today';
+
+  @override
+  String get quickAddTitle => 'Add';
+
+  @override
+  String get quickAddPolicy => 'Add policy';
+
+  @override
+  String get quickAddPolicyHelp => 'Pick the client, then fill in the policy';
+
+  @override
+  String get quickAddFollowUp => 'Follow-up';
+
+  @override
+  String get quickAddFollowUpHelp =>
+      'Remind me to call a client or a new person';
+
+  @override
+  String get quickAddImportHelp => 'Bring in your existing book from Excel';
+
+  @override
+  String get quickAddScan => 'Scan policy document';
+
+  @override
+  String get quickAddScanHelp =>
+      'Photo or PDF of the policy fills the form for you';
+
+  @override
+  String get quickAddWhoseClient => 'Whose policy? Search client';
+
+  @override
+  String get followUpNew => 'New follow-up';
+
+  @override
+  String agendaBirthday(int age) {
+    return 'Birthday · turns $age';
   }
 
   @override
@@ -746,34 +886,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String greetAnniversaryEn(
-    String name,
-    String company,
-    String number,
-    int years,
-  ) {
-    return 'Dear $name ji, your $company policy $number completes $years years with you today. Thank you for your trust — I\'m always here for any help.';
-  }
-
-  @override
-  String greetAnniversaryHi(
-    String name,
-    String company,
-    String number,
-    int years,
-  ) {
-    return 'प्रिय $name जी, आपकी $company पॉलिसी $number ने आज $years वर्ष पूरे किए। आपके भरोसे के लिए धन्यवाद — किसी भी मदद के लिए मैं हमेशा उपलब्ध हूँ।';
-  }
-
-  @override
   String get followUpsTitle => 'Follow-ups';
 
   @override
   String get followUpsNone =>
       'Nothing to follow up. When someone says \"call me next week\", add it here.';
-
-  @override
-  String get followUpAdd => 'Add';
 
   @override
   String get followUpAddForClient => 'Remind me to follow up';
@@ -934,15 +1051,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountTitle => 'Your account';
 
   @override
-  String accountSignedInAs(String number) {
-    return 'Signed in as $number';
-  }
-
-  @override
-  String get accountSafe =>
-      'Your data is saved online under this number. Sign in with it on a new phone to get everything back.';
-
-  @override
   String get accountSignOut => 'Sign out';
 
   @override
@@ -954,10 +1062,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataTitle => 'Your data';
-
-  @override
-  String get dataHelp =>
-      'Bring in clients and policies you already have, or download everything as an Excel file to keep your own copy.';
 
   @override
   String get exportButton => 'Export my data to Excel';
@@ -1739,6 +1843,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nomineeName => 'Nominee\'s name';
 
   @override
+  String get nomineeFromFamilyTitle => 'Is the nominee one of the family?';
+
+  @override
+  String get nomineeSomeoneElse => 'Someone else';
+
+  @override
+  String nomineeAge(int age) {
+    return '$age yrs';
+  }
+
+  @override
   String get personName => 'Name';
 
   @override
@@ -1860,25 +1975,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get policyDetailsPeople => 'People';
 
   @override
-  String get policyDetailsProposer => 'Proposer';
-
-  @override
   String get policyDetailsInsured => 'Insured';
 
   @override
   String get policyDetailsPremium => 'Premium';
 
   @override
-  String get policyDetailsPayment => 'Payment';
-
-  @override
   String get policyDetailsStart => 'Start date';
 
   @override
   String get policyDetailsTerm => 'Policy term';
-
-  @override
-  String get policyDetailsPpt => 'Pays premiums for';
 
   @override
   String get policyDetailsMaturityDate => 'Maturity date';
@@ -1897,9 +2003,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get policyDetailsPensionStart => 'Pension starts';
-
-  @override
-  String get policyDetailsKind => 'Plan kind';
 
   @override
   String get policyDetailsBenefits => 'Benefits';
@@ -1931,10 +2034,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusInGrace => 'In grace';
 
   @override
-  String get policyFormPaidUpTo => 'Premiums paid up to (optional)';
+  String get policyFormPaidUpTo =>
+      'Last premium paid — its due date (optional)';
 
   @override
-  String get policyFormPaidUpToHint => 'Empty = paid every premium so far';
+  String get policyFormPaidUpToHelp =>
+      'The due date of the most recent premium the client has paid. If they haven\'t paid the latest one, pick the one before. Leave empty if every premium so far is paid.';
+
+  @override
+  String policyFormNextDuePreview(String date) {
+    return 'Next due will be $date';
+  }
+
+  @override
+  String get policyFormNoMoreDues => 'All premiums are paid — nothing more due';
 
   @override
   String bannerNextDue(String date) {
@@ -2034,30 +2147,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String paymentRemoveMessage(String date) {
     return 'The premium due on $date will show as unpaid again.';
   }
-
-  @override
-  String get duesOverdue => 'Overdue · in grace';
-
-  @override
-  String get duesToday => 'Due today';
-
-  @override
-  String get duesThisWeek => 'This week';
-
-  @override
-  String get duesThisMonth => 'This month';
-
-  @override
-  String get duesLapsed => 'Lapsed · needs revival';
-
-  @override
-  String get duesToCollect => 'To collect in the next 30 days';
-
-  @override
-  String get duesAllClearTitle => 'All clear! 🎉';
-
-  @override
-  String get duesAllClearMessage => 'No premiums are due in the next 30 days.';
 
   @override
   String duesInDays(int days) {
@@ -2275,6 +2364,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codeFormHolderRelation => 'Relation (e.g. Wife, Son)';
 
   @override
+  String get codeFormShortName => 'Short name (optional)';
+
+  @override
+  String get codeFormShortNameHint =>
+      'e.g. LIC main, Wife\'s HDFC — shown first everywhere';
+
+  @override
   String get codeFormNote => 'Note (optional)';
 
   @override
@@ -2311,8 +2407,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codeNotFound => 'This code no longer exists.';
 
   @override
-  String codeShortLabel(String company, String number) {
-    return '$company · $number';
+  String codeLabelWithWhose(String whose, String company, String number) {
+    return '$whose · $company · $number';
+  }
+
+  @override
+  String codeDetails(String company, String type, String number) {
+    return '$company · $type · $number';
+  }
+
+  @override
+  String codeTitleNamed(String name, String title) {
+    return '$name — $title';
   }
 
   @override
@@ -2326,4 +2432,1262 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get companyPickerNoResults =>
       'No matching company. Type the full name to add it.';
+
+  @override
+  String get scanTitle => 'Scan policy document';
+
+  @override
+  String get scanIntro =>
+      'Take a photo of each page of the policy, or choose the PDF the company sent. The details are read for you and the policy form opens filled in. You check everything before saving.';
+
+  @override
+  String get scanDocumentTitle => 'Document';
+
+  @override
+  String get scanTakePhoto => 'Take photo';
+
+  @override
+  String get scanAddPage => 'Add page';
+
+  @override
+  String get scanFromGallery => 'From gallery';
+
+  @override
+  String get scanChoosePdf => 'Choose PDF';
+
+  @override
+  String get scanPdfChosen => 'PDF chosen';
+
+  @override
+  String scanPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scanOnlyPolicyDocs =>
+      'Scan only policy papers (schedule, illustration, renewal notice). Don\'t scan Aadhaar, PAN, bank or medical papers.';
+
+  @override
+  String get scanConsent =>
+      'The client agrees to this document being read by Claude, an AI service by Anthropic. BInOne deletes the copy there right after reading.';
+
+  @override
+  String get scanRead => 'Read document';
+
+  @override
+  String get scanReading =>
+      'Reading the document… this usually takes 20 to 60 seconds.';
+
+  @override
+  String get scanFoundTitle => 'What was read';
+
+  @override
+  String get scanFactCompany => 'Company';
+
+  @override
+  String get scanFactPlan => 'Plan';
+
+  @override
+  String get scanFactNumber => 'Policy no.';
+
+  @override
+  String get scanFactProposer => 'Proposer';
+
+  @override
+  String get scanReaderNotes => 'Please double-check:';
+
+  @override
+  String get scanWhoseTitle => 'Whose policy is this?';
+
+  @override
+  String scanAddAsClient(String name) {
+    return 'Add $name as a new client';
+  }
+
+  @override
+  String get scanOtherClient => 'Choose another client';
+
+  @override
+  String get scanAgain => 'Scan another document';
+
+  @override
+  String get scanNothingTitle => 'Nothing could be read';
+
+  @override
+  String get scanNothingHelp =>
+      'This doesn\'t look like an insurance document, or the pages weren\'t clear. Try the PDF from the company, or photos taken flat in good light.';
+
+  @override
+  String get scanProblemNotSetUp =>
+      'Scanning isn\'t switched on in this version of the app yet.';
+
+  @override
+  String get scanProblemSignIn =>
+      'Please sign out and sign in again, then try once more.';
+
+  @override
+  String get scanProblemTooLarge =>
+      'This file is too big (over 30 MB). Try photos of the main pages instead.';
+
+  @override
+  String get scanProblemDailyLimit =>
+      'Today\'s scan limit is used up. It starts again after midnight.';
+
+  @override
+  String get scanProblemNotReadable =>
+      'The document couldn\'t be read. Try a clearer photo in good light, or the PDF.';
+
+  @override
+  String get scanProblemNoConnection =>
+      'No internet connection, or the reply took too long. Please try again.';
+
+  @override
+  String get scanProblemFailed =>
+      'Something went wrong while reading. Please try again in a minute.';
+
+  @override
+  String scanBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filled from the scan: $count details read',
+      one: 'Filled from the scan: 1 detail read',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scanBannerCheck =>
+      'Check every field against the document before saving — the reader can make mistakes.';
+
+  @override
+  String scanBannerMissing(String fields) {
+    return 'Not found, please fill in: $fields';
+  }
+
+  @override
+  String get scanGapCompany => 'company';
+
+  @override
+  String get scanGapNumber => 'policy number';
+
+  @override
+  String get scanGapStart => 'start date';
+
+  @override
+  String get scanGapPremium => 'premium';
+
+  @override
+  String scanNoteInsuredSkipped(String name) {
+    return '$name\'s date of birth wasn\'t on the document, so they weren\'t added as the insured person.';
+  }
+
+  @override
+  String scanNoteMemberSkipped(String name) {
+    return '$name wasn\'t added as a member: no date of birth on the document.';
+  }
+
+  @override
+  String get scanNoteSharesSplit =>
+      'Nominee shares weren\'t printed, so they were split equally.';
+
+  @override
+  String get homeLists => 'Your lists';
+
+  @override
+  String get listsHelp => 'Tap a list to see only those policies.';
+
+  @override
+  String duesSummary(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count need attention',
+      one: '1 needs attention',
+    );
+    return '$_temp0 · $amount to collect';
+  }
+
+  @override
+  String get duesSummaryNone => 'Nothing due or in grace right now';
+
+  @override
+  String policiesHeaderCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count policies',
+      one: '1 policy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listInGrace => 'In grace';
+
+  @override
+  String get listInGraceHelp =>
+      'Due date passed — can still be paid without a break';
+
+  @override
+  String get listInGraceEmpty => 'Nobody is in grace';
+
+  @override
+  String get listDueSoon => 'Due in 30 days';
+
+  @override
+  String get listDueSoonHelp => 'Premiums and renewals coming up';
+
+  @override
+  String get listDueSoonEmpty => 'Nothing due in the next 30 days';
+
+  @override
+  String get listLapsed => 'Lapsed';
+
+  @override
+  String get listLapsedHelp =>
+      'Life policies not paid after grace — can usually be revived';
+
+  @override
+  String get listLapsedEmpty => 'No lapsed policies';
+
+  @override
+  String get listExpired => 'Expired';
+
+  @override
+  String get listExpiredHelp => 'Motor and health policies not renewed in time';
+
+  @override
+  String get listExpiredEmpty => 'No expired policies';
+
+  @override
+  String listExpiredOn(String date) {
+    return 'Expired on $date';
+  }
+
+  @override
+  String listNcbUntil(String date, int percent) {
+    return 'renew by $date to keep $percent% NCB';
+  }
+
+  @override
+  String get listFollowUpsHelp => 'People to call back';
+
+  @override
+  String followUpsOverdueCount(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String get followUpsOverdue => 'Overdue';
+
+  @override
+  String get followUpsLater => 'Coming up';
+
+  @override
+  String get followUpsEmptyTitle => 'No follow-ups';
+
+  @override
+  String get duesShareAll => 'Share all lists on WhatsApp';
+
+  @override
+  String get todayLapsesTonight => 'Lapses tonight if not paid';
+
+  @override
+  String get todayExpiresTonight => 'Expires tonight if not renewed';
+
+  @override
+  String get todayMaturity => 'Matures today';
+
+  @override
+  String get todaySurvivalBenefit => 'Money-back payout due today';
+
+  @override
+  String todayFamilyBirthday(int age, String holder) {
+    return 'Birthday · turns $age · $holder\'s family';
+  }
+
+  @override
+  String todayWedding(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years',
+      one: '1 year',
+    );
+    return 'Wedding anniversary · $_temp0';
+  }
+
+  @override
+  String get statusExpired => 'Expired';
+
+  @override
+  String bannerExpired(String date) {
+    return 'Not renewed in time (was due $date). Renew to restore cover.';
+  }
+
+  @override
+  String reminderExpiredEn(
+    String name,
+    String company,
+    String number,
+    String date,
+  ) {
+    return 'Namaste $name ji, your $company policy $number was not renewed and has expired ($date). Please renew it as soon as possible so you stay covered — I can help. Thank you.';
+  }
+
+  @override
+  String reminderExpiredHi(
+    String name,
+    String company,
+    String number,
+    String date,
+  ) {
+    return 'नमस्ते $name जी, आपकी $company पॉलिसी $number रिन्यू नहीं हुई और समाप्त हो गई है ($date)। कृपया जल्द से जल्द रिन्यू करवाएँ ताकि आपका कवर बना रहे — मैं मदद कर दूँगा। धन्यवाद।';
+  }
+
+  @override
+  String greetFamilyBirthdayEn(String holder, String name) {
+    return 'Dear $holder ji, wishing $name a very happy birthday! 🎂 May the year ahead bring good health and happiness to your family.';
+  }
+
+  @override
+  String greetFamilyBirthdayHi(String holder, String name) {
+    return 'प्रिय $holder जी, $name को जन्मदिन की हार्दिक शुभकामनाएँ! 🎂 आपके परिवार के लिए आने वाला साल स्वस्थ और खुशहाल हो।';
+  }
+
+  @override
+  String greetWeddingEn(String name) {
+    return 'Happy wedding anniversary, $name ji! 💐 Wishing you both many more years of love and happiness together.';
+  }
+
+  @override
+  String greetWeddingHi(String name) {
+    return 'शादी की सालगिरह की हार्दिक शुभकामनाएँ, $name जी! 💐 आप दोनों का साथ यूँ ही खुशियों से भरा रहे।';
+  }
+
+  @override
+  String morningPayouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count maturities or payouts',
+      one: '1 maturity or payout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weddingAnniversary => 'Wedding anniversary';
+
+  @override
+  String get clientFormWedding => 'Wedding anniversary (optional)';
+
+  @override
+  String get clientFormWeddingPick => 'Pick the wedding date';
+
+  @override
+  String get clientFormWeddingInvalid =>
+      'Enter a real date, not in the future (DD-MM-YYYY)';
+
+  @override
+  String clientDetailsMarried(String date, int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years',
+      one: '1 year',
+    );
+    return 'Married $date · $_temp0';
+  }
+
+  @override
+  String get statusAutoHelp =>
+      'Auto: the app works out In force, In grace, Lapsed or Expired from the payments you record. Paid-up, Surrendered and Claimed are decided by the company, so you set them here.';
+
+  @override
+  String get paidUpDialogTitle => 'Mark as paid-up';
+
+  @override
+  String get paidUpDialogHelp =>
+      'Premiums have stopped and the cover continues at a reduced sum assured. The company\'s statement shows these dates.';
+
+  @override
+  String get paidUpLastPaid => 'Last premium paid (its due date)';
+
+  @override
+  String get paidUpFup => 'First unpaid premium (FUP) — optional';
+
+  @override
+  String paidUpFupIfUnknown(String date) {
+    return 'If not known, leave empty: the app uses $date.';
+  }
+
+  @override
+  String get paidUpDateInvalid =>
+      'Enter a real date (DD-MM-YYYY), not in the future';
+
+  @override
+  String get paidUpFupBeforeLastPaid =>
+      'The FUP comes after the last paid premium';
+
+  @override
+  String get paidUpConfirm => 'Mark paid-up';
+
+  @override
+  String get paidUpChangeDates => 'Change dates';
+
+  @override
+  String paidUpFupLabel(String date) {
+    return 'First unpaid premium (FUP): $date';
+  }
+
+  @override
+  String paidUpPremiumsPaid(int paid, int payable) {
+    return 'Premiums paid: $paid of $payable';
+  }
+
+  @override
+  String paidUpPremiumsPaidCount(int paid) {
+    return 'Premiums paid: $paid';
+  }
+
+  @override
+  String paidUpEstimate(String amount) {
+    return 'Paid-up sum assured ≈ $amount plus bonus already earned (estimate — the company\'s statement decides)';
+  }
+
+  @override
+  String paidUpMayHaveNoValue(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Only $years full years',
+      one: 'Only 1 full year',
+      zero: 'Not even 1 full year',
+    );
+    return '$_temp0 of premiums paid — many plans need 2–3 years before any paid-up value. Check with the company.';
+  }
+
+  @override
+  String paidUpRevivable(String date) {
+    return 'Can usually be revived (back to full cover) until $date';
+  }
+
+  @override
+  String paidUpRevivalOver(String date) {
+    return 'The usual revival period ended on $date';
+  }
+
+  @override
+  String get bannerPaidUp =>
+      'Premiums have stopped; the cover continues at a reduced sum assured.';
+
+  @override
+  String get moneyTitle => 'Money';
+
+  @override
+  String get moneyPaid => 'Paid so far';
+
+  @override
+  String get moneyToPay => 'Still to pay';
+
+  @override
+  String moneyAbout(String amount) {
+    return 'about $amount';
+  }
+
+  @override
+  String moneyPremiumsOf(int paid, int total) {
+    return '$paid of $total premiums';
+  }
+
+  @override
+  String moneyPremiumsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count premiums',
+      one: '1 premium',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moneyAllPaid => 'All paid ✓';
+
+  @override
+  String get moneyComingBack => 'Money coming back';
+
+  @override
+  String get moneyMaturity => 'Maturity';
+
+  @override
+  String get moneyMoneyBack => 'Money-back';
+
+  @override
+  String get moneyNext => 'next';
+
+  @override
+  String get moneyReceived => 'received';
+
+  @override
+  String get moneyTotal => 'Total coming back';
+
+  @override
+  String get moneyTotalAtLeast => 'Total coming back (at least)';
+
+  @override
+  String moneyPensionFrom(String date) {
+    return 'from $date';
+  }
+
+  @override
+  String get payoutsClientTitle => 'Payouts coming';
+
+  @override
+  String get payoutsFamilyTitle => 'Family payouts coming';
+
+  @override
+  String payoutsTotal(String amount) {
+    return '$amount still to come';
+  }
+
+  @override
+  String get listPayouts => 'Money-backs & maturities';
+
+  @override
+  String get listPayoutsHelp => 'Payouts to clients in the next 30 days';
+
+  @override
+  String get payoutsSoon => 'Next 30 days';
+
+  @override
+  String get payoutsThisYear => 'Later in the next 12 months';
+
+  @override
+  String get payoutsHelp =>
+      'Money-backs and maturities coming to your clients. Call them before the money arrives.';
+
+  @override
+  String get payoutsEmptyTitle => 'No payouts in the next 12 months';
+
+  @override
+  String get payoutsTellClient => 'Tell the client on WhatsApp';
+
+  @override
+  String payoutMoneyBackEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'Namaste $name ji, good news! Your $company policy $number has a money-back of $amount due on $date. Please keep your bank details updated with the company. Call me for any help.';
+  }
+
+  @override
+  String payoutMoneyBackHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'नमस्ते $name जी, खुशखबरी! आपकी $company पॉलिसी $number का $amount का मनी-बैक $date को मिलने वाला है। कृपया कंपनी के पास अपने बैंक विवरण अपडेट रखें। किसी भी मदद के लिए मुझे कॉल करें।';
+  }
+
+  @override
+  String payoutMaturityEn(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'Namaste $name ji, good news! Your $company policy $number matures on $date — about $amount. Please keep your bank details updated with the company. Let\'s also talk about where to invest it.';
+  }
+
+  @override
+  String payoutMaturityHi(
+    String name,
+    String company,
+    String number,
+    String amount,
+    String date,
+  ) {
+    return 'नमस्ते $name जी, खुशखबरी! आपकी $company पॉलिसी $number $date को मैच्योर हो रही है — लगभग $amount। कृपया कंपनी के पास अपने बैंक विवरण अपडेट रखें। इसे कहाँ निवेश करें, इस पर भी बात कर लेते हैं।';
+  }
+
+  @override
+  String get scanUpdateTitle => 'Update from document';
+
+  @override
+  String get scanUpdateIntro =>
+      'Scan the benefit illustration or policy schedule of this policy. The app shows what it would add or change — you tick what to keep.';
+
+  @override
+  String get scanUpdateDocsHelp =>
+      'Got the benefit illustration or schedule? Scan it to add the money-backs, maturity and plan details to this policy.';
+
+  @override
+  String get scanUpdateHelp =>
+      'Tick what to save. Empty fields are ticked for you; changes to saved values are up to you.';
+
+  @override
+  String get scanUpdateNow => 'Now';
+
+  @override
+  String get scanUpdateDocument => 'Document';
+
+  @override
+  String get scanUpdateNothingSaved => '— (not saved yet)';
+
+  @override
+  String get scanUpdateGuaranteed => 'guaranteed';
+
+  @override
+  String get scanUpdateSumAssured => 'Sum assured';
+
+  @override
+  String get scanUpdatePremium => 'Premium';
+
+  @override
+  String get scanUpdatePpt => 'Premium paying term';
+
+  @override
+  String scanUpdateApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count changes',
+      one: 'Save 1 change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scanUpdateSaved => 'Policy updated from the document';
+
+  @override
+  String get scanUpdateNothingTitle => 'Nothing new';
+
+  @override
+  String get scanUpdateNothingHelp =>
+      'This document has nothing that isn\'t already saved on this policy.';
+
+  @override
+  String get scanNotePayoutsNoStart =>
+      'Money-backs were listed by policy year, but the start date wasn\'t found — add them after filling in the start date.';
+
+  @override
+  String get reportsTitle => 'Reports (PDF)';
+
+  @override
+  String get reportsMoreSubtitle =>
+      'Any client, family or list as a PDF to share or print';
+
+  @override
+  String get reportsHelp =>
+      'Each report is made on this phone as a PDF. Share it on WhatsApp, save it, or print it from a PDF app.';
+
+  @override
+  String get reportsNameOnReports => 'Name on reports';
+
+  @override
+  String get reportsNameNotSet =>
+      'Not set — reports show \"BInOne\" and your phone number';
+
+  @override
+  String get reportsNameHelp =>
+      'Shown at the top of every report page, with your phone number.';
+
+  @override
+  String get reportsYourName => 'Your name';
+
+  @override
+  String get reportsFirm => 'Firm / agency name (optional)';
+
+  @override
+  String get reportsNameSaved => 'Saved';
+
+  @override
+  String get reportsForClient => 'For a client (to give them)';
+
+  @override
+  String get reportsOneClient => 'One client\'s policies';
+
+  @override
+  String get reportsOneClientHelp =>
+      'Policies, cover, premiums, money-backs and nominees';
+
+  @override
+  String get reportsFamily => 'A whole family';
+
+  @override
+  String get reportsFamilyHelp =>
+      'Every member\'s policies and the family\'s payouts';
+
+  @override
+  String get reportsNext12Months => 'Next 12 months';
+
+  @override
+  String get reportsNext5Years => 'Next 5 years';
+
+  @override
+  String get reportsAllComing => 'All still to come';
+
+  @override
+  String get reportsLists => 'Lists (for you)';
+
+  @override
+  String reportsPolicyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count policies',
+      one: '1 policy',
+      zero: 'No policies',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsChoosePolicies => 'Policies by company, type or code';
+
+  @override
+  String get reportsChooseHelp =>
+      'Tick what you want; nothing ticked means all.';
+
+  @override
+  String get reportsCompany => 'Company';
+
+  @override
+  String get reportsCode => 'Sold under code';
+
+  @override
+  String reportsMakePdf(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Make PDF of $count policies',
+      one: 'Make PDF of 1 policy',
+      zero: 'No policies match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsAllPolicies => 'All policies';
+
+  @override
+  String get reportsClientPdf => 'Report (PDF)';
+
+  @override
+  String reportsJustClient(String name) {
+    return 'Only $name';
+  }
+
+  @override
+  String reportsWholeFamily(int count) {
+    return 'Whole family ($count people)';
+  }
+
+  @override
+  String get reportMaking => 'Making the PDF…';
+
+  @override
+  String get reportFailed => 'The PDF couldn\'t be made. Please try again.';
+
+  @override
+  String get reportSend => 'Send';
+
+  @override
+  String get reportSave => 'Save to phone';
+
+  @override
+  String get reportSaved => 'PDF saved';
+
+  @override
+  String get reportSaveFailed =>
+      'The PDF couldn\'t be saved. Please try again.';
+
+  @override
+  String get reportGeneratedOn => 'Made with BInOne on';
+
+  @override
+  String reportPageOf(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get reportCustomerNote =>
+      'Prepared by your insurance advisor from the details on record. The insurance company\'s documents are final.';
+
+  @override
+  String get reportClientSubtitle => 'Your insurance policies';
+
+  @override
+  String reportFamilyTitle(String name) {
+    return '$name family';
+  }
+
+  @override
+  String reportFamilySubtitle(int count) {
+    return '$count people · insurance policies';
+  }
+
+  @override
+  String get reportPolicies => 'Policies';
+
+  @override
+  String get reportClients => 'Clients';
+
+  @override
+  String get reportLifeCover => 'Life cover';
+
+  @override
+  String get reportHealthCover => 'Health cover';
+
+  @override
+  String get reportVehicles => 'Vehicles insured';
+
+  @override
+  String get reportYearlyPremium => 'Premium per year';
+
+  @override
+  String get reportPaidSoFar => 'Premiums paid so far (about)';
+
+  @override
+  String get reportMoneyToCome => 'Money still to come';
+
+  @override
+  String get reportPoliciesTitle => 'Policies';
+
+  @override
+  String get reportPayoutsTitle => 'Money-backs & maturity';
+
+  @override
+  String get reportNomineesTitle => 'Nominees';
+
+  @override
+  String get reportMember => 'Name';
+
+  @override
+  String get reportClient => 'Client';
+
+  @override
+  String get reportPhone => 'Phone';
+
+  @override
+  String get reportPolicy => 'Policy';
+
+  @override
+  String get reportType => 'Type';
+
+  @override
+  String get reportStart => 'Start';
+
+  @override
+  String get reportPremium => 'Premium';
+
+  @override
+  String get reportCover => 'Cover';
+
+  @override
+  String get reportStatus => 'Status';
+
+  @override
+  String get reportDate => 'Date';
+
+  @override
+  String get reportWhat => 'What';
+
+  @override
+  String get reportAmount => 'Amount';
+
+  @override
+  String get reportNominee => 'Nominee';
+
+  @override
+  String get reportRelation => 'Relation';
+
+  @override
+  String get reportShare => 'Share';
+
+  @override
+  String get reportStillToCome => 'Still to come';
+
+  @override
+  String reportNextDue(String date) {
+    return 'next due $date';
+  }
+
+  @override
+  String get reportNoPolicies => 'No policies.';
+
+  @override
+  String reportPeriod(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get reportPayoutsCount => 'Payouts';
+
+  @override
+  String get reportTotal => 'Total';
+
+  @override
+  String get reportByYear => 'By year';
+
+  @override
+  String get reportYear => 'Year';
+
+  @override
+  String reportAsOn(String date) {
+    return 'As on $date';
+  }
+
+  @override
+  String get reportPremiumTotal => 'Premiums';
+
+  @override
+  String get reportDueDate => 'Due date';
+
+  @override
+  String get reportNothingInList => 'Nothing in this list right now.';
+
+  @override
+  String get reportPaidUpTitle => 'Paid-up policies';
+
+  @override
+  String get reportFup => 'FUP';
+
+  @override
+  String get reportPaidUpCover => 'Paid-up cover';
+
+  @override
+  String get reportRevivableUntil => 'Revive by';
+
+  @override
+  String get loginGoogle => 'Continue with Google';
+
+  @override
+  String get loginOrPhone => 'or use your mobile number';
+
+  @override
+  String get loginGoogleNotSetUp =>
+      'Google sign-in isn\'t switched on for this app yet. Please try the mobile number, or ask for help.';
+
+  @override
+  String get accountGoogle => 'Signed in with Google';
+
+  @override
+  String get accountSignedInPhone => 'Signed in with your mobile number';
+
+  @override
+  String get lockTitle => 'BInOne is locked';
+
+  @override
+  String get lockHelp =>
+      'Use your fingerprint or your phone\'s screen lock to open it.';
+
+  @override
+  String get lockUnlock => 'Unlock';
+
+  @override
+  String get lockReason => 'Unlock BInOne';
+
+  @override
+  String get lockConfirmReason => 'Confirm it\'s you';
+
+  @override
+  String get lockSetting => 'App lock';
+
+  @override
+  String get lockSettingHelp => 'Fingerprint or phone PIN when BInOne opens';
+
+  @override
+  String get lockNotAvailable =>
+      'Set a screen lock or fingerprint in your phone\'s settings first.';
+
+  @override
+  String get lockTurnedOn => 'App lock is on';
+
+  @override
+  String get lockTurnedOff => 'App lock is off';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String privacyUpdated(String date) {
+    return 'Last updated $date';
+  }
+
+  @override
+  String get privacyWhoTitle => 'Who this is for';
+
+  @override
+  String get privacyWho =>
+      'BInOne helps insurance agents keep their clients\' policies in one place. You, the agent, decide what to record about your clients; BInOne stores it for you and shows it only to you.';
+
+  @override
+  String get privacyWhatTitle => 'What is stored';
+
+  @override
+  String get privacyWhat =>
+      'Your sign-in (Google account email or mobile number); the clients, families, policies, payments, claims and follow-ups you add; your name for reports. PAN and Aadhaar are optional, saved only with the client\'s consent, and shown masked. Health details you note are visible only to you.';
+
+  @override
+  String get privacyWhereTitle => 'Where it is kept';
+
+  @override
+  String get privacyWhere =>
+      'In Google Firebase (Cloud Firestore, Mumbai region), protected in transit and at rest. Security rules let only your account read or change your records — no other agent can see them. App lock (fingerprint or phone PIN) protects the app on your phone.';
+
+  @override
+  String get privacyScanTitle => 'Scanned documents';
+
+  @override
+  String get privacyScan =>
+      'When you scan a policy document, it is sent securely to Anthropic\'s Claude AI to read the details, only after you confirm the client agrees. BInOne deletes the copy there right after reading and keeps none itself. Anthropic may keep request data for a limited time for safety checks under its own terms.';
+
+  @override
+  String get privacyCrashTitle => 'Crash reports';
+
+  @override
+  String get privacyCrash =>
+      'If the app breaks, a crash report (the error and where in the app it happened) goes to Firebase Crashlytics so it can be fixed. It contains no client data.';
+
+  @override
+  String get privacyNeverTitle => 'What we never do';
+
+  @override
+  String get privacyNever =>
+      'No ads. Your data is not sold or shared with insurance companies, other agents or anyone else. BInOne never asks for or stores your passwords for insurer portals.';
+
+  @override
+  String get privacyConsentTitle => 'Your clients\' consent';
+
+  @override
+  String get privacyConsent =>
+      'Add a client only with their consent (the app records when). Under India\'s Digital Personal Data Protection Act 2023, they can ask you to correct or delete their details, and you can do so in the app.';
+
+  @override
+  String get privacyRightsTitle => 'Your rights';
+
+  @override
+  String get privacyRights =>
+      'Get a copy of everything: More → Export my data. Correct anything by editing it. Delete everything, including your account: More → Delete my account and data.';
+
+  @override
+  String get privacyContactTitle => 'Contact';
+
+  @override
+  String privacyContact(String email) {
+    return 'Questions or data requests: $email';
+  }
+
+  @override
+  String get deleteAccount => 'Delete my account and data';
+
+  @override
+  String get deleteAccountHelp => 'Removes everything you saved, for good';
+
+  @override
+  String get deleteAccountTitle => 'Delete everything?';
+
+  @override
+  String get deleteAccountMessage =>
+      'This permanently deletes your account and every client, policy, payment, claim and follow-up you saved. It cannot be undone.\n\nTip: first save a copy with More → Export my data.';
+
+  @override
+  String get deleteWord => 'DELETE';
+
+  @override
+  String deleteTypeWord(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get deleteForever => 'Delete forever';
+
+  @override
+  String get deleteSignInAgainTitle => 'Please sign in again first';
+
+  @override
+  String get deleteSignInAgain =>
+      'For your safety, deleting needs a fresh sign-in. Sign out, sign in again, and then delete within a few minutes.';
+
+  @override
+  String get deleteFailed =>
+      'Couldn\'t delete everything. Check the internet connection and try again.';
+
+  @override
+  String get privacyAccessTitle => 'Who can see your data';
+
+  @override
+  String get privacyAccess =>
+      'Other agents never can — the database\'s security rules stop them. The people who run BInOne can technically reach the database to keep it working, as with any app; they look at your records only when you ask for help, and their accounts are protected with 2-step verification.';
+
+  @override
+  String get scanProblemNotAllowed =>
+      'Scanning isn\'t switched on for your account yet. Ask BInOne support to add you.';
+
+  @override
+  String get privacyPurposeTitle => 'Why it is used';
+
+  @override
+  String get privacyPurpose =>
+      'Only to run BInOne for you: show your clients and policies, work out dues and reminders, make your reports, and read documents you choose to scan. Never for advertising, profiling or selling.';
+
+  @override
+  String get privacySharingTitle => 'Service providers we use';
+
+  @override
+  String get privacySharing =>
+      'Google (Firebase): sign-in, the database (Mumbai, India) and crash reports. Cloudflare: runs the small server that passes scanned documents on; it stores nothing. Anthropic (USA): its Claude AI reads documents you scan. Each is bound by its own terms to protect the data. Some of this happens outside India, which India\'s data protection law allows unless the Government restricts a country.';
+
+  @override
+  String get privacyRetentionTitle => 'How long it is kept';
+
+  @override
+  String get privacyRetention =>
+      'Your records stay as long as your account exists. When you delete your account, they are removed from the database at once; Google clears its own copies within its standard deletion time. Scanned documents are deleted right after reading (at most one hour). Crash reports are kept for up to 90 days.';
+
+  @override
+  String get privacySecurityTitle => 'How it is protected';
+
+  @override
+  String get privacySecurity =>
+      'Everything travels encrypted (HTTPS) and is stored encrypted by Google. Security rules let each agent reach only their own records. App lock adds your fingerprint or phone PIN. No system is perfectly secure; if a breach ever affected your data, we would tell you and the authorities as the law requires.';
+
+  @override
+  String get privacyChildrenTitle => 'Children';
+
+  @override
+  String get privacyChildren =>
+      'BInOne is for insurance professionals aged 18 or over. Agents may record a client\'s children (for example as insured persons or nominees) only with a parent\'s or guardian\'s consent.';
+
+  @override
+  String get privacyGrievanceTitle => 'Questions and complaints';
+
+  @override
+  String privacyGrievance(String email) {
+    return 'To ask a question, correct something, or complain about how your data is handled, write to $email. We reply as soon as possible and within the time the law sets. If you are not satisfied, you can approach the Data Protection Board of India.';
+  }
+
+  @override
+  String get privacyGrievanceNoEmail =>
+      'To ask a question, correct something, or complain about how your data is handled, contact the person who gave you BInOne. If you are not satisfied, you can approach the Data Protection Board of India.';
+
+  @override
+  String get privacyChangesTitle => 'Changes to this policy';
+
+  @override
+  String get privacyChanges =>
+      'If this policy changes, the new version appears here with a new date. Big changes will also be shown when you open the app.';
+
+  @override
+  String get waitingTitle => 'Almost there';
+
+  @override
+  String get waitingHelp =>
+      'BInOne is invite-only for now. Ask to join and you\'ll get in as soon as you\'re approved — this screen opens the app by itself.';
+
+  @override
+  String get waitingSentTitle => 'Request sent';
+
+  @override
+  String get waitingSentHelp =>
+      'You\'ll get in as soon as you\'re approved. Keep this screen open or come back later.';
+
+  @override
+  String waitingSignedInAs(String who) {
+    return 'Signed in as $who';
+  }
+
+  @override
+  String get waitingName => 'Your name (so they know who you are)';
+
+  @override
+  String get waitingRequest => 'Ask to join';
+
+  @override
+  String get approveTitle => 'Approve agents';
+
+  @override
+  String get approveMoreSubtitle => 'Who may use BInOne';
+
+  @override
+  String get approveHelp =>
+      'BInOne is invite-only. Approve people who asked to join, or add someone by the Gmail address or mobile number they sign in with. Approved people can also scan documents.';
+
+  @override
+  String approveWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Waiting · $count',
+      zero: 'Waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get approveNobodyWaiting => 'Nobody is waiting.';
+
+  @override
+  String get approveApprove => 'Approve';
+
+  @override
+  String get approveDecline => 'Decline';
+
+  @override
+  String get approveDone => 'Approved';
+
+  @override
+  String get approveDeclined => 'Declined';
+
+  @override
+  String get approveAddTitle => 'Add someone';
+
+  @override
+  String get approveAddLabel => 'Gmail address or mobile number';
+
+  @override
+  String get approveInvalid =>
+      'Enter a Gmail address or a 10-digit mobile number';
+
+  @override
+  String approveApproved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Approved · $count',
+      zero: 'Approved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get approveRemoveTitle => 'Remove access?';
+
+  @override
+  String approveRemoveMessage(String who) {
+    return '$who won\'t be able to open BInOne any more. Their saved data stays, and comes back if you approve them again.';
+  }
+
+  @override
+  String get approveRemoved => 'Access removed';
 }

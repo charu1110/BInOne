@@ -32,6 +32,7 @@ Client sampleClient(
   String? aadhaar,
   String? clientClass,
   String? remarks,
+  Gender? gender = Gender.male,
 }) {
   return Client(
     id: id,
@@ -39,7 +40,7 @@ Client sampleClient(
     mobile: mobile,
     dateOfBirth: DateTime.utc(1980, 8, 15),
     consentAt: DateTime.utc(2026, 11, 1),
-    gender: Gender.male,
+    gender: gender,
     clientClass: clientClass,
     remarks: remarks,
     familyHeadId: familyHeadId,

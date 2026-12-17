@@ -2,10 +2,33 @@
 
 > All your clients. All their policies. All companies. In one app.
 
-A mobile app (Android first) for Indian insurance agents and their customers. See
-[BInOne_Project_Brief.md](BInOne_Project_Brief.md) for the full requirements.
+Indian insurance agents sell for many companies — LIC, HDFC Life, HDFC Ergo, Niva Bupa — and track
+due dates in diaries, Excel and a separate portal for each insurer. **BInOne** is an Android app
+that keeps every client and policy in one place, shows **what needs doing today**, reminds clients
+on **WhatsApp**, and **reads a policy document with AI** so the agent doesn't have to type it.
+Built with and for a working agent in Ludhiana, who uses it on his own phone.
 
-**Stack:** Flutter (Dart) + Firebase (Auth, Firestore, Storage, Cloud Functions, Messaging).
+| | |
+|---|---|
+| **The problem** | [problem.md](problem.md) |
+| **The solution and main flow** | [solution.md](solution.md) |
+| **Owner feedback and what changed** | [feedback.md](feedback.md) |
+| **Testing** | [testing.md](testing.md) |
+| **Download the app (Android)** | See this repo's **Releases** (app-release.apk) |
+
+**Main features:** Today checklist and due lists · AI policy scanning · WhatsApp reminders in
+English / Hindi · life, health and motor details (grace, lapse, paid-up, revival, NCB) · families
+and nominees · PDF reports · Excel import / export · invite-only access, app lock, masked PAN/Aadhaar.
+
+**Stack:** Flutter (Dart) · Firebase Auth + Firestore with per-agent security rules · Cloudflare
+Worker + Claude Haiku 5.5 for document scanning.
+
+**Repo layout:** `lib/` app code · `test/` 315 app tests · `firestore-tests/` security-rule tests ·
+`scan-server/` AI scanning service · `docs/` design, privacy policy, advisor checklist.
+
+---
+
+*Everything below is for developers: how to set up, run and change the app.*
 
 ## 1. One-time machine setup (Windows)
 
@@ -125,7 +148,18 @@ lib/
   l10n/app_en.arb           All UI text (Hindi/Punjabi files will sit beside it)
 test/                       Mirrors lib/
 firestore.rules             Who may read/write what in the database (deployed with firebase deploy)
+scan-server/                Small Cloudflare Worker that reads policy documents with Claude (own README)
 ```
+
+### Security-rule tests
+`firestore.rules` is tested on Firebase's local emulator (no real data, no cost) — 17 tests: agents can't see each other's data, bad data is refused, invite-only works. Needs Java 21+ (Android Studio's own works):
+```powershell
+cd firestore-tests
+```
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'; npm install; npm test
+```
+Run them after every change to `firestore.rules`, before `firebase deploy`.
 
 ## 6. Where to change things
 
@@ -149,9 +183,25 @@ Most of the app's look, lists and rules live in **one file each**, so a change t
 | Motor rules: NCB slabs, 90-day NCB window, ₹15 lakh owner-PA exemption, number-plate formats, 1/3/5-year expiry choices | `lib/features/policies/domain/motor_rules.dart` | Tested in `test/features/policies/motor_rules_test.dart` |
 | Renewal rules (which policies renew, new expiries, NCB at renewal) | `lib/features/policies/domain/renewal_rules.dart` | Tested in `test/features/policies/renewal_rules_test.dart` |
 | Excel import template columns and how rows are read | `lib/features/backup/import_rules.dart` (`ImportColumn`) | Tested in `test/features/backup/import_rules_test.dart` |
+| App lock: how long in the background before it locks again (2 min) | `lib/core/config/app_lock_config.dart` | Uses the phone's own fingerprint / screen lock |
+| Privacy policy contact email and date | `lib/core/config/app_info.dart` | Text in `app_en.arb` (`privacy…`) and `docs/privacy-policy.md` |
+| App icon | `tool/make_icon.py` | Then `python tool/make_icon.py` |
+| Who may use BInOne (invite-only) | More → **Approve agents** (admins only). Admins: a document named by their Firebase UID in the `admins` collection, created by hand in the Firebase console | Rules: `isApproved()` in `firestore.rules` |
+| What "Delete my account" removes | `lib/features/more/account_deletion.dart` (`agentCollections`) | Add every new collection here |
 | Morning reminder time (9:00 IST) and days planned ahead | `lib/features/reminders/reminder_scheduler.dart`, `reminder_sync.dart` | Re-planned whenever the app's data changes |
 | Birthday / anniversary greeting texts, reminder texts | `lib/l10n/app_en.arb` (`greet…`, `morning…`) | English + Hindi |
+| Premiums paid / still to pay, money-backs and maturity (received / next / upcoming), Home's 30-day payouts window | `lib/features/policies/domain/money_rules.dart` | Tested in `test/features/policies/money_rules_test.dart` |
+| What a scanned document may change on an existing policy | `lib/features/scan/scan_update_rules.dart` | Tested in `test/features/scan/scan_update_test.dart` |
+| PDF reports: what each report contains / how the pages look | `lib/features/reports/report_builders.dart` / `report_pdf.dart` | Tested in `test/features/reports/reports_test.dart` |
+| Paid-up: minimum full years before a paid-up value (2), estimate formula | `lib/features/policies/domain/paid_up_rules.dart` | Tested in `test/features/policies/paid_up_test.dart` |
 | Revival window for lapsed life policies (5 years; ULIP 3) | `lib/features/policies/domain/revival_rules.dart` | Shown as "usually" — policy wording decides |
+| What Home's "Today" checklist shows (last day, due today, maturity, money-back, follow-ups, birthdays, weddings) and in what order | `lib/features/dashboard/today_checklist.dart` | Tested in `test/features/dashboard/today_checklist_test.dart` |
+| The lists (In grace, Due in 30 days, Lapsed, Expired): which policy goes where, and the 30 days | `lib/features/policies/domain/policy_status.dart` (`DueBucket`, `dueSoonDays`) | Each list opens on its own page (`lib/features/dues/dues_screen.dart`) |
+| Birthdays (clients + family members on policies) and wedding anniversaries | `lib/features/occasions/occasions.dart` | Greeting texts: `greet…` in `app_en.arb` |
+| Document scanning: server address, photo size, page limit, timeout | `lib/core/config/scan_config.dart` | Server setup: [scan-server/README.md](scan-server/README.md) |
+| Which fields a scan reads, and how they fill the policy form | `scan-server/src/schema.ts` + `lib/features/scan/scan_rules.dart` | Tested in `test/features/scan/scan_rules_test.dart` (also checks the two id lists match) |
+| Scan model, effort, daily limit per agent | `scan-server/wrangler.toml` → `[vars]` | Then `npx wrangler deploy` |
+| What the + button offers | `lib/features/shell/quick_add.dart` | Hidden on the More tab (`agent_shell.dart`) |
 | Status rules (in force → in grace → lapsed) | `lib/features/policies/domain/policy_status.dart` | Covered by `test/features/policies/policy_status_test.dart` |
 | Who may read/write what | `firestore.rules` | Then `firebase deploy --only firestore:rules` |
 
@@ -159,7 +209,7 @@ Most of the app's look, lists and rules live in **one file each**, so a change t
 
 **What each policy field is for, and which ones should be scanned or calculated instead of typed:** see [docs/advisor-checklist.md](docs/advisor-checklist.md).
 
-**Adding a new screen:** create it in `lib/features/<feature>/`, add its path to `AppRoutes` and a `GoRoute` in `lib/core/router/app_router.dart`, and build it from the shared pieces in `lib/shared/widgets/` (`SectionCard`, `ToneBadge`, `StatTile`, `NameAvatar`, `EmptyState`, `showSuccess`) so it matches the rest of the app.
+**Adding a new screen:** create it in `lib/features/<feature>/`, add its path to `AppRoutes` and a `GoRoute` in `lib/core/router/app_router.dart`, and build it from the shared pieces in `lib/shared/widgets/` (`SectionCard`, `SettingsGroup`, `ToneBadge`, `NameAvatar`, `EmptyState`, `showSuccess`) so it matches the rest of the app.
 
 **Adding a field to clients or policies:** add it to the model (`fromMap`/`toMap`) in `lib/features/<feature>/domain/`, to the form, to the details page, and to the allowed keys in `firestore.rules`. Old documents without it keep working if the field is optional.
 
@@ -175,3 +225,6 @@ Most of the app's look, lists and rules live in **one file each**, so a change t
 | `flutter_riverpod` | State management — shares data between screens (like React Context/Redux) |
 | `go_router` | URL-style navigation (like React Router) |
 | `intl` + `flutter_localizations` | Translations, ₹ and date formatting |
+| `http` | Sends a document to the scan server |
+| `image_picker` | Photos of policy pages (camera or gallery) |
+| `pdf` | Joins several page photos into one PDF so they are read together |

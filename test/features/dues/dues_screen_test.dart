@@ -48,14 +48,15 @@ Future<FakeData> _pump(WidgetTester tester, List<Policy> policies) {
 }
 
 void main() {
-  testWidgets('nothing due shows "All clear"', (tester) async {
+  testWidgets('an empty list says so', (tester) async {
     await _pump(tester, [_policyDue('later', -90)]);
     await openTab(tester, 'Dues');
+    await tapOn(tester, find.text('In grace'));
 
-    expect(find.text('All clear! 🎉'), findsOneWidget);
+    expect(find.text('Nobody is in grace'), findsOneWidget);
   });
 
-  testWidgets('dues are grouped by urgency with the total', (tester) async {
+  testWidgets('each list opens on its own page, nothing mixed', (tester) async {
     await _pump(tester, [
       _policyDue('grace', 10),
       _policyDue('week', -3, clientId: 'c2'),
@@ -63,19 +64,26 @@ void main() {
     ]);
     await openTab(tester, 'Dues');
 
-    // Lapsed premiums aren't counted as collectable: 2 × ₹25,000.
-    expect(find.text(formatRupees(5000000)), findsOneWidget);
-    expect(find.text('Overdue · in grace'), findsWidgets);
+    // One premium each in grace and coming up: ₹25,000 on each row.
+    expect(find.text(formatRupees(2500000)), findsNWidgets(2));
+
+    await tapOn(tester, find.text('In grace'));
     expect(find.textContaining('20 days of grace left'), findsOneWidget);
-    // Further down the list:
-    await scrollTo(tester, find.text('This week'));
-    await scrollTo(tester, find.text('Lapsed · needs revival'));
-    expect(find.text('Lapsed · needs revival'), findsOneWidget);
+    expect(find.text('LIC · Pgrace'), findsOneWidget);
+    expect(find.text('LIC · Pweek'), findsNothing);
+    expect(find.text('LIC · Plapsed'), findsNothing);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tapOn(tester, find.text('Lapsed'));
+    expect(find.text('LIC · Plapsed'), findsOneWidget);
+    expect(find.text('LIC · Pgrace'), findsNothing);
   });
 
   testWidgets('marking a due premium paid clears it', (tester) async {
     final app = await _pump(tester, [_policyDue('grace', 10)]);
     await openTab(tester, 'Dues');
+    await tapOn(tester, find.text('In grace'));
 
     await tapOn(tester, find.text('Mark paid'));
     expect(find.text('Premium paid'), findsOneWidget);
@@ -87,7 +95,7 @@ void main() {
     expect(payment.dueDate, _today.subtract(const Duration(days: 10)));
     expect(app.policies.byId('grace').paidUpTo, payment.dueDate);
     expect(find.textContaining('Premium recorded'), findsOneWidget);
-    expect(find.text('All clear! 🎉'), findsOneWidget);
+    expect(find.text('Nobody is in grace'), findsOneWidget);
   });
 
   testWidgets('the policy page shows the status and can undo a payment', (
@@ -102,6 +110,10 @@ void main() {
     await tapOn(tester, _dialogMarkPaid);
     expect(find.text('In force'), findsWidgets);
 
+    // Payments have their own tab, on the blue header at the top.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    await tapOn(tester, find.textContaining('Paid ·'));
     await tapOn(tester, find.byTooltip('Remove this payment'));
     await tapOn(tester, find.text('Remove'));
     expect(app.policies.payments, isEmpty);
@@ -115,6 +127,7 @@ void main() {
   testWidgets('Remind asks English or Hindi', (tester) async {
     await _pump(tester, [_policyDue('grace', 10)]);
     await openTab(tester, 'Dues');
+    await tapOn(tester, find.text('In grace'));
 
     await tapOn(tester, find.text('Remind'));
     expect(find.text('English'), findsOneWidget);

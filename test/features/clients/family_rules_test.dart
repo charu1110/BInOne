@@ -36,9 +36,30 @@ void main() {
     expect(familyOf(loner, all), isNull);
   });
 
-  test('only clients outside any family can join', () {
-    expect([for (final c in clientsFreeToJoin(all, 'h')) c.id], ['l']);
-    expect(clientsFreeToJoin(all, 'l'), isEmpty);
+  test('anyone can be offered: free first, then movable, heads blocked', () {
+    final other = sampleClient('o', 'Zara Other');
+    final otherKid = sampleClient(
+      'k',
+      'Ben Other',
+      familyHeadId: 'o',
+      relation: FamilyRelation.son,
+    );
+    final everyone = [...all, other, otherKid];
+
+    // For Ravi's family: Mohan is free, Ben can be moved, Zara heads
+    // another family; Ravi's own wife and son aren't offered again.
+    final options = familyJoinOptions(everyone, 'h');
+    expect(
+      [for (final o in options) (o.client.id, o.kind)],
+      [('l', JoinKind.free), ('k', JoinKind.move), ('o', JoinKind.blocked)],
+    );
+    expect(options[1].currentHead!.id, 'o');
+
+    // For Mohan (no family yet): Ravi's members can move, Ravi can't.
+    expect(
+      [for (final o in familyJoinOptions(all, 'l')) (o.client.id, o.kind)],
+      [('w', JoinKind.move), ('s', JoinKind.move), ('h', JoinKind.blocked)],
+    );
   });
 
   test('new members join the head, even when added from a member', () {
@@ -72,5 +93,74 @@ void main() {
     expect(canDeleteClient(head, all), isFalse);
     expect(canDeleteClient(wife, all), isTrue);
     expect(canDeleteClient(loner, all), isTrue);
+  });
+
+  group('nominee from the family', () {
+    final asha = sampleClient(
+      'w',
+      'Asha Test',
+      familyHeadId: 'h',
+      relation: FamilyRelation.spouse,
+      gender: Gender.female,
+    );
+    final karan = sampleClient(
+      's',
+      'Karan Test',
+      familyHeadId: 'h',
+      relation: FamilyRelation.son,
+    );
+    final priya = sampleClient(
+      'd',
+      'Priya Test',
+      familyHeadId: 'h',
+      relation: FamilyRelation.daughter,
+      gender: Gender.female,
+    );
+    final bahu = sampleClient(
+      'b',
+      'Neha Test',
+      familyHeadId: 'h',
+      relation: FamilyRelation.daughterInLaw,
+      gender: Gender.female,
+    );
+    final family = [head, asha, karan, priya, bahu, loner];
+
+    test('choices are the rest of the family, head first', () {
+      expect(
+        [for (final c in familyNomineeChoices(karan, family)) c.id],
+        ['h', 'w', 'b', 'd'],
+      );
+      expect(familyNomineeChoices(loner, family), isEmpty);
+    });
+
+    test('the head is insured: relations to the head are used as they are', () {
+      expect(relationToInsured(asha, insured: head), FamilyRelation.spouse);
+      expect(relationToInsured(priya, insured: head), FamilyRelation.daughter);
+    });
+
+    test('the head as nominee of a member', () {
+      expect(relationToInsured(head, insured: asha), FamilyRelation.spouse);
+      expect(relationToInsured(head, insured: karan), FamilyRelation.father);
+    });
+
+    test('two members of one household', () {
+      expect(relationToInsured(karan, insured: asha), FamilyRelation.son);
+      expect(relationToInsured(asha, insured: karan), FamilyRelation.mother);
+      expect(relationToInsured(priya, insured: karan), FamilyRelation.sister);
+    });
+
+    test('unclear cases are left for the agent', () {
+      // Whose wife is the daughter-in-law? Can't tell.
+      expect(relationToInsured(bahu, insured: karan), isNull);
+      // No gender recorded: father or mother? Can't tell.
+      final unknown = sampleClient('h2', 'Sam Test', gender: null);
+      final child = sampleClient(
+        'c2',
+        'Kid Test',
+        familyHeadId: 'h2',
+        relation: FamilyRelation.son,
+      );
+      expect(relationToInsured(unknown, insured: child), isNull);
+    });
   });
 }

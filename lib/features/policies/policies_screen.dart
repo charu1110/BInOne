@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/blue_header.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/error_state.dart';
 import '../clients/data/clients_repository.dart';
@@ -14,6 +15,8 @@ import 'domain/policy_rules.dart';
 import 'presentation/policy_labels.dart';
 import 'presentation/policy_tile.dart';
 import 'presentation/status_style.dart';
+import '../../shared/widgets/fade_in.dart';
+import '../../core/theme/app_icons.dart';
 
 /// Every policy of the agent, across all companies, with search and a type
 /// filter. Policies are added from a client's page.
@@ -33,6 +36,8 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
     final l10n = AppLocalizations.of(context);
     final policies = ref.watch(policiesProvider);
     final clients = ref.watch(clientsProvider);
+    final hasPolicies =
+        !clients.isLoading && (policies.value?.isNotEmpty ?? false);
 
     Widget body;
     if (policies.isLoading || clients.isLoading) {
@@ -45,7 +50,7 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
       );
     } else if (policies.requireValue.isEmpty) {
       body = EmptyState(
-        icon: Icons.description_outlined,
+        icon: AppIcons.descriptionOutlined,
         title: l10n.policiesEmptyTitle,
         message: l10n.policiesEmptyMessage,
         actionLabel: l10n.policiesGoToClients,
@@ -63,14 +68,17 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
       );
       body = Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: SearchBar(
-              hintText: l10n.policiesSearch,
-              leading: const Icon(Icons.search),
-              elevation: const WidgetStatePropertyAll(0),
-              onChanged: (value) => setState(() => _query = value),
-            ),
+          BlueHeader(
+            children: [
+              SearchBar(
+                hintText: l10n.policiesSearch,
+                leading: const Icon(AppIcons.search, color: AppColors.neutral),
+                constraints: const BoxConstraints(minHeight: 44),
+                elevation: const WidgetStatePropertyAll(0),
+                backgroundColor: const WidgetStatePropertyAll(Colors.white),
+                onChanged: (value) => setState(() => _query = value),
+              ),
+            ],
           ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -114,14 +122,17 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
             child: shown.isEmpty
                 ? Center(child: Text(l10n.policiesNoMatch))
                 : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
                     itemCount: shown.length,
-                    itemBuilder: (context, index) => Card(
-                      margin: const EdgeInsets.only(bottom: 10),
-                      clipBehavior: Clip.antiAlias,
-                      child: PolicyTile(
-                        policy: shown[index],
-                        clientName: names[shown[index].clientId],
+                    itemBuilder: (context, index) => FadeIn(
+                      index: index < 8 ? index : 0,
+                      child: Card(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        clipBehavior: Clip.antiAlias,
+                        child: PolicyTile(
+                          policy: shown[index],
+                          clientName: names[shown[index].clientId],
+                        ),
                       ),
                     ),
                   ),
@@ -131,7 +142,25 @@ class _PoliciesScreenState extends ConsumerState<PoliciesScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navPolicies)),
+      appBar: AppBar(
+        // Square bottom: the blue strip with the search bar continues it.
+        shape: hasPolicies ? const RoundedRectangleBorder() : null,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.navPolicies),
+            if (hasPolicies)
+              Text(
+                l10n.policiesHeaderCount(policies.requireValue.length),
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white70,
+                ),
+              ),
+          ],
+        ),
+      ),
       body: body,
     );
   }

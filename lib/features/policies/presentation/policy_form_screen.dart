@@ -23,8 +23,11 @@ import '../../codes/data/codes_repository.dart';
 import '../../codes/domain/agency_code.dart';
 import '../../codes/domain/code_rules.dart';
 import '../../codes/presentation/company_picker.dart';
+import '../../scan/scan_banner.dart';
+import '../../scan/scan_rules.dart';
 import '../data/policies_repository.dart';
 import '../domain/motor_details.dart';
+import '../domain/paid_up_rules.dart';
 import '../domain/plan_kinds.dart';
 import '../domain/policy.dart';
 import '../domain/policy_rules.dart';
@@ -32,17 +35,22 @@ import '../domain/policy_status.dart';
 import '../domain/policy_type_fields.dart';
 import 'health_form.dart';
 import 'motor_form.dart';
+import 'paid_up_dialog.dart';
+import 'paid_up_summary.dart';
 import 'policy_item_dialogs.dart';
 import 'policy_labels.dart';
 import 'source_picker.dart';
 import 'status_style.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Adds a policy for the client [clientId], or edits the policy [policyId].
+/// A [draft] from a scanned document pre-fills a new policy.
 class PolicyFormScreen extends ConsumerWidget {
-  const PolicyFormScreen({super.key, this.policyId, this.clientId});
+  const PolicyFormScreen({super.key, this.policyId, this.clientId, this.draft});
 
   final String? policyId;
   final String? clientId;
+  final ScanDraft? draft;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -88,6 +96,7 @@ class PolicyFormScreen extends ConsumerWidget {
       key: ValueKey(policyId),
       title: title,
       initial: initial,
+      draft: policyId == null ? draft : null,
       initialProposerId: proposerId!,
       clients: clients.requireValue,
       codes: codes.requireValue,
@@ -110,6 +119,7 @@ class _PolicyForm extends ConsumerStatefulWidget {
     required this.codes,
     required this.allPolicies,
     this.initial,
+    this.draft,
   });
 
   final String title;
@@ -124,23 +134,34 @@ class _PolicyForm extends ConsumerStatefulWidget {
   final List<Policy> allPolicies;
   final Policy? initial;
 
+  /// What a scan read, for a new policy; [initial] is null then.
+  final ScanDraft? draft;
+
   @override
   ConsumerState<_PolicyForm> createState() => _PolicyFormState();
 }
 
 class _PolicyFormState extends ConsumerState<_PolicyForm> {
   final _formKey = GlobalKey<FormState>();
-  late final Policy? _initial = widget.initial;
+
+  /// The policy being edited, or a scanned draft to start a new one from.
+  late final Policy? _initial = widget.initial ?? widget.draft?.policy;
   late final InsuredPerson? _initialInsured = _initial?.insured;
 
-  late final _number = TextEditingController(text: _initial?.policyNumber);
+  late final _number = TextEditingController(
+    text: _scanMissed(ScanGap.number) ? null : _initial?.policyNumber,
+  );
   late final _plan = TextEditingController(text: _initial?.planName);
   late final _uin = TextEditingController(text: _initial?.planUin);
   late final _startDate = TextEditingController(
-    text: _initial == null ? null : formatDate(_initial.startDate),
+    text: _initial == null || _scanMissed(ScanGap.startDate)
+        ? null
+        : formatDate(_initial.startDate),
   );
   late final _premium = TextEditingController(
-    text: _initial == null ? null : paiseToInput(_initial.premiumPaise),
+    text: _initial == null || _scanMissed(ScanGap.premium)
+        ? null
+        : paiseToInput(_initial.premiumPaise),
   );
   late final _sumAssured = TextEditingController(
     text: _amountText(_initial?.sumAssuredPaise),
@@ -173,7 +194,8 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     text: _initial?.paidUpTo == null ? null : formatDate(_initial!.paidUpTo!),
   );
 
-  late CompanyChoice? _company = _initial == null
+  late CompanyChoice? _company =
+      _initial == null || _scanMissed(ScanGap.company)
       ? null
       : (id: _initial.insurerId, name: _initial.insurerName);
   late String _proposerId = widget.initialProposerId;
@@ -206,10 +228,14 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     PolicyStatus.claimed => PolicyStatus.claimed,
     _ => PolicyStatus.inForce,
   };
+
+  /// First unpaid premium (FUP), typed when marking the policy paid-up.
+  late DateTime? _firstUnpaid = _initial?.firstUnpaidPremium;
   late final List<Nominee> _nominees = [...?_initial?.nominees];
   late final List<Rider> _riders = [...?_initial?.riders];
   late final List<SurvivalBenefit> _benefits = [...?_initial?.survivalBenefits];
-  late PolicySource? _source = _initial?.source;
+  // A scanned draft has no source yet: "who sold it" is asked on save.
+  late PolicySource? _source = widget.initial?.source;
 
   /// Health-only parts: members, bonus, waiting periods, limits.
   late final _health = HealthFormData(
@@ -221,7 +247,10 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
   late final _motor = MotorFormData(_initial?.motor);
   bool _saving = false;
 
-  bool get _isEditing => _initial != null;
+  bool get _isEditing => widget.initial != null;
+
+  /// The scan didn't find this required field: it stays empty, not a guess.
+  bool _scanMissed(ScanGap gap) => widget.draft?.gaps.contains(gap) ?? false;
 
   static String? _amountText(int? paise) =>
       paise == null ? null : paiseToInput(paise);
@@ -232,6 +261,11 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
     // The "Matures on" hint follows the start date and term as they're typed.
     _startDate.addListener(_refresh);
     _term.addListener(_refresh);
+    // "Switch to Regular pay" shows as soon as the paying term equals it.
+    _ppt.addListener(_refresh);
+    // "Next due will be …" follows the last-paid date and premium.
+    _paidUpTo.addListener(_refresh);
+    _premium.addListener(_refresh);
   }
 
   void _refresh() => setState(() {});
@@ -294,7 +328,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
       action: (
         id: _newClientId,
         label: l10n.clientPickerAddNew,
-        icon: Icons.person_add_alt,
+        icon: AppIcons.personAddAlt,
       ),
     );
     if (choice == null || !mounted) return null;
@@ -444,10 +478,48 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
           ? (List.of(_benefits)..sort((a, b) => a.date.compareTo(b.date)))
           : const [],
       source: source,
+      firstUnpaidPremium: _status == PolicyStatus.paidUp ? _firstUnpaid : null,
       // Past years from renewals are kept when the policy is edited.
       history: initial?.history ?? const [],
       note: cleanOptional(_note.text),
     );
+  }
+
+  /// The policy as typed so far, for previews (e.g. paid-up facts); null
+  /// while required fields are still empty.
+  Policy? _previewPolicy() {
+    if (_company == null ||
+        parseIndianDate(_startDate.text) == null ||
+        parseRupeesToPaise(_premium.text) == null ||
+        (_effectivePayType == PremiumPayType.limited &&
+            int.tryParse(_ppt.text) == null)) {
+      return null;
+    }
+    return _buildPolicy(_source ?? const PolicySource.online());
+  }
+
+  /// Choosing "Paid-up" asks when premiums stopped; cancelling keeps the
+  /// status as it was.
+  Future<void> _markPaidUp() async {
+    final preview = _previewPolicy();
+    final dates = await askPaidUpDates(
+      context,
+      lastPaid:
+          parseIndianDate(_paidUpTo.text) ??
+          (preview == null
+              ? null
+              : latestDueOnOrBefore(preview, todayInIndia())),
+      firstUnpaid: _firstUnpaid,
+      usualFirstUnpaid: (lastPaid) => preview == null
+          ? null
+          : nextUnpaidDue(preview.copyWith(paidUpTo: lastPaid)),
+    );
+    if (dates == null || !mounted) return;
+    setState(() {
+      _paidUpTo.text = formatDate(dates.lastPaid);
+      _firstUnpaid = dates.firstUnpaid;
+      _status = PolicyStatus.paidUp;
+    });
   }
 
   /// Asks "who sold this policy?", listing first the codes this client's
@@ -611,10 +683,119 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
   String? _validatePpt(String? value) {
     final error = _years(value, isRequired: true);
     if (error != null) return error;
-    final term = int.tryParse(_term.text);
-    return term != null && int.parse(value!) > term
-        ? AppLocalizations.of(context).policyFormPptTooLong
-        : null;
+    final l10n = AppLocalizations.of(context);
+    return switch (limitedPayTermProblem(
+      payingYears: int.parse(value!),
+      policyTermYears: int.tryParse(_term.text),
+    )) {
+      PayTermProblem.longerThanTerm => l10n.policyFormPptTooLong,
+      PayTermProblem.sameAsTerm => l10n.policyFormPptSameAsTerm,
+      null => null,
+    };
+  }
+
+  /// "Next due will be …" under the last-paid date, so the agent sees
+  /// what the date means; null until the premium details are filled in.
+  Widget? _nextDuePreview(BuildContext context) {
+    final preview = _previewPolicy();
+    if (preview == null || preview.paymentMode == null) return null;
+    final l10n = AppLocalizations.of(context);
+    final tone = Tone.of(context, AppColors.info);
+    final next = nextUnpaidDue(preview);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Icon(
+            AppIcons.eventAvailableOutlined,
+            size: 18,
+            color: tone.onContainer,
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              next == null
+                  ? l10n.policyFormNoMoreDues
+                  : l10n.policyFormNextDuePreview(formatDate(next)),
+              style: TextStyle(
+                color: tone.onContainer,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The client whose family the nominee usually comes from: the insured
+  /// person if they're a client, else the proposer.
+  Client? get _nomineeBase {
+    final insuredId =
+        _insuredChoice == _InsuredChoice.someoneElse &&
+            !_fields.healthDetails &&
+            !_fields.motorDetails
+        ? _insured?.clientId
+        : _proposerId;
+    return _clientById(insuredId);
+  }
+
+  /// "Is the nominee one of the family?" first (when there is a family);
+  /// picking someone fills in their name, birth date and — when it can be
+  /// told — their relation to the insured.
+  Future<Nominee?> _addNominee() async {
+    final share = remainingSharePercent(_nominees);
+    final typedInsured =
+        _insuredChoice == _InsuredChoice.someoneElse &&
+        _insured?.clientId == null &&
+        !_fields.healthDetails &&
+        !_fields.motorDetails;
+    final base = _nomineeBase ?? _clientById(_proposerId);
+    final taken = {for (final n in _nominees) n.name.toLowerCase()};
+    final choices = base == null
+        ? const <Client>[]
+        : [
+            // A typed insured person isn't a client: the proposer can be
+            // their nominee too.
+            if (typedInsured) base,
+            ...familyNomineeChoices(base, widget.clients),
+          ].where((c) => !taken.contains(c.name.toLowerCase())).toList();
+    if (choices.isEmpty) {
+      return showNomineeDialog(context, suggestedShare: share);
+    }
+    final choice = await askFamilyNominee(
+      context,
+      choices: choices,
+      relationOf: (person) =>
+          typedInsured ? null : relationToInsured(person, insured: base!),
+    );
+    if (!mounted) return null;
+    return switch (choice) {
+      null => null,
+      SomeoneElseNominee() => showNomineeDialog(context, suggestedShare: share),
+      FamilyMemberNominee(:final person) => showNomineeDialog(
+        context,
+        suggestedShare: share,
+        initial: Nominee(
+          name: person.name,
+          sharePercent: share,
+          relation: typedInsured
+              ? null
+              : relationToInsured(person, insured: base!),
+          dateOfBirth: person.dateOfBirth,
+        ),
+      ),
+    };
+  }
+
+  bool get _pptSameAsTerm {
+    final ppt = int.tryParse(_ppt.text);
+    return ppt != null &&
+        limitedPayTermProblem(
+              payingYears: ppt,
+              policyTermYears: int.tryParse(_term.text),
+            ) ==
+            PayTermProblem.sameAsTerm;
   }
 
   @override
@@ -646,7 +827,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
             IconButton(
               tooltip: l10n.policyFormDelete,
               onPressed: _saving ? null : _delete,
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(AppIcons.deleteOutline),
             ),
         ],
       ),
@@ -657,6 +838,10 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (widget.draft case final draft?) ...[
+                ScanDraftBanner(draft: draft),
+                gap,
+              ],
               Text(
                 l10n.policyFormRequiredHint,
                 style: theme.textTheme.bodySmall,
@@ -665,7 +850,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
               SectionCard(
                 key: const ValueKey('people'),
                 title: l10n.policyFormSectionPeople,
-                icon: Icons.people_outline,
+                icon: AppIcons.peopleOutline,
                 color: AppColors.people,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -710,7 +895,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                               decoration: InputDecoration(
                                 labelText: l10n.policyFormInsuredPick,
                                 errorText: field.errorText,
-                                suffixIcon: const Icon(Icons.arrow_drop_down),
+                                suffixIcon: const Icon(AppIcons.arrowDropDown),
                               ),
                               isEmpty: _insured == null,
                               child: Text(_insuredName ?? ''),
@@ -754,7 +939,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                           decoration: InputDecoration(
                             labelText: l10n.policyFormCompany,
                             errorText: field.errorText,
-                            suffixIcon: const Icon(Icons.arrow_drop_down),
+                            suffixIcon: const Icon(AppIcons.arrowDropDown),
                           ),
                           isEmpty: field.value == null,
                           child: Text(field.value?.name ?? ''),
@@ -796,7 +981,9 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                                 decoration: InputDecoration(
                                   labelText: l10n.policyFormKind,
                                   errorText: field.errorText,
-                                  suffixIcon: const Icon(Icons.arrow_drop_down),
+                                  suffixIcon: const Icon(
+                                    AppIcons.arrowDropDown,
+                                  ),
                                 ),
                                 isEmpty: _kind == null,
                                 child: Text(_kind?.name ?? ''),
@@ -836,7 +1023,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
               SectionCard(
                 key: const ValueKey('premium'),
                 title: l10n.policyFormSectionPremium,
-                icon: Icons.currency_rupee,
+                icon: AppIcons.currencyRupee,
                 color: AppColors.money,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -915,6 +1102,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                         controller: _ppt,
                         decoration: InputDecoration(
                           labelText: l10n.policyFormPpt,
+                          helperText: l10n.policyFormPptHelp,
                         ),
                         keyboardType: TextInputType.number,
                         inputFormatters: [
@@ -922,13 +1110,26 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                         ],
                         validator: _validatePpt,
                       ),
+                      if (_pptSameAsTerm)
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            onPressed: () => setState(() {
+                              _payType = PremiumPayType.regular;
+                              _ppt.clear();
+                            }),
+                            icon: const Icon(AppIcons.swapHoriz),
+                            label: Text(l10n.policyFormSwitchToRegular),
+                          ),
+                        ),
                     ],
                     if (!isSingle) ...[
                       gap,
                       DateFormField(
                         controller: _paidUpTo,
                         labelText: l10n.policyFormPaidUpTo,
-                        hintText: l10n.policyFormPaidUpToHint,
+                        hintText: l10n.clientFormDobHint,
+                        helperText: l10n.policyFormPaidUpToHelp,
                         pickerTooltip: l10n.clientFormDobPick,
                         firstDate: DateTime(1950),
                         lastDate: DateTime(2150),
@@ -939,6 +1140,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                             ? null
                             : l10n.clientFormDobInvalid,
                       ),
+                      ?_nextDuePreview(context),
                     ],
                   ],
                 ),
@@ -956,7 +1158,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 SectionCard(
                   key: const ValueKey('cover'),
                   title: l10n.policyFormSectionCover,
-                  icon: Icons.savings_outlined,
+                  icon: AppIcons.savingsOutlined,
                   color: AppColors.success,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1055,7 +1257,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 SectionCard(
                   key: const ValueKey('benefits'),
                   title: l10n.policyFormBenefits,
-                  icon: Icons.event_repeat,
+                  icon: AppIcons.eventRepeat,
                   color: AppColors.info,
                   child: _ItemsSection<SurvivalBenefit>(
                     addLabel: l10n.policyFormAddBenefit,
@@ -1067,7 +1269,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                     onChanged: _refresh,
                     extraAction: TextButton.icon(
                       onPressed: _fillPayoutsByPattern,
-                      icon: const Icon(Icons.auto_awesome_outlined),
+                      icon: const Icon(AppIcons.autoAwesomeOutlined),
                       label: Text(l10n.payoutPatternButton),
                     ),
                   ),
@@ -1076,7 +1278,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 SectionCard(
                   key: const ValueKey('nominees'),
                   title: l10n.policyFormNominees,
-                  icon: Icons.diversity_1_outlined,
+                  icon: AppIcons.diversity1Outlined,
                   color: AppColors.family,
                   child: _ItemsSection<Nominee>(
                     addLabel: l10n.policyFormAddNominee,
@@ -1088,10 +1290,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                       if (n.appointeeName != null)
                         l10n.nomineeAppointeeSummary(n.appointeeName!),
                     ].join(' · '),
-                    onAdd: () => showNomineeDialog(
-                      context,
-                      suggestedShare: remainingSharePercent(_nominees),
-                    ),
+                    onAdd: _addNominee,
                     onEdit: (n) => showNomineeDialog(
                       context,
                       initial: n,
@@ -1109,7 +1308,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                 SectionCard(
                   key: const ValueKey('riders'),
                   title: l10n.policyFormRiders,
-                  icon: Icons.add_moderator_outlined,
+                  icon: AppIcons.addModeratorOutlined,
                   color: AppColors.motor,
                   child: _ItemsSection<Rider>(
                     addLabel: l10n.policyFormAddRider,
@@ -1127,7 +1326,7 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
               SectionCard(
                 key: const ValueKey('status'),
                 title: l10n.policyFormSectionStatus,
-                icon: Icons.tune,
+                icon: AppIcons.tune,
                 color: AppColors.neutral,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1147,8 +1346,26 @@ class _PolicyFormState extends ConsumerState<_PolicyForm> {
                       colorOf: (status) => status == PolicyStatus.inForce
                           ? AppColors.success
                           : AppColors.neutral,
-                      onSelected: (status) => setState(() => _status = status),
+                      onSelected: (status) => status == PolicyStatus.paidUp
+                          ? _markPaidUp()
+                          : setState(() => _status = status),
                     ),
+                    const SizedBox(height: 6),
+                    Text(l10n.statusAutoHelp, style: theme.textTheme.bodySmall),
+                    if (_status == PolicyStatus.paidUp)
+                      if (_previewPolicy() case final preview?)
+                        if (paidUpFacts(preview) case final facts?) ...[
+                          gap,
+                          PaidUpSummary(facts: facts, today: today),
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              onPressed: _markPaidUp,
+                              icon: const Icon(AppIcons.editCalendarOutlined),
+                              label: Text(l10n.paidUpChangeDates),
+                            ),
+                          ),
+                        ],
                     gap,
                     TextFormField(
                       controller: _note,
@@ -1285,7 +1502,7 @@ class _ItemsSection<T> extends StatelessWidget {
               },
               trailing: IconButton(
                 tooltip: l10n.actionRemove,
-                icon: const Icon(Icons.close),
+                icon: const Icon(AppIcons.close),
                 onPressed: () {
                   items.removeAt(index);
                   onChanged();
@@ -1303,7 +1520,7 @@ class _ItemsSection<T> extends StatelessWidget {
                   onChanged();
                   field.didChange(null);
                 },
-                icon: const Icon(Icons.add),
+                icon: const Icon(AppIcons.add),
                 label: Text(addLabel),
               ),
               ?extraAction,

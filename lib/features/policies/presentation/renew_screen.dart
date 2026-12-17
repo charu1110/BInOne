@@ -23,6 +23,7 @@ import '../domain/renewal_rules.dart';
 import 'motor_labels.dart';
 import 'policy_item_dialogs.dart';
 import 'status_style.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Renews a health or motor policy for the next term. Everything starts
 /// from last year, so usually only the new number and premium change.
@@ -236,7 +237,7 @@ class _RenewFormState extends ConsumerState<_RenewForm> {
               ),
               SectionCard(
                 title: l10n.renewNewTerm,
-                icon: Icons.autorenew,
+                icon: AppIcons.autorenew,
                 color: AppColors.success,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -262,7 +263,7 @@ class _RenewFormState extends ConsumerState<_RenewForm> {
                           helperText: _company.id == _policy.insurerId
                               ? null
                               : l10n.renewSwitched(_policy.insurerName),
-                          suffixIcon: const Icon(Icons.arrow_drop_down),
+                          suffixIcon: const Icon(AppIcons.arrowDropDown),
                         ),
                         child: Text(_company.name),
                       ),
@@ -331,7 +332,7 @@ class _RenewFormState extends ConsumerState<_RenewForm> {
               if (_isMotor)
                 SectionCard(
                   title: l10n.renewMotorTitle,
-                  icon: Icons.car_crash_outlined,
+                  icon: AppIcons.carCrashOutlined,
                   color: AppColors.motor,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -381,7 +382,7 @@ class _RenewFormState extends ConsumerState<_RenewForm> {
                 ),
               SectionCard(
                 title: l10n.renewPayment,
-                icon: Icons.payments_outlined,
+                icon: AppIcons.paymentsOutlined,
                 color: AppColors.money,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -414,7 +415,7 @@ class _RenewFormState extends ConsumerState<_RenewForm> {
               const SizedBox(height: 8),
               FilledButton.icon(
                 onPressed: _saving ? null : _save,
-                icon: const Icon(Icons.autorenew),
+                icon: const Icon(AppIcons.autorenew),
                 label: Text(l10n.renewSave),
               ),
             ],

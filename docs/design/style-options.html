@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BInOne looks</title>
+<style>
+  body { margin: 0; padding: 24px 16px 40px; background: #eceef2; font-family: Roboto, "Segoe UI", Arial, sans-serif; color: #1f2937; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { margin: 0 0 8px; color: #555; font-size: 14px; }
+  .style { margin: 28px 0 8px; padding: 16px; background: #fff; border-radius: 20px; }
+  .style h2 { margin: 0 0 2px; font-size: 20px; }
+  .style .d { margin: 0 0 14px; color: #6b7280; font-size: 14px; }
+  .row4 { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; }
+  .cap { text-align: center; font-size: 13px; color: #6b7280; margin-top: 6px; }
+  .phone { width: 230px; height: 470px; flex: none; border-radius: 30px; border: 7px solid #111827; background: var(--page); overflow: hidden; position: relative; display: flex; flex-direction: column; font-size: 12px; }
+  .bar { padding: 14px 12px 34px; background: var(--brand); color: #fff; }
+  .bar.small { padding-bottom: 14px; }
+  .bar small { opacity: .85; font-size: 11px; }
+  .bar h3 { margin: 2px 0; font-size: 18px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: -24px 10px 8px; }
+  .tile { background: #fff; border-radius: 14px; padding: 8px 10px; box-shadow: 0 3px 10px rgba(0,0,0,.10); }
+  .tile b { display: block; font-size: 22px; }
+  .tile span { font-size: 11px; color: #6b7280; }
+  .body { padding: 6px 10px; flex: 1; overflow: hidden; }
+  .sec { font-size: 11px; font-weight: 700; color: #6b7280; margin: 6px 2px 5px; text-transform: none; }
+  .card { background: #fff; border-radius: 14px; padding: 8px; margin-bottom: 7px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .r { display: flex; align-items: center; gap: 8px; }
+  .ic { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex: none; background: var(--soft); }
+  .av { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; flex: none; }
+  .t { margin: 0; font-weight: 600; font-size: 12.5px; }
+  .s { margin: 0; color: #6b7280; font-size: 11px; }
+  .pill { margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--brand); color: var(--onbrand); }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  .ok { background: #DCFCE7; color: #166534 } .warn { background: #FEF3C7; color: #92400E } .bad { background: #FEE2E2; color: #991B1B }
+  .search { background: #fff; border-radius: 999px; padding: 7px 12px; color: #9ca3af; margin: -20px 10px 8px; box-shadow: 0 3px 10px rgba(0,0,0,.10); }
+  .chips { display: flex; gap: 5px; margin: 0 0 6px; }
+  .chip { font-size: 10.5px; padding: 3px 8px; border-radius: 999px; background: #fff; border: 1px solid #e5e7eb; }
+  .chip.on { background: var(--soft); border-color: var(--brand); color: var(--brand); font-weight: 700; }
+  .tabs { display: flex; gap: 4px; background: var(--brand); padding: 0 8px 8px; }
+  .tab { flex: 1; text-align: center; color: rgba(255,255,255,.75); font-size: 11px; padding: 5px 0; border-radius: 999px; }
+  .tab.on { background: rgba(255,255,255,.22); color: #fff; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .kv { background: #fff; border-radius: 12px; padding: 7px 8px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .kv span { display: block; font-size: 10px; color: #6b7280; } .kv b { font-size: 13px; }
+  .prog { height: 7px; border-radius: 9px; background: #e5e7eb; overflow: hidden; margin: 6px 0 3px; }
+  .prog i { display: block; height: 100%; background: var(--accent); }
+  .nav { display: flex; justify-content: space-around; padding: 6px 0 9px; border-top: 1px solid #e5e7eb; background: #fff; font-size: 10px; color: #6b7280; }
+  .nav div { text-align: center; } .nav .on { color: var(--brand); font-weight: 700; }
+  .fab { position: absolute; right: 12px; bottom: 52px; width: 44px; height: 44px; border-radius: 16px; background: var(--fab); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 14px rgba(0,0,0,.25); }
+  .A { --brand: #1E5FB4; --onbrand: #fff; --soft: #E3EEFB; --page: #F4F7FC; --accent: #1E5FB4; --fab: #1E5FB4; }
+  .B { --brand: #0F7A62; --onbrand: #fff; --soft: #FDEBC8; --page: #FBF8F2; --accent: #E8890C; --fab: #E8890C; }
+  .C { --brand: #3B2F8F; --onbrand: #FCD34D; --soft: #ECEAFB; --page: #F6F5FB; --accent: #C8961E; --fab: #C8961E; }
+</style>
+</head>
+<body>
+<h1>Pick a look for BInOne</h1>
+<p class="sub">Each style on four screens: Home, Clients, a client's page and a policy page. Scroll sideways inside a box if your screen is narrow.</p>
+
+<div class="style A"><h2>A · Fresh blue</h2><p class="d">Calm and trusted, like a bank app. Blue everywhere.</p>
+  <div class="row4">
+    <div>
+      <div class="phone">
+        <div class="bar"><small>Fri, 14 Nov</small><h3>Good morning 👋</h3><small>3 things need you today</small></div>
+        <div class="tiles"><div class="tile"><b style="color:var(--brand)">3</b><span>Due today</span></div><div class="tile"><b style="color:#D97706">1</b><span>In grace</span></div></div>
+        <div class="body">
+          <div class="sec">Today</div>
+          <div class="card r"><div class="ic">📅</div><div><p class="t">Sunita Sharma</p><p class="s">Due today · ₹24,500</p></div><span class="pill">Remind</span></div>
+          <div class="card r"><div class="ic">💗</div><div><p class="t">Rajesh Sharma</p><p class="s">Anniversary · 24 yrs</p></div><span class="pill">Wish</span></div>
+          <div class="sec">Your lists</div>
+          <div class="card r"><div class="ic">⏳</div><div><p class="t">In grace</p><p class="s">₹30,000</p></div><b style="margin-left:auto;color:#D97706;font-size:16px">1</b></div>
+          <div class="card r"><div class="ic">🗓️</div><div><p class="t">Due in 30 days</p><p class="s">₹1,48,740</p></div><b style="margin-left:auto;color:var(--brand);font-size:16px">6</b></div>
+        </div>
+        <div class="fab">+</div>
+        <div class="nav"><div class="on">🏠<br>Home</div><div>👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">Home</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar"><h3>Clients</h3><small>11 clients · 4 families</small></div>
+        <div class="search">🔍 Search name or mobile</div>
+        <div class="body">
+          <div class="chips"><span class="chip on">All</span><span class="chip">LIC</span><span class="chip">HDFC Life</span><span class="chip">Online</span></div>
+          <div class="card r"><div class="av" style="background:#5C6BC0">RS</div><div><p class="t">Rajesh Sharma</p><p class="s">Family of 4 · 5 policies</p></div></div>
+          <div class="card r"><div class="av" style="background:#00897B">SS</div><div><p class="t">Sunita Sharma</p><p class="s">2 policies</p></div><span class="badge warn" style="margin-left:auto">Due</span></div>
+          <div class="card r"><div class="av" style="background:#EF6C00">AV</div><div><p class="t">Amit Verma</p><p class="s">3 policies</p></div><span class="badge bad" style="margin-left:auto">Grace</span></div>
+          <div class="card r"><div class="av" style="background:#8E24AA">PK</div><div><p class="t">Priya Kapoor</p><p class="s">1 policy</p></div></div>
+          <div class="card r"><div class="av" style="background:#3F51B5">MG</div><div><p class="t">Mohan Gupta</p><p class="s">Family of 3 · 4 policies</p></div></div>
+        </div>
+        <div class="fab">+</div>
+        <div class="nav"><div>🏠<br>Home</div><div class="on">👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">Clients list</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar small"><small>Client</small><h3>Rajesh Sharma</h3><small>📞 +91 98765 43210 · 🎂 12-05-1972</small></div>
+        <div class="tabs"><span class="tab on">Policies</span><span class="tab">Family</span><span class="tab">Details</span></div>
+        <div class="body">
+          <div class="grid2" style="margin-bottom:7px"><div class="kv"><span>Life cover</span><b>₹50,00,000</b></div><div class="kv"><span>Health cover</span><b>₹10,00,000</b></div></div>
+          <div class="card"><div class="r"><div class="ic">🛡️</div><div><p class="t">LIC Jeevan Anand</p><p class="s">No. 123456789 · Yearly ₹24,500</p></div></div><div style="margin-top:5px"><span class="badge ok">In force</span></div></div>
+          <div class="card"><div class="r"><div class="ic">❤️</div><div><p class="t">Niva Bupa ReAssure</p><p class="s">Family floater · ₹18,200</p></div></div><div style="margin-top:5px"><span class="badge warn">Due in 9 days</span></div></div>
+          <div class="card"><div class="r"><div class="ic">🚗</div><div><p class="t">HDFC Ergo Motor</p><p class="s">PB 10 AB 1234</p></div></div><div style="margin-top:5px"><span class="badge ok">In force</span></div></div>
+        </div>
+        <div class="nav"><div>🏠<br>Home</div><div class="on">👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">A client's page</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar small"><small>LIC · Jeevan Anand</small><h3>No. 123456789</h3><span class="badge ok">In force</span></div>
+        <div class="tabs"><span class="tab on">Details</span><span class="tab">Paid</span><span class="tab">Claims</span><span class="tab">Docs</span></div>
+        <div class="body">
+          <div class="grid2" style="margin-bottom:7px">
+            <div class="kv"><span>Premium</span><b>₹24,500/yr</b></div><div class="kv"><span>Next due</span><b>15-03-2027</b></div>
+            <div class="kv"><span>Sum assured</span><b>₹10,00,000</b></div><div class="kv"><span>Matures</span><b>15-03-2041</b></div>
+          </div>
+          <div class="card"><p class="t">Money</p><div class="prog"><i style="width:45%"></i></div><p class="s">9 of 20 premiums paid · ₹2,20,500 so far</p></div>
+          <div class="card r"><div class="ic">💰</div><div><p class="t">Next money-back</p><p class="s">15-03-2031 · ₹1,50,000</p></div></div>
+          <div class="card r"><div class="ic">👩</div><div><p class="t">Nominee: Asha Sharma</p><p class="s">Wife · 100%</p></div></div>
+        </div>
+        <div class="nav"><div>🏠<br>Home</div><div>👥<br>Clients</div><div class="on">📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">A policy's page</div>
+    </div>
+  </div>
+</div>
+<div class="style B"><h2>B · Saffron and teal</h2><p class="d">Warm, Indian and friendly. Teal header, saffron for the + button and highlights.</p>
+  <div class="row4">
+    <div>
+      <div class="phone">
+        <div class="bar"><small>Fri, 14 Nov</small><h3>Good morning 👋</h3><small>3 things need you today</small></div>
+        <div class="tiles"><div class="tile"><b style="color:var(--brand)">3</b><span>Due today</span></div><div class="tile"><b style="color:#D97706">1</b><span>In grace</span></div></div>
+        <div class="body">
+          <div class="sec">Today</div>
+          <div class="card r"><div class="ic">📅</div><div><p class="t">Sunita Sharma</p><p class="s">Due today · ₹24,500</p></div><span class="pill">Remind</span></div>
+          <div class="card r"><div class="ic">💗</div><div><p class="t">Rajesh Sharma</p><p class="s">Anniversary · 24 yrs</p></div><span class="pill">Wish</span></div>
+          <div class="sec">Your lists</div>
+          <div class="card r"><div class="ic">⏳</div><div><p class="t">In grace</p><p class="s">₹30,000</p></div><b style="margin-left:auto;color:#D97706;font-size:16px">1</b></div>
+          <div class="card r"><div class="ic">🗓️</div><div><p class="t">Due in 30 days</p><p class="s">₹1,48,740</p></div><b style="margin-left:auto;color:var(--brand);font-size:16px">6</b></div>
+        </div>
+        <div class="fab">+</div>
+        <div class="nav"><div class="on">🏠<br>Home</div><div>👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">Home</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar"><h3>Clients</h3><small>11 clients · 4 families</small></div>
+        <div class="search">🔍 Search name or mobile</div>
+        <div class="body">
+          <div class="chips"><span class="chip on">All</span><span class="chip">LIC</span><span class="chip">HDFC Life</span><span class="chip">Online</span></div>
+          <div class="card r"><div class="av" style="background:#5C6BC0">RS</div><div><p class="t">Rajesh Sharma</p><p class="s">Family of 4 · 5 policies</p></div></div>
+          <div class="card r"><div class="av" style="background:#00897B">SS</div><div><p class="t">Sunita Sharma</p><p class="s">2 policies</p></div><span class="badge warn" style="margin-left:auto">Due</span></div>
+          <div class="card r"><div class="av" style="background:#EF6C00">AV</div><div><p class="t">Amit Verma</p><p class="s">3 policies</p></div><span class="badge bad" style="margin-left:auto">Grace</span></div>
+          <div class="card r"><div class="av" style="background:#8E24AA">PK</div><div><p class="t">Priya Kapoor</p><p class="s">1 policy</p></div></div>
+          <div class="card r"><div class="av" style="background:#3F51B5">MG</div><div><p class="t">Mohan Gupta</p><p class="s">Family of 3 · 4 policies</p></div></div>
+        </div>
+        <div class="fab">+</div>
+        <div class="nav"><div>🏠<br>Home</div><div class="on">👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">Clients list</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar small"><small>Client</small><h3>Rajesh Sharma</h3><small>📞 +91 98765 43210 · 🎂 12-05-1972</small></div>
+        <div class="tabs"><span class="tab on">Policies</span><span class="tab">Family</span><span class="tab">Details</span></div>
+        <div class="body">
+          <div class="grid2" style="margin-bottom:7px"><div class="kv"><span>Life cover</span><b>₹50,00,000</b></div><div class="kv"><span>Health cover</span><b>₹10,00,000</b></div></div>
+          <div class="card"><div class="r"><div class="ic">🛡️</div><div><p class="t">LIC Jeevan Anand</p><p class="s">No. 123456789 · Yearly ₹24,500</p></div></div><div style="margin-top:5px"><span class="badge ok">In force</span></div></div>
+          <div class="card"><div class="r"><div class="ic">❤️</div><div><p class="t">Niva Bupa ReAssure</p><p class="s">Family floater · ₹18,200</p></div></div><div style="margin-top:5px"><span class="badge warn">Due in 9 days</span></div></div>
+          <div class="card"><div class="r"><div class="ic">🚗</div><div><p class="t">HDFC Ergo Motor</p><p class="s">PB 10 AB 1234</p></div></div><div style="margin-top:5px"><span class="badge ok">In force</span></div></div>
+        </div>
+        <div class="nav"><div>🏠<br>Home</div><div class="on">👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">A client's page</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar small"><small>LIC · Jeevan Anand</small><h3>No. 123456789</h3><span class="badge ok">In force</span></div>
+        <div class="tabs"><span class="tab on">Details</span><span class="tab">Paid</span><span class="tab">Claims</span><span class="tab">Docs</span></div>
+        <div class="body">
+          <div class="grid2" style="margin-bottom:7px">
+            <div class="kv"><span>Premium</span><b>₹24,500/yr</b></div><div class="kv"><span>Next due</span><b>15-03-2027</b></div>
+            <div class="kv"><span>Sum assured</span><b>₹10,00,000</b></div><div class="kv"><span>Matures</span><b>15-03-2041</b></div>
+          </div>
+          <div class="card"><p class="t">Money</p><div class="prog"><i style="width:45%"></i></div><p class="s">9 of 20 premiums paid · ₹2,20,500 so far</p></div>
+          <div class="card r"><div class="ic">💰</div><div><p class="t">Next money-back</p><p class="s">15-03-2031 · ₹1,50,000</p></div></div>
+          <div class="card r"><div class="ic">👩</div><div><p class="t">Nominee: Asha Sharma</p><p class="s">Wife · 100%</p></div></div>
+        </div>
+        <div class="nav"><div>🏠<br>Home</div><div>👥<br>Clients</div><div class="on">📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">A policy's page</div>
+    </div>
+  </div>
+</div>
+<div class="style C"><h2>C · Indigo and gold</h2><p class="d">Premium and serious. Deep indigo with gold highlights.</p>
+  <div class="row4">
+    <div>
+      <div class="phone">
+        <div class="bar"><small>Fri, 14 Nov</small><h3>Good morning 👋</h3><small>3 things need you today</small></div>
+        <div class="tiles"><div class="tile"><b style="color:var(--brand)">3</b><span>Due today</span></div><div class="tile"><b style="color:#D97706">1</b><span>In grace</span></div></div>
+        <div class="body">
+          <div class="sec">Today</div>
+          <div class="card r"><div class="ic">📅</div><div><p class="t">Sunita Sharma</p><p class="s">Due today · ₹24,500</p></div><span class="pill">Remind</span></div>
+          <div class="card r"><div class="ic">💗</div><div><p class="t">Rajesh Sharma</p><p class="s">Anniversary · 24 yrs</p></div><span class="pill">Wish</span></div>
+          <div class="sec">Your lists</div>
+          <div class="card r"><div class="ic">⏳</div><div><p class="t">In grace</p><p class="s">₹30,000</p></div><b style="margin-left:auto;color:#D97706;font-size:16px">1</b></div>
+          <div class="card r"><div class="ic">🗓️</div><div><p class="t">Due in 30 days</p><p class="s">₹1,48,740</p></div><b style="margin-left:auto;color:var(--brand);font-size:16px">6</b></div>
+        </div>
+        <div class="fab">+</div>
+        <div class="nav"><div class="on">🏠<br>Home</div><div>👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">Home</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar"><h3>Clients</h3><small>11 clients · 4 families</small></div>
+        <div class="search">🔍 Search name or mobile</div>
+        <div class="body">
+          <div class="chips"><span class="chip on">All</span><span class="chip">LIC</span><span class="chip">HDFC Life</span><span class="chip">Online</span></div>
+          <div class="card r"><div class="av" style="background:#5C6BC0">RS</div><div><p class="t">Rajesh Sharma</p><p class="s">Family of 4 · 5 policies</p></div></div>
+          <div class="card r"><div class="av" style="background:#00897B">SS</div><div><p class="t">Sunita Sharma</p><p class="s">2 policies</p></div><span class="badge warn" style="margin-left:auto">Due</span></div>
+          <div class="card r"><div class="av" style="background:#EF6C00">AV</div><div><p class="t">Amit Verma</p><p class="s">3 policies</p></div><span class="badge bad" style="margin-left:auto">Grace</span></div>
+          <div class="card r"><div class="av" style="background:#8E24AA">PK</div><div><p class="t">Priya Kapoor</p><p class="s">1 policy</p></div></div>
+          <div class="card r"><div class="av" style="background:#3F51B5">MG</div><div><p class="t">Mohan Gupta</p><p class="s">Family of 3 · 4 policies</p></div></div>
+        </div>
+        <div class="fab">+</div>
+        <div class="nav"><div>🏠<br>Home</div><div class="on">👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">Clients list</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar small"><small>Client</small><h3>Rajesh Sharma</h3><small>📞 +91 98765 43210 · 🎂 12-05-1972</small></div>
+        <div class="tabs"><span class="tab on">Policies</span><span class="tab">Family</span><span class="tab">Details</span></div>
+        <div class="body">
+          <div class="grid2" style="margin-bottom:7px"><div class="kv"><span>Life cover</span><b>₹50,00,000</b></div><div class="kv"><span>Health cover</span><b>₹10,00,000</b></div></div>
+          <div class="card"><div class="r"><div class="ic">🛡️</div><div><p class="t">LIC Jeevan Anand</p><p class="s">No. 123456789 · Yearly ₹24,500</p></div></div><div style="margin-top:5px"><span class="badge ok">In force</span></div></div>
+          <div class="card"><div class="r"><div class="ic">❤️</div><div><p class="t">Niva Bupa ReAssure</p><p class="s">Family floater · ₹18,200</p></div></div><div style="margin-top:5px"><span class="badge warn">Due in 9 days</span></div></div>
+          <div class="card"><div class="r"><div class="ic">🚗</div><div><p class="t">HDFC Ergo Motor</p><p class="s">PB 10 AB 1234</p></div></div><div style="margin-top:5px"><span class="badge ok">In force</span></div></div>
+        </div>
+        <div class="nav"><div>🏠<br>Home</div><div class="on">👥<br>Clients</div><div>📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">A client's page</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="bar small"><small>LIC · Jeevan Anand</small><h3>No. 123456789</h3><span class="badge ok">In force</span></div>
+        <div class="tabs"><span class="tab on">Details</span><span class="tab">Paid</span><span class="tab">Claims</span><span class="tab">Docs</span></div>
+        <div class="body">
+          <div class="grid2" style="margin-bottom:7px">
+            <div class="kv"><span>Premium</span><b>₹24,500/yr</b></div><div class="kv"><span>Next due</span><b>15-03-2027</b></div>
+            <div class="kv"><span>Sum assured</span><b>₹10,00,000</b></div><div class="kv"><span>Matures</span><b>15-03-2041</b></div>
+          </div>
+          <div class="card"><p class="t">Money</p><div class="prog"><i style="width:45%"></i></div><p class="s">9 of 20 premiums paid · ₹2,20,500 so far</p></div>
+          <div class="card r"><div class="ic">💰</div><div><p class="t">Next money-back</p><p class="s">15-03-2031 · ₹1,50,000</p></div></div>
+          <div class="card r"><div class="ic">👩</div><div><p class="t">Nominee: Asha Sharma</p><p class="s">Wife · 100%</p></div></div>
+        </div>
+        <div class="nav"><div>🏠<br>Home</div><div>👥<br>Clients</div><div class="on">📄<br>Policies</div><div>📆<br>Dues</div><div>⋯<br>More</div></div>
+      </div>
+      <div class="cap">A policy's page</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/theme/app_icons.dart';
+
 final _typedFormat = DateFormat('dd-MM-yyyy');
 
 /// A date typed as DD-MM-YYYY (dashes are added automatically), with a
@@ -17,6 +19,7 @@ class DateFormField extends StatelessWidget {
     required this.firstDate,
     required this.lastDate,
     this.validator,
+    this.helperText,
   });
 
   final TextEditingController controller;
@@ -26,6 +29,9 @@ class DateFormField extends StatelessWidget {
   final DateTime firstDate;
   final DateTime lastDate;
   final FormFieldValidator<String>? validator;
+
+  /// Explanation shown under the field, e.g. what the date means.
+  final String? helperText;
 
   Future<void> _pick(BuildContext context) async {
     DateTime? current;
@@ -58,9 +64,11 @@ class DateFormField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: labelText,
         hintText: hintText,
+        helperText: helperText,
+        helperMaxLines: 4,
         suffixIcon: IconButton(
           tooltip: pickerTooltip,
-          icon: const Icon(Icons.calendar_month_outlined),
+          icon: const Icon(AppIcons.calendarMonthOutlined),
           onPressed: () => _pick(context),
         ),
       ),

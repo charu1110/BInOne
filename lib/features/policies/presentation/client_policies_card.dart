@@ -11,6 +11,7 @@ import '../data/policies_repository.dart';
 import '../domain/policy_rules.dart';
 import 'policy_labels.dart';
 import 'policy_tile.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// The policies on a client's page — ones they pay for and ones that cover
 /// them — with a button to add a new policy for this client.
@@ -27,7 +28,7 @@ class ClientPoliciesCard extends ConsumerWidget {
 
     return SectionCard(
       title: l10n.clientPoliciesTitle,
-      icon: Icons.description_outlined,
+      icon: AppIcons.descriptionOutlined,
       color: AppColors.life,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,7 +69,7 @@ class ClientPoliciesCard extends ConsumerWidget {
                         ToneBadge(
                           label: source.label(l10n, codes),
                           color: AppColors.brand,
-                          icon: Icons.sell_outlined,
+                          icon: AppIcons.sellOutlined,
                         ),
                     ],
                   ),
@@ -84,7 +85,7 @@ class ClientPoliciesCard extends ConsumerWidget {
           const SizedBox(height: 8),
           FilledButton.tonalIcon(
             onPressed: () => context.push(AppRoutes.policyAdd(clientId)),
-            icon: const Icon(Icons.add),
+            icon: const Icon(AppIcons.add),
             label: Text(l10n.clientAddPolicy),
           ),
         ],

@@ -16,6 +16,7 @@ import '../domain/health_details.dart';
 import '../domain/health_rules.dart';
 import '../domain/policy.dart';
 import 'health_form.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// The health parts of a policy page: total cover, who is covered, and when
 /// each waiting period ends — what a client asks before a hospital visit.
@@ -65,7 +66,7 @@ class _CoverCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.healthTotalCover,
-      icon: Icons.health_and_safety_outlined,
+      icon: AppIcons.healthAndSafetyOutlined,
       color: AppColors.health,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +121,7 @@ class _CoverCard extends StatelessWidget {
                 callUri(helpline),
                 mode: LaunchMode.externalApplication,
               ),
-              icon: const Icon(Icons.support_agent),
+              icon: const Icon(AppIcons.supportAgent),
               label: Text(l10n.healthCallHelpline(helpline)),
             ),
           ],
@@ -152,7 +153,7 @@ class _MembersCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.healthMembersTitle,
-      icon: Icons.groups_outlined,
+      icon: AppIcons.groupsOutlined,
       color: AppColors.family,
       child: Column(
         children: [
@@ -184,7 +185,7 @@ class _MembersCard extends StatelessWidget {
               ),
               trailing: member.person.clientId == null
                   ? null
-                  : const Icon(Icons.chevron_right),
+                  : const Icon(AppIcons.chevronRight),
               onTap: member.person.clientId == null
                   ? null
                   : () => context.push(
@@ -226,7 +227,7 @@ class _WaitingCard extends StatelessWidget {
 
     return SectionCard(
       title: l10n.healthWaitingTimeline,
-      icon: Icons.hourglass_bottom,
+      icon: AppIcons.hourglassBottom,
       color: AppColors.warning,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,7 +246,7 @@ class _WaitingCard extends StatelessWidget {
                     radius: 16,
                     backgroundColor: tone.container,
                     child: Icon(
-                      done ? Icons.check : Icons.hourglass_top,
+                      done ? AppIcons.check : AppIcons.hourglassTop,
                       size: 18,
                       color: tone.onContainer,
                     ),

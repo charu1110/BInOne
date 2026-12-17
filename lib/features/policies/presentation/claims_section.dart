@@ -17,6 +17,7 @@ import '../domain/policy.dart';
 import '../domain/policy_year.dart';
 import 'policy_item_dialogs.dart';
 import 'status_style.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Claims on a policy: each with its status colour, and a button to add
 /// one. Tapping a claim updates it (e.g. filed → settled).
@@ -67,7 +68,7 @@ class ClaimsSection extends ConsumerWidget {
 
     return SectionCard(
       title: l10n.claimsTitle,
-      icon: Icons.medical_services_outlined,
+      icon: AppIcons.medicalServicesOutlined,
       color: AppColors.danger,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -107,13 +108,13 @@ class ClaimsSection extends ConsumerWidget {
                   ),
                 ],
               ),
-              trailing: const Icon(Icons.edit_outlined),
+              trailing: const Icon(AppIcons.editOutlined),
               onTap: () => _open(context, ref, claim),
             ),
           const SizedBox(height: 4),
           OutlinedButton.icon(
             onPressed: () => _open(context, ref, null),
-            icon: const Icon(Icons.add),
+            icon: const Icon(AppIcons.add),
             label: Text(l10n.claimAdd),
           ),
         ],
@@ -359,7 +360,7 @@ class PolicyHistoryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return SectionCard(
       title: l10n.historyTitle,
-      icon: Icons.history,
+      icon: AppIcons.history,
       color: AppColors.neutral,
       child: Column(
         children: [

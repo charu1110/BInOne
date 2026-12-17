@@ -5,236 +5,297 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_sizes.dart';
 import '../../core/utils/dates.dart';
 import '../../core/utils/formatters.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/blue_header.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/error_state.dart';
 import '../clients/data/clients_repository.dart';
 import '../clients/domain/client.dart';
 import '../policies/data/policies_repository.dart';
+import '../policies/domain/motor_rules.dart';
+import '../policies/domain/policy.dart';
 import '../policies/domain/policy_status.dart';
 import '../policies/domain/renewal_rules.dart';
 import '../policies/presentation/premium_actions.dart';
 import 'due_bucket_style.dart';
+import '../../core/theme/app_icons.dart';
 
-/// Every premium that needs attention, most urgent first: overdue (in
-/// grace), due today, this week, this month — and lapsed policies to revive.
+/// Loads policies and clients, then builds [ready] with today's dues.
+class _DuesLoader extends ConsumerWidget {
+  const _DuesLoader({required this.ready});
+
+  final Widget Function(
+    List<DueItem> items,
+    Map<String?, Client> clientsById,
+    DateTime today,
+  )
+  ready;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final policies = ref.watch(policiesProvider);
+    final clients = ref.watch(clientsProvider);
+    if (policies.isLoading || clients.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (policies.hasError || clients.hasError) {
+      return ErrorState(
+        onRetry: () => ref
+          ..invalidate(policiesProvider)
+          ..invalidate(clientsProvider),
+      );
+    }
+    final today = todayInIndia();
+    return ready(collectDues(policies.requireValue, today), {
+      for (final c in clients.requireValue) c.id: c,
+    }, today);
+  }
+}
+
+/// The Dues tab: one row per list. Each opens a page with only that list,
+/// so the agent never sees everything mixed together.
 class DuesScreen extends ConsumerWidget {
   const DuesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final policies = ref.watch(policiesProvider);
-    final clients = ref.watch(clientsProvider);
-
-    Widget body;
-    String? shareText;
-    if (policies.isLoading || clients.isLoading) {
-      body = const Center(child: CircularProgressIndicator());
-    } else if (policies.hasError || clients.hasError) {
-      body = ErrorState(
-        onRetry: () => ref
-          ..invalidate(policiesProvider)
-          ..invalidate(clientsProvider),
-      );
-    } else {
-      final today = todayInIndia();
-      final items = collectDues(policies.requireValue, today);
-      final clientsById = {for (final c in clients.requireValue) c.id: c};
-      if (items.isNotEmpty) {
-        shareText = duesShareText(l10n, items, clientsById, today);
-      }
-      body = items.isEmpty
-          ? EmptyState(
-              icon: Icons.celebration_outlined,
-              title: l10n.duesAllClearTitle,
-              message: l10n.duesAllClearMessage,
-            )
-          : _DuesList(items: items, clientsById: clientsById, today: today);
-    }
-
     return Scaffold(
       appBar: AppBar(
+        // Square bottom: the blue summary strip continues it.
+        shape: const RoundedRectangleBorder(),
         title: Text(l10n.navDues),
-        actions: [
-          // Send the list to WhatsApp (e.g. to an assistant) or keep it.
-          if (shareText case final text?)
-            IconButton(
-              tooltip: l10n.duesShare,
-              icon: const Icon(Icons.share_outlined),
-              onPressed: () =>
-                  SharePlus.instance.share(ShareParams(text: text)),
-            ),
-        ],
       ),
-      body: body,
-    );
-  }
-}
-
-class _DuesList extends StatelessWidget {
-  const _DuesList({
-    required this.items,
-    required this.clientsById,
-    required this.today,
-  });
-
-  final List<DueItem> items;
-  final Map<String?, Client> clientsById;
-  final DateTime today;
-
-  @override
-  Widget build(BuildContext context) {
-    // Money still collectable: everything except lapsed policies.
-    final toCollect = items
-        .where((item) => item.bucket != DueBucket.lapsed)
-        .fold(0, (sum, item) => sum + item.policy.premiumPaise);
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      children: [
-        _Summary(totalPaise: toCollect, items: items),
-        for (final bucket in DueBucket.values)
-          if (items.where((i) => i.bucket == bucket).toList() case final group
-              when group.isNotEmpty) ...[
-            _BucketHeader(bucket: bucket, count: group.length),
-            for (final item in group)
-              _DueCard(
-                item: item,
-                client: clientsById[item.policy.clientId],
-                today: today,
+      body: _DuesLoader(
+        ready: (items, clientsById, today) => ListView(
+          padding: const EdgeInsets.only(bottom: 96),
+          children: [
+            BlueHeader(
+              children: [
+                BlueHeaderLine(
+                  icon: AppIcons.paymentsOutlined,
+                  text: duesSummary(l10n, items),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+              child: Text(
+                l10n.listsHelp,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: DueListTiles(items: items),
+            ),
+            if (items.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => SharePlus.instance.share(
+                      ShareParams(
+                        text: duesShareText(l10n, items, clientsById, today),
+                      ),
+                    ),
+                    icon: const Icon(AppIcons.shareOutlined),
+                    label: Text(l10n.duesShareAll),
+                  ),
+                ),
               ),
           ],
-      ],
+        ),
+      ),
     );
   }
 }
 
-/// "₹X to collect" with a coloured count per section.
-class _Summary extends StatelessWidget {
-  const _Summary({required this.totalPaise, required this.items});
+/// "7 need attention · ₹1,78,740 to collect" — in grace plus due soon.
+String duesSummary(AppLocalizations l10n, List<DueItem> items) {
+  final open = [
+    for (final item in items)
+      if (item.bucket == DueBucket.inGrace || item.bucket == DueBucket.dueSoon)
+        item,
+  ];
+  if (open.isEmpty) return l10n.duesSummaryNone;
+  final paise = open.fold(0, (sum, item) => sum + item.policy.premiumPaise);
+  return l10n.duesSummary(open.length, formatRupees(paise));
+}
 
-  final int totalPaise;
+/// One big row per list: colour, name, what it means, how many — and for
+/// money still collectable, how much.
+class DueListTiles extends StatelessWidget {
+  const DueListTiles({super.key, required this.items, this.extra = const []});
+
   final List<DueItem> items;
+
+  /// More rows in the same style after the dues (e.g. follow-ups on Home).
+  final List<ListRowCard> extra;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tone = Tone.of(context, AppColors.brand);
+    final cards = <ListRowCard>[
+      for (final bucket in DueBucket.values)
+        if (duesIn(items, bucket) case final group)
+          ListRowCard(
+            color: bucket.color,
+            icon: bucket.icon,
+            title: bucket.label(l10n),
+            subtitle: switch (bucket) {
+              DueBucket.inGrace ||
+              DueBucket.dueSoon when group.isNotEmpty => formatRupees(
+                group.fold(0, (sum, i) => sum + i.policy.premiumPaise),
+              ),
+              _ => bucket.help(l10n),
+            },
+            count: group.length,
+            onTap: () => context.push(AppRoutes.dueList(bucket)),
+          ),
+      ...extra,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: cards,
+    );
+  }
+}
 
+/// A coloured, tappable row with a big count — the "lists" on Home.
+class ListRowCard extends StatelessWidget {
+  const ListRowCard({
+    super.key,
+    required this.color,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.count,
+    required this.onTap,
+  });
+
+  final Color color;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final int count;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = Tone.of(context, color);
+    final theme = Theme.of(context);
     return Card(
-      color: tone.container,
       margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.duesToCollect, style: TextStyle(color: tone.onContainer)),
-            Text(
-              formatRupees(totalPaise),
-              style: TextStyle(
-                color: tone.onContainer,
-                fontSize: 30,
-                fontWeight: FontWeight.w800,
+      // A light wash of the list's own colour, so lists are told apart.
+      color: Color.alphaBlend(
+        tone.color.withValues(alpha: AppSizes.listTint),
+        theme.colorScheme.surface,
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 18,
+                backgroundColor: tone.container,
+                child: Icon(icon, size: 18, color: tone.onContainer),
               ),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final bucket in DueBucket.values)
-                  if (items.where((i) => i.bucket == bucket).length
-                      case final count when count > 0)
-                    _CountChip(bucket: bucket, count: count),
-              ],
-            ),
-          ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(subtitle, style: theme.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '$count',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  color: count == 0 ? theme.disabledColor : tone.color,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _CountChip extends StatelessWidget {
-  const _CountChip({required this.bucket, required this.count});
+/// Only one list, e.g. only lapsed policies.
+class DueListScreen extends ConsumerWidget {
+  const DueListScreen({super.key, required this.bucket});
 
   final DueBucket bucket;
-  final int count;
 
   @override
-  Widget build(BuildContext context) {
-    final tone = Tone.of(context, bucket.color);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: tone.color,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(
-        '$count  ${bucket.label(AppLocalizations.of(context))}',
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w700,
-          fontSize: 12,
-        ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(bucket.label(l10n))),
+      body: _DuesLoader(
+        ready: (all, clientsById, today) {
+          final items = duesIn(all, bucket);
+          if (items.isEmpty) {
+            return EmptyState(
+              icon: AppIcons.celebrationOutlined,
+              title: bucket.empty(l10n),
+              message: bucket.help(l10n),
+            );
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(bucket.help(l10n))),
+                  IconButton(
+                    tooltip: l10n.duesShare,
+                    icon: const Icon(AppIcons.shareOutlined),
+                    onPressed: () => SharePlus.instance.share(
+                      ShareParams(
+                        text: duesShareText(l10n, items, clientsById, today),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              for (final item in items)
+                DueCard(
+                  item: item,
+                  client: clientsById[item.policy.clientId],
+                  today: today,
+                ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class _BucketHeader extends StatelessWidget {
-  const _BucketHeader({required this.bucket, required this.count});
-
-  final DueBucket bucket;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final tone = Tone.of(context, bucket.color);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-      child: Row(
-        children: [
-          Icon(bucket.icon, color: tone.color, size: 20),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(
-              bucket.label(AppLocalizations.of(context)),
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: tone.color,
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          CircleAvatar(
-            radius: 11,
-            backgroundColor: tone.container,
-            child: Text(
-              '$count',
-              style: TextStyle(
-                fontSize: 12,
-                color: tone.onContainer,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// One premium to collect: a coloured edge for urgency, who and what, how
-/// much, when — and buttons to remind on WhatsApp or mark it paid.
-class _DueCard extends ConsumerWidget {
-  const _DueCard({
+/// One premium or renewal: a coloured edge, who and what, how much, when —
+/// and buttons to remind on WhatsApp, mark it paid or renew.
+class DueCard extends ConsumerWidget {
+  const DueCard({
+    super.key,
     required this.item,
     required this.client,
     required this.today,
@@ -244,24 +305,46 @@ class _DueCard extends ConsumerWidget {
   final Client? client;
   final DateTime today;
 
+  String _when(AppLocalizations l10n) {
+    final policy = item.policy;
+    final state = item.state;
+    final due = state.nextDue!;
+    final days = due.difference(today).inDays;
+    switch (item.bucket) {
+      case DueBucket.inGrace:
+        return '${l10n.duesWasDue(formatDate(due))} · '
+            '${l10n.duesGraceLeft(state.graceDaysLeft(today)!)}';
+      case DueBucket.dueSoon:
+        final when = days == 0 ? l10n.agendaDueToday : l10n.duesInDays(days);
+        return '$when · ${formatDate(due)}';
+      case DueBucket.lapsed:
+        return l10n.duesWasDue(formatDate(due));
+      case DueBucket.expired:
+        // A motor due date is the last day of cover; a health one is the
+        // first day of the next term.
+        final motor = policy.motor;
+        final expired = policy.type == PolicyType.motor
+            ? l10n.listExpiredOn(formatDate(due))
+            : l10n.duesWasDue(formatDate(due));
+        // No-claim bonus survives 90 days after expiry.
+        if (policy.type == PolicyType.motor &&
+            motor != null &&
+            motor.ncbPercent != null &&
+            motor.ncbPercent! > 0 &&
+            !today.isAfter(ncbLastDay(due))) {
+          return '$expired · '
+              '${l10n.listNcbUntil(formatDate(ncbLastDay(due)), motor.ncbPercent!)}';
+        }
+        return expired;
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final policy = item.policy;
-    final state = item.state;
-    final due = state.nextDue!;
     final tone = Tone.of(context, item.bucket.color);
-
-    final when = switch (item.bucket) {
-      DueBucket.overdue =>
-        '${l10n.duesWasDue(formatDate(due))} · '
-            '${l10n.duesGraceLeft(state.graceDaysLeft(today)!)}',
-      DueBucket.lapsed => l10n.duesWasDue(formatDate(due)),
-      _ =>
-        '${l10n.duesInDays(due.difference(today).inDays)} · '
-            '${formatDate(due)}',
-    };
 
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
@@ -305,7 +388,7 @@ class _DueCard extends ConsumerWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        when,
+                        _when(l10n),
                         style: TextStyle(
                           color: tone.color,
                           fontWeight: FontWeight.w700,
@@ -329,12 +412,12 @@ class _DueCard extends ConsumerWidget {
                                 context,
                                 client: client!,
                                 policy: policy,
-                                state: state,
+                                state: item.state,
                               ),
-                              icon: const Icon(Icons.chat_outlined),
+                              icon: const Icon(AppIcons.chatOutlined),
                               label: Text(l10n.remindWhatsApp),
                             ),
-                          // Health/motor are renewed (even once lapsed);
+                          // Health/motor are renewed (even once expired);
                           // other premiums are marked paid.
                           if (usesRenewal(policy))
                             FilledButton.tonalIcon(
@@ -344,7 +427,7 @@ class _DueCard extends ConsumerWidget {
                               onPressed: () => context.push(
                                 AppRoutes.policyRenew(policy.id!),
                               ),
-                              icon: const Icon(Icons.autorenew),
+                              icon: const Icon(AppIcons.autorenew),
                               label: Text(l10n.renew),
                             )
                           else if (item.bucket != DueBucket.lapsed)
@@ -354,7 +437,7 @@ class _DueCard extends ConsumerWidget {
                               ),
                               onPressed: () =>
                                   markPremiumPaid(context, ref, policy),
-                              icon: const Icon(Icons.check),
+                              icon: const Icon(AppIcons.check),
                               label: Text(l10n.markPaid),
                             ),
                         ],
@@ -371,8 +454,8 @@ class _DueCard extends ConsumerWidget {
   }
 }
 
-/// The Dues list as plain text for WhatsApp: one block per section, one
-/// line per premium.
+/// A list as plain text for WhatsApp: one block per list, one line per
+/// policy.
 String duesShareText(
   AppLocalizations l10n,
   List<DueItem> items,
@@ -381,7 +464,7 @@ String duesShareText(
 ) {
   final lines = [l10n.duesShareTitle(formatDate(today))];
   for (final bucket in DueBucket.values) {
-    final group = items.where((i) => i.bucket == bucket).toList();
+    final group = duesIn(items, bucket);
     if (group.isEmpty) continue;
     lines
       ..add('')

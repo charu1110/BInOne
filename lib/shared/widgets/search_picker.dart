@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../core/theme/app_icons.dart';
 
 typedef PickerChoice = ({String id, String name});
 
@@ -72,7 +73,7 @@ class _SearchPickerState extends State<_SearchPicker> {
               autofocus: action == null,
               decoration: InputDecoration(
                 hintText: widget.searchHint,
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(AppIcons.search),
               ),
               onChanged: (value) => setState(() => _query = value),
             ),
@@ -89,7 +90,7 @@ class _SearchPickerState extends State<_SearchPicker> {
                   ),
                 if (widget.typedId != null && query.isNotEmpty && !exact)
                   ListTile(
-                    leading: const Icon(Icons.add),
+                    leading: const Icon(AppIcons.add),
                     title: Text(l10n.companyPickerUseTyped(query)),
                     onTap: () => Navigator.pop(context, (
                       id: widget.typedId!,

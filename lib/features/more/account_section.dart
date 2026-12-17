@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/utils/formatters.dart';
 import '../../l10n/app_localizations.dart';
-import '../../shared/widgets/section_card.dart';
+import '../../shared/widgets/settings_group.dart';
+import '../lock/app_lock_tile.dart';
+import '../../core/theme/app_icons.dart';
 
 /// The signed-in number and Sign out.
 class AccountSection extends ConsumerWidget {
@@ -36,30 +37,29 @@ class AccountSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final phone = ref.watch(sessionProvider).value?.phoneNumber;
+    final session = ref.watch(sessionProvider).value;
+    final phone = session?.phoneNumber;
+    final email = session?.email;
 
-    return SectionCard(
+    return SettingsGroup(
       title: l10n.accountTitle,
-      icon: Icons.verified_user_outlined,
-      color: AppColors.success,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (phone != null)
-            Text(
-              l10n.accountSignedInAs(formatMobile(phone)),
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-          const SizedBox(height: 4),
-          Text(l10n.accountSafe),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: () => _signOut(context, ref),
-            icon: const Icon(Icons.logout),
-            label: Text(l10n.accountSignOut),
+      children: [
+        ListTile(
+          leading: const Icon(AppIcons.verifiedUser, color: AppColors.success),
+          // Who is signed in is shown on the blue strip above.
+          title: Text(
+            phone == null && email != null
+                ? l10n.accountGoogle
+                : l10n.accountSignedInPhone,
           ),
-        ],
-      ),
+          subtitle: Text(l10n.accountSafeShort),
+          trailing: TextButton(
+            onPressed: () => _signOut(context, ref),
+            child: Text(l10n.accountSignOut),
+          ),
+        ),
+        const AppLockTile(),
+      ],
     );
   }
 }

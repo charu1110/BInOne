@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/config/insurers.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../core/theme/app_icons.dart';
 
 typedef CompanyChoice = ({String id, String name});
 
@@ -49,7 +50,7 @@ class _CompanyPickerState extends State<_CompanyPicker> {
               autofocus: true,
               decoration: InputDecoration(
                 labelText: l10n.companyPickerSearch,
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(AppIcons.search),
               ),
               onChanged: (value) => setState(() => _query = value),
             ),
@@ -72,7 +73,7 @@ class _CompanyPickerState extends State<_CompanyPicker> {
                   ),
                 if (query.isNotEmpty && !exactMatch)
                   ListTile(
-                    leading: const Icon(Icons.add),
+                    leading: const Icon(AppIcons.add),
                     title: Text(l10n.companyPickerUseTyped(query)),
                     onTap: () => Navigator.pop<CompanyChoice>(context, (
                       id: otherInsurerId,

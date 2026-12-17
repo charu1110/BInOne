@@ -16,6 +16,7 @@ import '../data/codes_repository.dart';
 import '../domain/agency_code.dart';
 import '../domain/code_rules.dart';
 import 'code_labels.dart';
+import '../../../core/theme/app_icons.dart';
 
 class CodesScreen extends ConsumerWidget {
   const CodesScreen({super.key});
@@ -33,7 +34,7 @@ class CodesScreen extends ConsumerWidget {
       floatingActionButton: hasCodes
           ? FloatingActionButton.extended(
               onPressed: () => context.push(AppRoutes.codesAdd),
-              icon: const Icon(Icons.add),
+              icon: const Icon(AppIcons.add),
               label: Text(l10n.codesAdd),
             )
           : null,
@@ -43,7 +44,7 @@ class CodesScreen extends ConsumerWidget {
             ErrorState(onRetry: () => ref.invalidate(codesProvider)),
         data: (codes) => codes.isEmpty
             ? EmptyState(
-                icon: Icons.badge_outlined,
+                icon: AppIcons.badgeOutlined,
                 title: l10n.codesEmptyTitle,
                 message: l10n.codesEmptyMessage,
                 actionLabel: l10n.codesAdd,
@@ -73,7 +74,7 @@ class _CodesList extends StatelessWidget {
         for (final MapEntry(key: company, value: codes) in groups.entries) ...[
           SectionCard(
             title: company,
-            icon: Icons.business,
+            icon: AppIcons.business,
             color: avatarColor(company),
             child: Column(
               children: [
@@ -111,7 +112,9 @@ class _CodeTile extends StatelessWidget {
         child: Icon(code.type.icon, color: tone.onContainer, size: 20),
       ),
       title: Text(
-        code.title(l10n),
+        code.shortName == null
+            ? code.title(l10n)
+            : l10n.codeTitleNamed(code.shortName!, code.title(l10n)),
         style: const TextStyle(fontWeight: FontWeight.w700),
       ),
       subtitle: Column(
@@ -127,11 +130,11 @@ class _CodeTile extends StatelessWidget {
           ToneBadge(
             label: l10n.clientsPolicyCount(policyCount),
             color: policyCount == 0 ? AppColors.neutral : AppColors.life,
-            icon: Icons.description_outlined,
+            icon: AppIcons.descriptionOutlined,
           ),
         ],
       ),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(AppIcons.chevronRight),
       onTap: () => context.push(AppRoutes.codeEdit(code.id!)),
     );
   }

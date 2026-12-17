@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_icons.dart';
+
 /// Shown in place of a list or dashboard when there is no data yet.
 class EmptyState extends StatelessWidget {
   const EmptyState({
@@ -56,7 +58,7 @@ class EmptyState extends StatelessWidget {
               const SizedBox(height: 24),
               FilledButton.icon(
                 onPressed: onAction,
-                icon: const Icon(Icons.add),
+                icon: const Icon(AppIcons.add),
                 label: Text(actionLabel!),
               ),
             ],

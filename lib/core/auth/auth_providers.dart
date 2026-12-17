@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 /// Who is signed in. [isAnonymous] marks the temporary account used before
 /// phone login existed; its data is kept by linking it to a phone number.
@@ -10,6 +11,8 @@ class AuthSession {
     required this.uid,
     required this.isAnonymous,
     this.phoneNumber,
+    this.email,
+    this.emailVerified = false,
   });
 
   final String uid;
@@ -17,9 +20,22 @@ class AuthSession {
 
   /// "+919876543210" once signed in with a phone.
   final String? phoneNumber;
+
+  /// The Google account's email when signed in with Google.
+  final String? email;
+
+  /// Google has confirmed the email belongs to this person.
+  final bool emailVerified;
+
+  /// What the owner approves this agent by: their verified email (lower
+  /// case), else their phone number. Matches the invite rules.
+  String? get inviteId =>
+      emailVerified && email != null ? email!.toLowerCase() : phoneNumber;
 }
 
-/// Phone-number login. Separated from Firebase so tests can use a fake.
+/// Login with Google (free) or a phone number (SMS codes to real numbers
+/// need Firebase's paid Blaze plan). Separated from Firebase so tests can
+/// use a fake.
 abstract class AuthRepository {
   Stream<AuthSession?> watchSession();
 
@@ -32,7 +48,15 @@ abstract class AuthRepository {
   /// linked to the phone number instead, so its data stays.
   Future<void> confirmCode(String verificationId, String code);
 
+  /// Opens Google's account chooser and signs in. False if the agent closed
+  /// it. A temporary account is linked, as with the phone.
+  Future<bool> signInWithGoogle();
+
   Future<void> signOut();
+
+  /// A short-lived proof of who is signed in, sent to our own servers (the
+  /// scan server) so they can check the request. Null when signed out.
+  Future<String?> idToken();
 }
 
 /// Why a login step failed, in words the login screen can show.
@@ -45,6 +69,10 @@ enum AuthProblem {
   /// Phone sign-in (or SMS to this country) isn't switched on in the
   /// Firebase console.
   notEnabled,
+
+  /// Google sign-in isn't set up for this app build (Firebase console
+  /// setting or signing key).
+  googleNotSetUp,
   other,
 }
 
@@ -67,6 +95,8 @@ class FirebaseAuthRepository implements AuthRepository {
             uid: user.uid,
             isAnonymous: user.isAnonymous,
             phoneNumber: user.phoneNumber,
+            email: user.email,
+            emailVerified: user.emailVerified,
           ),
   );
 
@@ -100,7 +130,33 @@ class FirebaseAuthRepository implements AuthRepository {
     PhoneAuthProvider.credential(verificationId: verificationId, smsCode: code),
   );
 
-  Future<void> _signIn(PhoneAuthCredential credential) async {
+  /// GoogleSignIn must be initialised once before use.
+  Future<void>? _googleReady;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    final google = GoogleSignIn.instance;
+    final GoogleSignInAccount account;
+    try {
+      // The web client id comes from google-services.json.
+      await (_googleReady ??= google.initialize());
+      account = await google.authenticate();
+    } on GoogleSignInException catch (error) {
+      if (error.code == GoogleSignInExceptionCode.canceled) return false;
+      throw AuthFailure(switch (error.code) {
+        GoogleSignInExceptionCode.clientConfigurationError ||
+        GoogleSignInExceptionCode.providerConfigurationError =>
+          AuthProblem.googleNotSetUp,
+        _ => AuthProblem.other,
+      });
+    }
+    final idToken = account.authentication.idToken;
+    if (idToken == null) throw const AuthFailure(AuthProblem.googleNotSetUp);
+    await _signIn(GoogleAuthProvider.credential(idToken: idToken));
+    return true;
+  }
+
+  Future<void> _signIn(AuthCredential credential) async {
     try {
       final current = _auth.currentUser;
       if (current != null && current.isAnonymous) {
@@ -133,7 +189,14 @@ class FirebaseAuthRepository implements AuthRepository {
       });
 
   @override
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() async {
+    // Also forget the Google account, so the chooser shows next time.
+    if (_googleReady != null) await GoogleSignIn.instance.signOut();
+    await _auth.signOut();
+  }
+
+  @override
+  Future<String?> idToken() async => _auth.currentUser?.getIdToken();
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(

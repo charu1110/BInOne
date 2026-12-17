@@ -2,13 +2,20 @@ import 'grace_periods.dart';
 import 'motor_rules.dart';
 import 'policy.dart';
 import 'policy_rules.dart';
+import 'renewal_rules.dart';
 
 /// What the agent sees: worked out from the due dates and payments, unless
 /// the agent has set paid-up / surrendered / claimed.
 enum LiveStatus {
   inForce,
   inGrace,
+
+  /// Life-type premium unpaid after grace (can usually be revived).
   lapsed,
+
+  /// Motor or yearly health cover not renewed in time. Motor has no grace,
+  /// so it expires the day after its expiry date.
+  expired,
   matured,
   paidUp,
   surrendered,
@@ -103,15 +110,27 @@ PolicyState policyState(Policy policy, DateTime today) {
     return PolicyState(LiveStatus.inForce, nextDue: due);
   }
   final graceEnd = due.add(Duration(days: graceDays(policy)));
-  return PolicyState(
-    today.isAfter(graceEnd) ? LiveStatus.lapsed : LiveStatus.inGrace,
-    nextDue: due,
-    graceEnd: graceEnd,
-  );
+  final status = !today.isAfter(graceEnd)
+      ? LiveStatus.inGrace
+      : usesRenewal(policy)
+      ? LiveStatus.expired
+      : LiveStatus.lapsed;
+  return PolicyState(status, nextDue: due, graceEnd: graceEnd);
 }
 
-/// Where a policy sits on the Dues tab.
-enum DueBucket { overdue, today, thisWeek, thisMonth, lapsed }
+/// The lists on Home and the Dues tab; each opens on its own page.
+enum DueBucket {
+  /// Due date passed, still within grace.
+  inGrace,
+
+  /// Due today or within the next [dueSoonDays] days.
+  dueSoon,
+  lapsed,
+  expired,
+}
+
+/// How far ahead "Due in 30 days" looks.
+const dueSoonDays = 30;
 
 class DueItem {
   const DueItem(this.policy, this.state, this.bucket);
@@ -121,22 +140,37 @@ class DueItem {
   final DueBucket bucket;
 }
 
-/// Policies needing attention: unpaid (in grace), due today, within 7 or 30
-/// days, or lapsed — each sorted by due date.
+/// The most urgent premium of a client, for the badge in the clients list.
+enum ClientDue { inGrace, dueSoon }
+
+/// Each client with a policy in grace (most urgent) or due soon.
+Map<String, ClientDue> clientDueFlags(List<Policy> policies, DateTime today) {
+  final flags = <String, ClientDue>{};
+  for (final item in collectDues(policies, today)) {
+    final id = item.policy.clientId;
+    if (item.bucket == DueBucket.inGrace) {
+      flags[id] = ClientDue.inGrace;
+    } else if (item.bucket == DueBucket.dueSoon) {
+      flags.putIfAbsent(id, () => ClientDue.dueSoon);
+    }
+  }
+  return flags;
+}
+
+/// Policies needing attention: in grace, due within [dueSoonDays] days,
+/// lapsed or expired. Lists you act on (in grace, due soon) are soonest
+/// first; lapsed and expired are most recent first.
 List<DueItem> collectDues(List<Policy> policies, DateTime today) {
   DueBucket? bucketOf(PolicyState state) {
     final due = state.nextDue;
     if (due == null) return null;
     return switch (state.status) {
       LiveStatus.lapsed => DueBucket.lapsed,
-      LiveStatus.inGrace => DueBucket.overdue,
-      LiveStatus.inForce when due == today => DueBucket.today,
+      LiveStatus.expired => DueBucket.expired,
+      LiveStatus.inGrace => DueBucket.inGrace,
       LiveStatus.inForce
-          when !due.isAfter(today.add(const Duration(days: 7))) =>
-        DueBucket.thisWeek,
-      LiveStatus.inForce
-          when !due.isAfter(today.add(const Duration(days: 30))) =>
-        DueBucket.thisMonth,
+          when !due.isAfter(today.add(const Duration(days: dueSoonDays))) =>
+        DueBucket.dueSoon,
       _ => null,
     };
   }
@@ -147,5 +181,16 @@ List<DueItem> collectDues(List<Policy> policies, DateTime today) {
           when bucketOf(state) != null)
         DueItem(policy, state, bucketOf(state)!),
   ];
-  return items..sort((a, b) => a.state.nextDue!.compareTo(b.state.nextDue!));
+  return items..sort((a, b) {
+    final byBucket = a.bucket.index.compareTo(b.bucket.index);
+    if (byBucket != 0) return byBucket;
+    final byDate = a.state.nextDue!.compareTo(b.state.nextDue!);
+    return a.bucket == DueBucket.lapsed || a.bucket == DueBucket.expired
+        ? -byDate
+        : byDate;
+  });
 }
+
+/// The items of one list, in that list's order.
+List<DueItem> duesIn(List<DueItem> items, DueBucket bucket) =>
+    items.where((item) => item.bucket == bucket).toList();

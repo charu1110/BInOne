@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../core/theme/app_colors.dart';
-import '../../core/utils/contact_links.dart';
 import '../../core/utils/dates.dart';
 import '../../core/utils/formatters.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/date_form_field.dart';
-import '../../shared/widgets/section_card.dart';
 import '../../shared/widgets/search_picker.dart';
 import '../../shared/widgets/success_snackbar.dart';
 import '../clients/data/clients_repository.dart';
@@ -17,6 +13,7 @@ import '../clients/domain/client.dart';
 import '../clients/domain/client_rules.dart';
 import 'follow_up.dart';
 import 'follow_ups_repository.dart';
+import '../../core/theme/app_icons.dart';
 
 /// Opens the follow-up form (new, or [initial] to edit) and saves it.
 /// [client] starts a new follow-up for that client.
@@ -48,96 +45,6 @@ Future<void> editFollowUp(
     }
   } catch (_) {
     messenger.showSnackBar(SnackBar(content: Text(l10n.errorNoConnection)));
-  }
-}
-
-/// Home card: who to call back — overdue first, then the coming week.
-class FollowUpsCard extends ConsumerWidget {
-  const FollowUpsCard({super.key, required this.clients, required this.today});
-
-  final List<Client> clients;
-  final DateTime today;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final all = ref.watch(followUpsProvider).value ?? const <FollowUp>[];
-    final open = openFollowUps(all, today);
-    final byId = {for (final c in clients) c.id: c};
-
-    return SectionCard(
-      title: l10n.followUpsTitle,
-      icon: Icons.phone_callback_outlined,
-      color: AppColors.info,
-      action: TextButton.icon(
-        onPressed: () => editFollowUp(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.followUpAdd),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (open.isEmpty) Text(l10n.followUpsNone),
-          for (final followUp in open)
-            Builder(
-              builder: (context) {
-                final client = byId[followUp.clientId];
-                final name = client?.name ?? followUp.name ?? '—';
-                final mobile = client?.mobile ?? followUp.mobile;
-                final overdue = followUp.date.isBefore(today);
-                return ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  onTap: () => editFollowUp(context, ref, initial: followUp),
-                  title: Text(
-                    followUp.isProspect ? l10n.followUpProspect(name) : name,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  subtitle: Text(
-                    [
-                      followUp.note,
-                      overdue
-                          ? l10n.followUpOverdue(formatDate(followUp.date))
-                          : l10n.duesInDays(
-                              followUp.date.difference(today).inDays,
-                            ),
-                    ].join(' · '),
-                    style: overdue
-                        ? const TextStyle(color: AppColors.danger)
-                        : null,
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (mobile != null)
-                        IconButton(
-                          tooltip: l10n.clientDetailsCall,
-                          icon: const Icon(Icons.call, color: AppColors.info),
-                          onPressed: () => launchUrl(
-                            callUri(mobile),
-                            mode: LaunchMode.externalApplication,
-                          ),
-                        ),
-                      IconButton(
-                        tooltip: l10n.followUpDone,
-                        icon: const Icon(
-                          Icons.check_circle_outline,
-                          color: AppColors.success,
-                        ),
-                        onPressed: () async {
-                          final repository = await ref.read(
-                            followUpsRepositoryProvider.future,
-                          );
-                          await repository.save(followUp.copyWith(done: true));
-                        },
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-        ],
-      ),
-    );
   }
 }
 
@@ -218,7 +125,7 @@ class _FollowUpDialogState extends State<_FollowUpDialog> {
         (v == null || v.trim().isEmpty) ? l10n.validationRequired : null;
 
     return AlertDialog(
-      title: Text(_initial == null ? l10n.followUpAdd : l10n.followUpEdit),
+      title: Text(_initial == null ? l10n.followUpNew : l10n.followUpEdit),
       content: Form(
         key: _formKey,
         child: SingleChildScrollView(
@@ -271,7 +178,7 @@ class _FollowUpDialogState extends State<_FollowUpDialog> {
                       decoration: InputDecoration(
                         labelText: l10n.followUpClient,
                         errorText: field.errorText,
-                        suffixIcon: const Icon(Icons.arrow_drop_down),
+                        suffixIcon: const Icon(AppIcons.arrowDropDown),
                       ),
                       isEmpty: _clientName == null,
                       child: Text(_clientName ?? ''),

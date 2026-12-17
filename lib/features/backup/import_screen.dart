@@ -17,6 +17,7 @@ import '../policies/presentation/source_picker.dart';
 import 'excel_files.dart';
 import 'import_rules.dart';
 import 'share_file.dart';
+import '../../core/theme/app_icons.dart';
 
 /// Brings an agent's existing book in from Excel: get the template, fill it
 /// (or paste into it), pick it, check the preview, import.
@@ -147,7 +148,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         children: [
           SectionCard(
             title: l10n.importStep1,
-            icon: Icons.download_outlined,
+            icon: AppIcons.downloadOutlined,
             color: AppColors.info,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,7 +157,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed: _shareTemplate,
-                  icon: const Icon(Icons.table_view_outlined),
+                  icon: const Icon(AppIcons.tableViewOutlined),
                   label: Text(l10n.importGetTemplate),
                 ),
               ],
@@ -164,7 +165,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           ),
           SectionCard(
             title: l10n.importStep2,
-            icon: Icons.upload_file_outlined,
+            icon: AppIcons.uploadFileOutlined,
             color: AppColors.money,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -173,7 +174,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 const SizedBox(height: 12),
                 FilledButton.tonalIcon(
                   onPressed: _busy ? null : _pick,
-                  icon: const Icon(Icons.folder_open),
+                  icon: const Icon(AppIcons.folderOpen),
                   label: Text(l10n.importChooseFile),
                 ),
               ],
@@ -182,7 +183,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           if (plan != null)
             SectionCard(
               title: l10n.importStep3,
-              icon: Icons.fact_check_outlined,
+              icon: AppIcons.factCheckOutlined,
               color: plan.canImport ? AppColors.success : AppColors.danger,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -244,7 +245,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                         onPressed: plan.canImport && _consent
                             ? () => _import(plan)
                             : null,
-                        icon: const Icon(Icons.playlist_add_check),
+                        icon: const Icon(AppIcons.playlistAddCheck),
                         label: Text(l10n.importButton(plan.policies.length)),
                       ),
                   ],

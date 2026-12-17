@@ -86,7 +86,7 @@ void main() {
       'c1': sampleClient('c1', 'Ravi Test'),
     }, today);
     expect(text, startsWith('Premium dues — 11-11-2026'));
-    expect(text, contains('*This week*'));
+    expect(text, contains('*Due in 30 days*'));
     expect(
       text,
       contains(
@@ -107,12 +107,21 @@ void main() {
       followUps: followUps,
     );
 
-    await tapOn(tester, find.widgetWithText(TextButton, 'Add'));
+    // The app-wide + button → Follow-up.
+    await tapOn(tester, find.byTooltip('Add'));
+    // Inside the + menu (Home has a Follow-up shortcut too).
+    await tapOn(
+      tester,
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.text('Follow-up'),
+      ),
+    );
     await tapOn(tester, find.text('New person'));
     await enterField(tester, 'Name', 'Meena Test');
     await enterField(tester, 'Mobile number', '9876500010');
     await enterField(tester, 'About', 'Term plan quote');
-    await tapOn(tester, find.text('Today'));
+    await tapOn(tester, find.widgetWithText(ActionChip, 'Today'));
     await tapOn(
       tester,
       find.descendant(
@@ -125,6 +134,7 @@ void main() {
     expect(saved.name, 'Meena Test');
     expect(saved.mobile, '+919876500010');
     expect(saved.date, todayInIndia());
+    // It's on Home's Today list.
     expect(find.text('Meena Test (new)'), findsOneWidget);
 
     await tapOn(tester, find.byTooltip('Done'));

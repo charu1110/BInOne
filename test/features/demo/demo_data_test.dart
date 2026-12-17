@@ -176,6 +176,9 @@ void main() {
     expect(app.codes.codes, hasLength(4));
     expect(app.policies.claims, hasLength(2));
 
+    // Wait for the "loaded" message to go; it covers the last row.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await tapOn(tester, find.text('Remove demo data'));
     await tapOn(
       tester,

@@ -1,84 +1,58 @@
 {
   "@@locale": "en",
-
   "appTitle": "BInOne",
-
   "navHome": "Home",
   "navClients": "Clients",
   "navPolicies": "Policies",
   "navDues": "Dues",
   "navMore": "More",
-
   "actionCancel": "Cancel",
   "actionDelete": "Delete",
   "actionRetry": "Try again",
   "actionSave": "Save",
   "validationRequired": "Required",
   "errorNoConnection": "Couldn't reach the server. Check your internet connection and try again.",
-
-  "dashboardGreetingMorning": "Good morning 👋",
-  "dashboardGreetingAfternoon": "Good afternoon 👋",
-  "dashboardGreetingEvening": "Good evening 👋",
-  "dashboardToCollect": "{amount} to collect in the next 30 days",
-  "@dashboardToCollect": {
-    "placeholders": {
-      "amount": {"type": "String", "example": "₹12,500"}
-    }
-  },
-  "dashboardAllCollected": "Nothing to collect in the next 30 days",
-  "dashboardTileClients": "Clients",
-  "dashboardTilePolicies": "Policies",
-  "dashboardTileDue": "Due in 30 days",
-  "dashboardTileLapsed": "Lapsed",
-  "dashboardComingUp": "Coming up",
-  "dashboardSeeAll": "See all",
-  "dashboardNothingDue": "No premiums due in the next 30 days 🎉",
-  "dashboardBook": "Your policies",
-  "dashboardBookEmpty": "Add a policy to see your mix of Life, Health and Motor.",
+  "dashboardGreetingMorning": "Good morning",
+  "dashboardGreetingAfternoon": "Good afternoon",
+  "dashboardGreetingEvening": "Good evening",
+  "homeNeedsYou": "{count, plural, =0{Nothing needs you today} =1{1 thing needs you today} other{{count} things need you today}}",
+  "@homeNeedsYou": {"placeholders": {"count": {"type": "int"}}},
+  "homeTileToday": "Today",
+  "homeTileInGrace": "In grace",
+  "backAgainToExit": "Press back again to exit",
   "dashboardFirstCodeTitle": "Start with your codes",
   "dashboardFirstCodeMessage": "Add the agency, partner or POSP codes you sell under. Clients and policies come next.",
   "dashboardFirstCodeAction": "Add your first code",
-
   "actionOk": "OK",
-
   "clientsEmptyTitle": "No clients yet",
   "clientsEmptyMessage": "Add your first client. Their family and policies will show together.",
   "clientsAdd": "Add client",
   "savedClient": "Client saved",
   "savedClientNew": "{name} added to your clients",
-  "@savedClientNew": {
-    "placeholders": {"name": {"type": "String"}}
-  },
+  "@savedClientNew": {"placeholders": {"name": {"type": "String"}}},
   "savedPolicy": "Policy saved",
   "savedPolicyNew": "Policy added. Dues and reminders are on.",
   "savedCode": "Code saved",
   "clientsPolicyCount": "{count, plural, =0{No policies} =1{1 policy} other{{count} policies}}",
-  "@clientsPolicyCount": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@clientsPolicyCount": {"placeholders": {"count": {"type": "int"}}},
   "listShowing": "Showing {shown} of {total}",
-  "@listShowing": {
-    "placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}
-  },
+  "@listShowing": {"placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}},
   "clientsSearch": "Search name or mobile",
   "clientsAllCodes": "All sources",
   "clientsAllClasses": "All classes",
   "clientClassLabel": "Class {name}",
-  "@clientClassLabel": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@clientClassLabel": {"placeholders": {"name": {"type": "String"}}},
   "clientsNoMatch": "No clients match your search.",
   "sourceOnline": "Online",
   "sourceOtherAgent": "Another agent",
   "clientFamilyOf": "Family of {name}",
-  "@clientFamilyOf": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
-
+  "clientsFamilyOfCount": "Family of {count}",
+  "@clientsFamilyOfCount": {"placeholders": {"count": {"type": "int"}}},
+  "clientsHeaderCounts": "{clients, plural, =1{1 client} other{{clients} clients}} · {families, plural, =0{no families} =1{1 family} other{{families} families}}",
+  "@clientsHeaderCounts": {"placeholders": {"clients": {"type": "int"}, "families": {"type": "int"}}},
+  "clientsBadgeDue": "Due",
+  "clientsBadgeGrace": "Grace",
+  "@clientFamilyOf": {"placeholders": {"name": {"type": "String"}}},
   "clientFormAddTitle": "Add client",
   "clientFormEditTitle": "Edit client",
   "clientFormName": "Full name",
@@ -86,20 +60,14 @@
   "clientFormMobileInvalid": "Enter a 10-digit mobile number",
   "clientFormDob": "Date of birth",
   "clientFormDobHint": "DD-MM-YYYY",
+  "clientFormUseHeadMobile": "Use {name}'s number ({mobile})",
+  "@clientFormUseHeadMobile": {"placeholders": {"name": {"type": "String"}, "mobile": {"type": "String"}}},
   "clientFormDobInvalid": "Enter a real date of birth as DD-MM-YYYY",
   "clientFormDobPick": "Pick from calendar",
   "clientFormJoiningFamily": "Joining the family of {name}",
-  "@clientFormJoiningFamily": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@clientFormJoiningFamily": {"placeholders": {"name": {"type": "String"}}},
   "clientFormRelation": "Relation to {name}",
-  "@clientFormRelation": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@clientFormRelation": {"placeholders": {"name": {"type": "String"}}},
   "clientFormGender": "Gender",
   "clientFormGenderRequired": "Choose a gender",
   "genderMale": "Male",
@@ -128,43 +96,21 @@
   "clientFormConsent": "The client agreed to share these details and have them stored in BInOne",
   "clientFormConsentRequired": "The client's consent is needed to save their details",
   "clientFormConsentRecorded": "Consent recorded on {date}",
-  "@clientFormConsentRecorded": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@clientFormConsentRecorded": {"placeholders": {"date": {"type": "String"}}},
   "clientFormDelete": "Delete client",
   "clientFormDeleteTitle": "Delete this client?",
   "clientFormDeleteMessage": "{name} and their details will be removed.",
-  "@clientFormDeleteMessage": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@clientFormDeleteMessage": {"placeholders": {"name": {"type": "String"}}},
   "clientFormDeleteBlocked": "{name} is the head of a family. Make someone else the head, or remove the members, before deleting.",
-  "@clientFormDeleteBlocked": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@clientFormDeleteBlocked": {"placeholders": {"name": {"type": "String"}}},
   "clientFormDeleteHasPolicies": "{name} has policies. Delete those policies before deleting the client.",
-  "@clientFormDeleteHasPolicies": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@clientFormDeleteHasPolicies": {"placeholders": {"name": {"type": "String"}}},
   "clientNotFound": "This client no longer exists.",
-
   "clientDetailsCall": "Call",
   "clientDetailsWhatsApp": "WhatsApp",
   "clientDetailsCouldNotOpen": "Couldn't open that app on this phone.",
   "clientDetailsAge": "Age {age} · Born {date}",
-  "@clientDetailsAge": {
-    "placeholders": {
-      "age": {"type": "int"},
-      "date": {"type": "String"}
-    }
-  },
+  "@clientDetailsAge": {"placeholders": {"age": {"type": "int"}, "date": {"type": "String"}}},
   "clientFormBasic": "Basic details",
   "clientFormRanking": "Class & your note",
   "clientDetailsRelatives": "Parents & spouse",
@@ -172,27 +118,33 @@
   "clientDetailsWork": "Work & income",
   "clientDetailsIds": "ID documents",
   "clientDetailsEdit": "Edit client",
-
   "familyTitle": "Family",
+  "followUpShort": "Follow-up",
+  "clientScan": "Scan",
+  "clientScanNew": "New policy from a document",
+  "clientScanNewHelp": "Photo or PDF — the form opens filled in for this client",
+  "clientScanUpdate": "Or update one of their policies",
   "familyNone": "Not part of a family yet. Add family members to see a household's policies together.",
   "familyHead": "Head of family",
   "familyRelationNotSet": "Relation not set",
   "familyAddMember": "Add family member",
   "familyAddNew": "Add a new client",
-  "familyChooseExisting": "Or choose an existing client",
-  "familyNoneFree": "All your other clients are already in a family.",
+  "familyChooseExisting": "Or search your clients",
+  "familyNoMatch": "No client matches.",
+  "familyNowIn": "Now in {name}'s family — will be moved",
+  "@familyNowIn": {"placeholders": {"name": {"type": "String"}}},
+  "familyHeadElsewhere": "Heads another family — move its members first",
+  "familyMoveTitle": "Move {name}?",
+  "@familyMoveTitle": {"placeholders": {"name": {"type": "String"}}},
+  "familyMoveMessage": "{name} is in {from}'s family now. Move them to {to}'s family?",
+  "@familyMoveMessage": {"placeholders": {"name": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
+  "familyMoveAction": "Move",
   "familyChangeRelation": "Change relation",
   "familyMakeHead": "Make head of family",
   "familyRemove": "Remove from family",
   "familyRelationTitle": "How is {name} related to {head}?",
-  "@familyRelationTitle": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "head": {"type": "String"}
-    }
-  },
+  "@familyRelationTitle": {"placeholders": {"name": {"type": "String"}, "head": {"type": "String"}}},
   "familyRelationSkip": "Skip",
-
   "relationSpouse": "Spouse (husband/wife)",
   "relationSon": "Son",
   "relationDaughter": "Daughter",
@@ -205,7 +157,6 @@
   "relationGrandson": "Grandson",
   "relationGranddaughter": "Granddaughter",
   "relationOther": "Other",
-
   "policiesEmptyTitle": "No policies yet",
   "policiesEmptyMessage": "Open a client and tap \"Add policy\". Policies from every company will appear here in one list.",
   "policiesGoToClients": "Go to clients",
@@ -213,32 +164,13 @@
   "policiesAllTypes": "All types",
   "policiesNoMatch": "No policies match your search.",
   "policyTileTitle": "{company} · {number}",
-  "@policyTileTitle": {
-    "placeholders": {
-      "company": {"type": "String"},
-      "number": {"type": "String"}
-    }
-  },
+  "@policyTileTitle": {"placeholders": {"company": {"type": "String"}, "number": {"type": "String"}}},
   "policyNextDue": "Next due {date}",
-  "@policyNextDue": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@policyNextDue": {"placeholders": {"date": {"type": "String"}}},
   "policyPremiumEvery": "{amount} {mode}",
-  "@policyPremiumEvery": {
-    "placeholders": {
-      "amount": {"type": "String"},
-      "mode": {"type": "String"}
-    }
-  },
+  "@policyPremiumEvery": {"placeholders": {"amount": {"type": "String"}, "mode": {"type": "String"}}},
   "policyYears": "{count, plural, =1{1 year} other{{count} years}}",
-  "@policyYears": {
-    "placeholders": {
-      "count": {"type": "int"}
-    }
-  },
-
+  "@policyYears": {"placeholders": {"count": {"type": "int"}}},
   "policyTypeLife": "Life",
   "policyTypeHealth": "Health",
   "policyTypeMotor": "Motor",
@@ -256,15 +188,10 @@
   "statusMatured": "Matured",
   "statusSurrendered": "Surrendered",
   "statusClaimed": "Claimed",
-
   "policyFormAddTitle": "Add policy",
   "policyFormEditTitle": "Edit policy",
   "policyFormProposer": "Proposer (pays the premium): {name}",
-  "@policyFormProposer": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@policyFormProposer": {"placeholders": {"name": {"type": "String"}}},
   "policyFormNumber": "Policy number *",
   "policyFormPlan": "Plan name / number (optional)",
   "policyFormType": "Policy type",
@@ -298,6 +225,9 @@
   "policyFormTerm": "Policy term (years)",
   "policyFormYearsInvalid": "Enter years from 1 to 100",
   "policyFormPptTooLong": "Can't be longer than the policy term",
+  "policyFormPptSameAsTerm": "Same as the policy term — that's Regular pay",
+  "policyFormPptHelp": "Must be shorter than the policy term",
+  "policyFormSwitchToRegular": "Switch to Regular pay",
   "policyFormMaturityType": "Maturity amount",
   "maturityGuaranteed": "Guaranteed",
   "maturityNonGuaranteed": "Non-guaranteed",
@@ -319,44 +249,51 @@
   "policyFormSectionPremium": "Premium",
   "policyFormSectionCover": "Cover & maturity",
   "policyFormSectionStatus": "Status & notes",
-  "occasionsTitle": "This week: birthdays & anniversaries",
-  "occasionBirthday": "{name} turns {age}",
-  "@occasionBirthday": {
-    "placeholders": {"name": {"type": "String"}, "age": {"type": "int"}}
-  },
-  "occasionAnniversary": "{name}'s policy: {years, plural, =1{1 year} other{{years} years}}",
-  "@occasionAnniversary": {
-    "placeholders": {"name": {"type": "String"}, "years": {"type": "int"}}
-  },
+  "accountSafeShort": "Saved online — sign in on any phone to get it back",
+  "exportHelp": "Your own copy: clients, policies, payments, claims",
+  "moreBusiness": "Business",
+  "tabDetails": "Details",
+  "tabDocs": "Docs",
+  "paymentsNoSchedule": "Single premium — nothing more to pay.",
+  "documentsSoon": "Policy PDFs and photos will be kept here once document scanning is on.",
+  "policyDetailsNominee": "Nominee",
+  "policyDetailsPlanTitle": "Plan",
+  "factNextDue": "Next due",
+  "factExpires": "Expires",
+  "tabPayments": "Paid · {count}",
+  "@tabPayments": {"placeholders": {"count": {"type": "int"}}},
+  "tabClaims": "Claims · {count}",
+  "@tabClaims": {"placeholders": {"count": {"type": "int"}}},
+  "policyNumberLine": "No. {number}",
+  "@policyNumberLine": {"placeholders": {"number": {"type": "String"}}},
+  "agendaToday": "Today",
+  "agendaDueToday": "Due today",
+  "quickAddTitle": "Add",
+  "quickAddPolicy": "Add policy",
+  "quickAddPolicyHelp": "Pick the client, then fill in the policy",
+  "quickAddFollowUp": "Follow-up",
+  "quickAddFollowUpHelp": "Remind me to call a client or a new person",
+  "quickAddImportHelp": "Bring in your existing book from Excel",
+  "quickAddScan": "Scan policy document",
+  "quickAddScanHelp": "Photo or PDF of the policy fills the form for you",
+  "quickAddWhoseClient": "Whose policy? Search client",
+  "followUpNew": "New follow-up",
+  "agendaBirthday": "Birthday · turns {age}",
+  "@agendaBirthday": {"placeholders": {"age": {"type": "int"}}},
   "occasionGreet": "Send greeting on WhatsApp",
   "greetBirthdayEn": "Happy birthday, {name} ji! 🎂 Wishing you good health, happiness and a wonderful year ahead.",
-  "@greetBirthdayEn": {
-    "placeholders": {"name": {"type": "String"}}
-  },
+  "@greetBirthdayEn": {"placeholders": {"name": {"type": "String"}}},
   "greetBirthdayHi": "जन्मदिन की हार्दिक शुभकामनाएँ, {name} जी! 🎂 आपका आने वाला साल स्वस्थ, खुशहाल और शानदार हो।",
-  "@greetBirthdayHi": {
-    "placeholders": {"name": {"type": "String"}}
-  },
-  "greetAnniversaryEn": "Dear {name} ji, your {company} policy {number} completes {years} years with you today. Thank you for your trust — I'm always here for any help.",
-  "@greetAnniversaryEn": {
-    "placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "years": {"type": "int"}}
-  },
-  "greetAnniversaryHi": "प्रिय {name} जी, आपकी {company} पॉलिसी {number} ने आज {years} वर्ष पूरे किए। आपके भरोसे के लिए धन्यवाद — किसी भी मदद के लिए मैं हमेशा उपलब्ध हूँ।",
-  "@greetAnniversaryHi": {
-    "placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "years": {"type": "int"}}
-  },
+  "@greetBirthdayHi": {"placeholders": {"name": {"type": "String"}}},
   "followUpsTitle": "Follow-ups",
   "followUpsNone": "Nothing to follow up. When someone says \"call me next week\", add it here.",
-  "followUpAdd": "Add",
   "followUpAddForClient": "Remind me to follow up",
   "followUpEdit": "Follow-up",
   "followUpSaved": "Follow-up saved",
   "followUpClient": "Client",
   "followUpNewPerson": "New person",
   "followUpProspect": "{name} (new)",
-  "@followUpProspect": {
-    "placeholders": {"name": {"type": "String"}}
-  },
+  "@followUpProspect": {"placeholders": {"name": {"type": "String"}}},
   "followUpNote": "About",
   "followUpNoteHint": "e.g. Term plan quote, renewal talk",
   "followUpDate": "When",
@@ -365,44 +302,28 @@
   "followUpIn3Days": "In 3 days",
   "followUpNextWeek": "Next week",
   "followUpOverdue": "Was due {date}",
-  "@followUpOverdue": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@followUpOverdue": {"placeholders": {"date": {"type": "String"}}},
   "followUpDone": "Done",
   "duesShare": "Share list",
   "duesShareTitle": "Premium dues — {date}",
-  "@duesShareTitle": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@duesShareTitle": {"placeholders": {"date": {"type": "String"}}},
   "morningTitle": "Good morning — today in BInOne",
   "morningDue": "{count, plural, =1{1 premium due today} other{{count} premiums due today}}",
-  "@morningDue": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@morningDue": {"placeholders": {"count": {"type": "int"}}},
   "morningLapsing": "{count, plural, =1{1 lapses today} other{{count} lapse today}}",
-  "@morningLapsing": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@morningLapsing": {"placeholders": {"count": {"type": "int"}}},
   "morningInGrace": "{count} in grace",
-  "@morningInGrace": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@morningInGrace": {"placeholders": {"count": {"type": "int"}}},
   "morningFollowUps": "{count, plural, =1{1 follow-up} other{{count} follow-ups}}",
-  "@morningFollowUps": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@morningFollowUps": {"placeholders": {"count": {"type": "int"}}},
   "morningOccasions": "{count, plural, =1{1 birthday or anniversary} other{{count} birthdays or anniversaries}}",
-  "@morningOccasions": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@morningOccasions": {"placeholders": {"count": {"type": "int"}}},
   "loginWhy": "Sign in with your mobile number. Your clients and policies stay safe and come back on any phone you sign in on.",
   "loginKeepData": "You've been using BInOne without signing in. Add your mobile number now so your data stays safe even if this phone is lost.",
   "loginPhone": "Your mobile number",
   "loginSendCode": "Send code",
   "loginCodeSent": "Enter the 6-digit code sent to {number}",
-  "@loginCodeSent": {
-    "placeholders": {"number": {"type": "String"}}
-  },
+  "@loginCodeSent": {"placeholders": {"number": {"type": "String"}}},
   "loginCode": "6-digit code",
   "loginCodeInvalid": "Enter the 6 digits from the SMS",
   "loginVerify": "Verify and continue",
@@ -412,16 +333,10 @@
   "loginFailed": "Couldn't sign in. Please try again.",
   "loginNotEnabled": "Sign-in by SMS isn't switched on for this app yet. (Firebase console: enable Phone sign-in and allow India under SMS region policy.)",
   "accountTitle": "Your account",
-  "accountSignedInAs": "Signed in as {number}",
-  "@accountSignedInAs": {
-    "placeholders": {"number": {"type": "String"}}
-  },
-  "accountSafe": "Your data is saved online under this number. Sign in with it on a new phone to get everything back.",
   "accountSignOut": "Sign out",
   "accountSignOutTitle": "Sign out?",
   "accountSignOutMessage": "Your data stays saved online. Sign in again with the same number to see it.",
   "dataTitle": "Your data",
-  "dataHelp": "Bring in clients and policies you already have, or download everything as an Excel file to keep your own copy.",
   "exportButton": "Export my data to Excel",
   "exportShareText": "BInOne data export",
   "exportFailed": "Couldn't make the Excel file. Please try again.",
@@ -447,31 +362,19 @@
   "importUnreadable": "Couldn't read that file. Save it as .xlsx and try again.",
   "importStep3": "3. Check and import",
   "importMissingColumns": "These columns are missing: {columns}. Use the template's headers.",
-  "@importMissingColumns": {
-    "placeholders": {"columns": {"type": "String"}}
-  },
+  "@importMissingColumns": {"placeholders": {"columns": {"type": "String"}}},
   "importSummary": "{policies, plural, =1{1 policy} other{{policies} policies}} ready, {clients, plural, =0{no new clients} =1{1 new client} other{{clients} new clients}}",
-  "@importSummary": {
-    "placeholders": {"policies": {"type": "int"}, "clients": {"type": "int"}}
-  },
+  "@importSummary": {"placeholders": {"policies": {"type": "int"}, "clients": {"type": "int"}}},
   "importIssues": "{count, plural, =1{1 row will be skipped:} other{{count} rows will be skipped:}}",
-  "@importIssues": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@importIssues": {"placeholders": {"count": {"type": "int"}}},
   "importIssueLine": "Row {row}: {problem}",
-  "@importIssueLine": {
-    "placeholders": {"row": {"type": "int"}, "problem": {"type": "String"}}
-  },
+  "@importIssueLine": {"placeholders": {"row": {"type": "int"}, "problem": {"type": "String"}}},
   "importFallback": "Rows without a matching code were sold under",
   "importConsent": "These clients agreed to let me keep their details (consent)",
   "importButton": "Import {count, plural, =1{1 policy} other{{count} policies}}",
-  "@importButton": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@importButton": {"placeholders": {"count": {"type": "int"}}},
   "importDone": "Imported {policies, plural, =1{1 policy} other{{policies} policies}} and {clients, plural, =1{1 new client} other{{clients} new clients}}",
-  "@importDone": {
-    "placeholders": {"policies": {"type": "int"}, "clients": {"type": "int"}}
-  },
+  "@importDone": {"placeholders": {"policies": {"type": "int"}, "clients": {"type": "int"}}},
   "importProblemName": "client name is empty",
   "importProblemDob": "date of birth is missing or wrong (DD-MM-YYYY)",
   "importProblemCompany": "company is empty",
@@ -488,15 +391,11 @@
   "renew": "Renew",
   "renewTitle": "Renew policy",
   "renewCurrentEnds": "This term ends on {date}. Check what changed, then save — last year is kept in the history.",
-  "@renewCurrentEnds": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@renewCurrentEnds": {"placeholders": {"date": {"type": "String"}}},
   "renewNewTerm": "New term",
   "renewStart": "New term starts on",
   "renewSwitched": "Switched from {insurer} (ported)",
-  "@renewSwitched": {
-    "placeholders": {"insurer": {"type": "String"}}
-  },
+  "@renewSwitched": {"placeholders": {"insurer": {"type": "String"}}},
   "renewNumberHelp": "Motor policies usually get a new number every year",
   "renewPremium": "Premium paid for the new term (₹)",
   "renewIdvHelp": "IDV usually drops a little every year — copy it from the new schedule",
@@ -504,23 +403,15 @@
   "renewClaimed": "Was there a claim this year?",
   "renewClaimFound": "A claim is recorded for this year",
   "renewNcb": "NCB {from}% → {to}%",
-  "@renewNcb": {
-    "placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}
-  },
+  "@renewNcb": {"placeholders": {"from": {"type": "int"}, "to": {"type": "int"}}},
   "renewPartExpiry": "{part}: new expiry",
-  "@renewPartExpiry": {
-    "placeholders": {"part": {"type": "String"}}
-  },
+  "@renewPartExpiry": {"placeholders": {"part": {"type": "String"}}},
   "renewPayment": "Premium payment",
   "renewSave": "Save renewal",
   "renewDone": "Renewed — covered till {date}",
-  "@renewDone": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@renewDone": {"placeholders": {"date": {"type": "String"}}},
   "bannerRevivable": "Usually revivable until {date} — check the policy terms",
-  "@bannerRevivable": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@bannerRevivable": {"placeholders": {"date": {"type": "String"}}},
   "claimsTitle": "Claims",
   "claimsNone": "No claims recorded.",
   "claimAdd": "Add claim",
@@ -540,60 +431,38 @@
   "claimClaimed": "Amount claimed (₹, optional)",
   "claimSettledAmount": "Amount settled (₹, optional)",
   "claimClaimedShort": "claimed {amount}",
-  "@claimClaimedShort": {
-    "placeholders": {"amount": {"type": "String"}}
-  },
+  "@claimClaimedShort": {"placeholders": {"amount": {"type": "String"}}},
   "claimSettledShort": "settled {amount}",
-  "@claimSettledShort": {
-    "placeholders": {"amount": {"type": "String"}}
-  },
+  "@claimSettledShort": {"placeholders": {"amount": {"type": "String"}}},
   "historyTitle": "Past years",
   "historyCover": "cover {amount}",
-  "@historyCover": {
-    "placeholders": {"amount": {"type": "String"}}
-  },
+  "@historyCover": {"placeholders": {"amount": {"type": "String"}}},
   "historyNcb": "NCB {percent}%",
-  "@historyNcb": {
-    "placeholders": {"percent": {"type": "int"}}
-  },
+  "@historyNcb": {"placeholders": {"percent": {"type": "int"}}},
   "historyBonus": "bonus {amount}",
-  "@historyBonus": {
-    "placeholders": {"amount": {"type": "String"}}
-  },
+  "@historyBonus": {"placeholders": {"amount": {"type": "String"}}},
   "policyFormUin": "Plan UIN (optional)",
   "policyFormUinHint": "IRDAI plan id, e.g. 512N304V02 — on the schedule or brochure",
   "motorChassis": "Chassis no. (last 5)",
   "motorEngine": "Engine no. (last 5)",
   "motorChassisShort": "Chassis …{value}",
-  "@motorChassisShort": {
-    "placeholders": {"value": {"type": "String"}}
-  },
+  "@motorChassisShort": {"placeholders": {"value": {"type": "String"}}},
   "motorEngineShort": "Engine …{value}",
-  "@motorEngineShort": {
-    "placeholders": {"value": {"type": "String"}}
-  },
+  "@motorEngineShort": {"placeholders": {"value": {"type": "String"}}},
   "motorFinancier": "Loan with (bank / finance company)",
   "motorFinancierHint": "Leave empty if the vehicle has no loan",
   "motorFinancedBy": "Loan: {name}",
-  "@motorFinancedBy": {
-    "placeholders": {"name": {"type": "String"}}
-  },
+  "@motorFinancedBy": {"placeholders": {"name": {"type": "String"}}},
   "motorTaxLine": "Premium before tax {base} + GST {tax}",
-  "@motorTaxLine": {
-    "placeholders": {"base": {"type": "String"}, "tax": {"type": "String"}}
-  },
+  "@motorTaxLine": {"placeholders": {"base": {"type": "String"}, "tax": {"type": "String"}}},
   "healthTpa": "Cashless help (TPA)",
   "healthTpaHint": "e.g. Medi Assist, or the insurer itself",
   "healthTpaHelpline": "24x7 helpline",
   "healthCallHelpline": "Call helpline {number}",
-  "@healthCallHelpline": {
-    "placeholders": {"number": {"type": "String"}}
-  },
+  "@healthCallHelpline": {"placeholders": {"number": {"type": "String"}}},
   "healthCardId": "Health card / member ID (optional)",
   "healthCardShort": "Card {id}",
-  "@healthCardShort": {
-    "placeholders": {"id": {"type": "String"}}
-  },
+  "@healthCardShort": {"placeholders": {"id": {"type": "String"}}},
   "vehicleCar": "Car",
   "vehicleTwoWheeler": "Two-wheeler",
   "vehicleGoods": "Goods vehicle",
@@ -631,46 +500,30 @@
   "motorPartPremium": "Premium for this part (₹, optional)",
   "motorPartExpiry": "Expiry date",
   "motorPartsTotal": "Parts add up to {amount}",
-  "@motorPartsTotal": {
-    "placeholders": {"amount": {"type": "String"}}
-  },
+  "@motorPartsTotal": {"placeholders": {"amount": {"type": "String"}}},
   "motorNotTaken": "Not taken",
   "motorIdv": "IDV — insured value (₹, optional)",
   "motorIdvShort": "IDV",
   "motorIdvHelp": "From the policy schedule",
   "motorNcb": "No-claim bonus (NCB)",
   "motorNextNcb": "Next year if no claim: {percent}%",
-  "@motorNextNcb": {
-    "placeholders": {"percent": {"type": "int"}}
-  },
+  "@motorNextNcb": {"placeholders": {"percent": {"type": "int"}}},
   "motorNcbProtected": "Next year if no claim: {percent}% (NCB protector keeps it after a claim)",
-  "@motorNcbProtected": {
-    "placeholders": {"percent": {"type": "int"}}
-  },
+  "@motorNcbProtected": {"placeholders": {"percent": {"type": "int"}}},
   "motorAddOns": "Add-ons",
   "motorExpiresIn": "{days, plural, =0{Expires today ({date})} =1{Expires tomorrow ({date})} other{Expires in {days} days ({date})}}",
-  "@motorExpiresIn": {
-    "placeholders": {"days": {"type": "int"}, "date": {"type": "String"}}
-  },
+  "@motorExpiresIn": {"placeholders": {"days": {"type": "int"}, "date": {"type": "String"}}},
   "motorExpired": "Expired on {date}",
-  "@motorExpired": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@motorExpired": {"placeholders": {"date": {"type": "String"}}},
   "motorNcbKeep": "Renew by {date} to keep the {percent}% NCB",
-  "@motorNcbKeep": {
-    "placeholders": {"date": {"type": "String"}, "percent": {"type": "int"}}
-  },
+  "@motorNcbKeep": {"placeholders": {"date": {"type": "String"}, "percent": {"type": "int"}}},
   "motorNcbLost": "NCB lost — not renewed within 90 days of expiry",
   "healthMembersTitle": "Members covered",
   "healthMembersOnlyProposer": "Only {name} is covered. For a family floater, add the others.",
-  "@healthMembersOnlyProposer": {
-    "placeholders": {"name": {"type": "String"}}
-  },
+  "@healthMembersOnlyProposer": {"placeholders": {"name": {"type": "String"}}},
   "healthAddMember": "Add member",
   "healthAddFamily": "{count, plural, =1{Add 1 family member} other{Add whole family ({count})}}",
-  "@healthAddFamily": {
-    "placeholders": {"count": {"type": "int"}}
-  },
+  "@healthAddFamily": {"placeholders": {"count": {"type": "int"}}},
   "healthAddMemberClient": "Pick a client",
   "healthAddMemberPerson": "Type a person",
   "healthAddMemberPersonHint": "For someone who isn't your client, e.g. a parent",
@@ -678,25 +531,19 @@
   "healthMemberRelation": "Relation to proposer",
   "healthMemberProposer": "Proposer",
   "healthMemberAge": "Age {age}",
-  "@healthMemberAge": {
-    "placeholders": {"age": {"type": "int"}}
-  },
+  "@healthMemberAge": {"placeholders": {"age": {"type": "int"}}},
   "healthMemberSumInsured": "Own sum insured (₹, only if not shared)",
   "healthMemberConditions": "Pre-existing illnesses (optional)",
   "healthMemberConditionsHint": "e.g. Diabetes, BP",
   "healthMemberHas": "Has: {conditions}",
-  "@healthMemberHas": {
-    "placeholders": {"conditions": {"type": "String"}}
-  },
+  "@healthMemberHas": {"placeholders": {"conditions": {"type": "String"}}},
   "healthBonus": "No-claim bonus earned (₹, optional)",
   "healthBonusHelp": "Extra cover added for claim-free years",
   "healthDeductible": "Deductible (₹, optional)",
   "healthPeriod": "Policy period",
   "healthWaitingTitle": "Waiting periods & limits",
   "healthWaitingSummary": "Usual values filled: {initial} days first, {ped} months for pre-existing illnesses, {specific} months for named diseases.",
-  "@healthWaitingSummary": {
-    "placeholders": {"initial": {"type": "String"}, "ped": {"type": "String"}, "specific": {"type": "String"}}
-  },
+  "@healthWaitingSummary": {"placeholders": {"initial": {"type": "String"}, "ped": {"type": "String"}, "specific": {"type": "String"}}},
   "healthWaitingChange": "Change / add porting & limits",
   "healthCoveredSince": "Continuously covered since",
   "healthCoveredSinceHelp": "Only if this policy was ported or continues an older one — waiting periods count from that first date. Leave empty for a new policy.",
@@ -705,9 +552,7 @@
   "healthPedWaiting": "Pre-existing illness waiting (months)",
   "healthSpecificWaiting": "Named diseases waiting (months)",
   "healthWaitingMax": "IRDAI allows at most {max} months",
-  "@healthWaitingMax": {
-    "placeholders": {"max": {"type": "int"}}
-  },
+  "@healthWaitingMax": {"placeholders": {"max": {"type": "int"}}},
   "healthNumberInvalid": "Enter a whole number",
   "healthCoPay": "Co-pay",
   "healthPercentInvalid": "Enter 0 to 100",
@@ -715,40 +560,24 @@
   "healthRoomRentHint": "e.g. Single private room",
   "healthTotalCover": "Health cover",
   "healthCoverBreakdown": "{sumInsured} sum insured + {bonus} bonus",
-  "@healthCoverBreakdown": {
-    "placeholders": {"sumInsured": {"type": "String"}, "bonus": {"type": "String"}}
-  },
+  "@healthCoverBreakdown": {"placeholders": {"sumInsured": {"type": "String"}, "bonus": {"type": "String"}}},
   "healthWaitingTimeline": "Waiting periods",
   "healthWaitingInitial": "Illnesses covered",
   "healthWaitingPed": "Pre-existing illnesses covered",
   "healthWaitingSpecific": "Named diseases covered",
   "healthWaitingMoratorium": "Claim can't be refused for non-disclosure",
   "healthFrom": "From {date}",
-  "@healthFrom": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@healthFrom": {"placeholders": {"date": {"type": "String"}}},
   "healthSince": "Since {date} ✓",
-  "@healthSince": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@healthSince": {"placeholders": {"date": {"type": "String"}}},
   "healthWaitingNote": "Counted from {date}. Accidents are covered from day one. Sum insured added later has its own waiting.",
-  "@healthWaitingNote": {
-    "placeholders": {"date": {"type": "String"}}
-  },
+  "@healthWaitingNote": {"placeholders": {"date": {"type": "String"}}},
   "policyFormDuplicateNumber": "This policy number already exists for {company}.",
-  "@policyFormDuplicateNumber": {
-    "placeholders": {
-      "company": {"type": "String"}
-    }
-  },
+  "@policyFormDuplicateNumber": {"placeholders": {"company": {"type": "String"}}},
   "clientPickerSearch": "Search clients",
   "clientPickerAddNew": "Add new client",
   "policyFormMaturesOn": "Matures on {date}",
-  "@policyFormMaturesOn": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@policyFormMaturesOn": {"placeholders": {"date": {"type": "String"}}},
   "policyFormBenefits": "Survival benefits (money-back payouts)",
   "policyFormAddBenefit": "Add payout",
   "benefitDate": "Payout date",
@@ -756,6 +585,10 @@
   "policyFormNominees": "Nominees",
   "policyFormAddNominee": "Add nominee",
   "nomineeName": "Nominee's name",
+  "nomineeFromFamilyTitle": "Is the nominee one of the family?",
+  "nomineeSomeoneElse": "Someone else",
+  "nomineeAge": "{age} yrs",
+  "@nomineeAge": {"placeholders": {"age": {"type": "int"}}},
   "personName": "Name",
   "personDob": "Date of birth",
   "nomineeRelation": "Relation to insured (optional)",
@@ -764,23 +597,11 @@
   "nomineeShareInvalid": "Enter a share from 1 to 100",
   "nomineeAppointee": "Appointee's name (nominee is under 18)",
   "nomineeSharesInvalid": "Nominee shares add up to {total}%. They must total 100%.",
-  "@nomineeSharesInvalid": {
-    "placeholders": {
-      "total": {"type": "int"}
-    }
-  },
+  "@nomineeSharesInvalid": {"placeholders": {"total": {"type": "int"}}},
   "nomineeSummary": "{share}%",
-  "@nomineeSummary": {
-    "placeholders": {
-      "share": {"type": "int"}
-    }
-  },
+  "@nomineeSummary": {"placeholders": {"share": {"type": "int"}}},
   "nomineeAppointeeSummary": "Appointee: {name}",
-  "@nomineeAppointeeSummary": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@nomineeAppointeeSummary": {"placeholders": {"name": {"type": "String"}}},
   "policyFormRiders": "Riders",
   "policyFormAddRider": "Add rider",
   "riderName": "Rider name",
@@ -792,16 +613,10 @@
   "policyFormDelete": "Delete policy",
   "policyFormDeleteTitle": "Delete this policy?",
   "policyFormDeleteMessage": "{company} · {number} will be removed.",
-  "@policyFormDeleteMessage": {
-    "placeholders": {
-      "company": {"type": "String"},
-      "number": {"type": "String"}
-    }
-  },
+  "@policyFormDeleteMessage": {"placeholders": {"company": {"type": "String"}, "number": {"type": "String"}}},
   "policyNotFound": "This policy no longer exists.",
   "actionAdd": "Add",
   "actionRemove": "Remove",
-
   "sourceSheetTitle": "Who sold this policy?",
   "sourceSheetOnlineHint": "PolicyBazaar, insurer's website…",
   "sourceSheetAgentHint": "Policy sold by another agent; you service it",
@@ -810,87 +625,51 @@
   "sourceAgentPhone": "Agent's mobile (optional)",
   "sourceAgentCode": "Agent's code (optional)",
   "sourceOnlineWith": "Online · {platform}",
-  "@sourceOnlineWith": {
-    "placeholders": {
-      "platform": {"type": "String"}
-    }
-  },
+  "@sourceOnlineWith": {"placeholders": {"platform": {"type": "String"}}},
   "sourceAgentLabel": "Agent: {name}",
-  "@sourceAgentLabel": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
+  "@sourceAgentLabel": {"placeholders": {"name": {"type": "String"}}},
   "sourceUnknownCode": "A deleted code",
-
   "policyDetailsEdit": "Edit policy",
   "policyDetailsPeople": "People",
-  "policyDetailsProposer": "Proposer",
   "policyDetailsInsured": "Insured",
   "policyDetailsPremium": "Premium",
-  "policyDetailsPayment": "Payment",
   "policyDetailsStart": "Start date",
   "policyDetailsTerm": "Policy term",
-  "policyDetailsPpt": "Pays premiums for",
   "policyDetailsMaturityDate": "Maturity date",
   "policyDetailsMaturityGuaranteed": "Maturity (guaranteed)",
   "policyDetailsMaturityAt4": "Maturity at 4% (not guaranteed)",
   "policyDetailsMaturityAt8": "Maturity at 8% (not guaranteed)",
   "policyDetailsPension": "Pension",
   "policyDetailsPensionStart": "Pension starts",
-  "policyDetailsKind": "Plan kind",
   "policyDetailsBenefits": "Benefits",
   "policyDetailsPayoutOn": "Payout on {date}",
-  "@policyDetailsPayoutOn": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@policyDetailsPayoutOn": {"placeholders": {"date": {"type": "String"}}},
   "policyDetailsSumAssured": "Sum assured",
   "policyDetailsPlan": "Plan",
-
   "clientPoliciesTitle": "Policies",
   "clientPoliciesEmpty": "No policies yet.",
   "clientAddPolicy": "Add policy",
-
   "statusAuto": "Auto (in force / grace / lapsed)",
   "statusInGrace": "In grace",
-  "policyFormPaidUpTo": "Premiums paid up to (optional)",
-  "policyFormPaidUpToHint": "Empty = paid every premium so far",
-
+  "policyFormPaidUpTo": "Last premium paid — its due date (optional)",
+  "policyFormPaidUpToHelp": "The due date of the most recent premium the client has paid. If they haven't paid the latest one, pick the one before. Leave empty if every premium so far is paid.",
+  "policyFormNextDuePreview": "Next due will be {date}",
+  "@policyFormNextDuePreview": {"placeholders": {"date": {"type": "String"}}},
+  "policyFormNoMoreDues": "All premiums are paid — nothing more due",
   "bannerNextDue": "Next premium due on {date}",
-  "@bannerNextDue": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@bannerNextDue": {"placeholders": {"date": {"type": "String"}}},
   "bannerNothingDue": "No premium due",
   "bannerInGrace": "Premium of {date} unpaid · {days, plural, =0{last day of grace} =1{1 day of grace left} other{{days} days of grace left}}",
-  "@bannerInGrace": {
-    "placeholders": {
-      "date": {"type": "String"},
-      "days": {"type": "int"}
-    }
-  },
+  "@bannerInGrace": {"placeholders": {"date": {"type": "String"}, "days": {"type": "int"}}},
   "bannerLapsed": "Premium of {date} not paid; grace ended {end}",
-  "@bannerLapsed": {
-    "placeholders": {
-      "date": {"type": "String"},
-      "end": {"type": "String"}
-    }
-  },
+  "@bannerLapsed": {"placeholders": {"date": {"type": "String"}, "end": {"type": "String"}}},
   "bannerMatured": "This policy has matured",
   "bannerClosed": "Set by you; no premiums tracked",
   "markPaid": "Mark paid",
   "remindWhatsApp": "Remind",
-
   "markPaidTitle": "Premium paid",
   "markPaidFor": "For the premium due on {date}",
-  "@markPaidFor": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@markPaidFor": {"placeholders": {"date": {"type": "String"}}},
   "markPaidOn": "Paid on *",
   "markPaidAmount": "Amount (₹) *",
   "markPaidMethod": "How was it paid?",
@@ -900,133 +679,42 @@
   "methodAutoDebit": "Auto-debit",
   "markPaidReceipt": "Receipt number (optional)",
   "markPaidDone": "Premium recorded ✓  Next due {date}",
-  "@markPaidDone": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
+  "@markPaidDone": {"placeholders": {"date": {"type": "String"}}},
   "markPaidDoneNoMore": "Premium recorded ✓  All premiums paid!",
-
   "paymentsTitle": "Payments",
   "paymentsEmpty": "No payments recorded yet.",
   "paymentDetails": "Due {due} · paid {paid} · {method}",
-  "@paymentDetails": {
-    "placeholders": {
-      "due": {"type": "String"},
-      "paid": {"type": "String"},
-      "method": {"type": "String"}
-    }
-  },
+  "@paymentDetails": {"placeholders": {"due": {"type": "String"}, "paid": {"type": "String"}, "method": {"type": "String"}}},
   "paymentRemove": "Remove this payment",
   "paymentRemoveTitle": "Remove this payment?",
   "paymentRemoveMessage": "The premium due on {date} will show as unpaid again.",
-  "@paymentRemoveMessage": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
-
-  "duesOverdue": "Overdue · in grace",
-  "duesToday": "Due today",
-  "duesThisWeek": "This week",
-  "duesThisMonth": "This month",
-  "duesLapsed": "Lapsed · needs revival",
-  "duesToCollect": "To collect in the next 30 days",
-  "duesAllClearTitle": "All clear! 🎉",
-  "duesAllClearMessage": "No premiums are due in the next 30 days.",
+  "@paymentRemoveMessage": {"placeholders": {"date": {"type": "String"}}},
   "duesInDays": "{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}",
-  "@duesInDays": {
-    "placeholders": {
-      "days": {"type": "int"}
-    }
-  },
+  "@duesInDays": {"placeholders": {"days": {"type": "int"}}},
   "duesGraceLeft": "{days, plural, =0{Last day of grace!} =1{1 day of grace left} other{{days} days of grace left}}",
-  "@duesGraceLeft": {
-    "placeholders": {
-      "days": {"type": "int"}
-    }
-  },
+  "@duesGraceLeft": {"placeholders": {"days": {"type": "int"}}},
   "duesWasDue": "Was due {date}",
-  "@duesWasDue": {
-    "placeholders": {
-      "date": {"type": "String"}
-    }
-  },
-
+  "@duesWasDue": {"placeholders": {"date": {"type": "String"}}},
   "reminderLanguageTitle": "Send the reminder in",
   "reminderEnglish": "English",
   "reminderHindi": "हिंदी (Hindi)",
   "reminderDueEn": "Namaste {name} ji, your {company} policy {number} premium of {amount} is due on {date}. Please pay on time to keep your policy active. Thank you.",
-  "@reminderDueEn": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "company": {"type": "String"},
-      "number": {"type": "String"},
-      "amount": {"type": "String"},
-      "date": {"type": "String"}
-    }
-  },
+  "@reminderDueEn": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
   "reminderOverdueEn": "Namaste {name} ji, your {company} policy {number} premium of {amount} was due on {date}. Please pay by {graceEnd} (last day of the grace period) to keep your policy active. Thank you.",
-  "@reminderOverdueEn": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "company": {"type": "String"},
-      "number": {"type": "String"},
-      "amount": {"type": "String"},
-      "date": {"type": "String"},
-      "graceEnd": {"type": "String"}
-    }
-  },
+  "@reminderOverdueEn": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}, "graceEnd": {"type": "String"}}},
   "reminderLapsedEn": "Namaste {name} ji, your {company} policy {number} has lapsed because the premium of {amount} due on {date} was not paid. Please contact me to revive it. Thank you.",
-  "@reminderLapsedEn": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "company": {"type": "String"},
-      "number": {"type": "String"},
-      "amount": {"type": "String"},
-      "date": {"type": "String"}
-    }
-  },
+  "@reminderLapsedEn": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
   "reminderDueHi": "नमस्ते {name} जी, आपकी {company} पॉलिसी {number} का {amount} प्रीमियम {date} को देय है। पॉलिसी चालू रखने के लिए कृपया समय पर भुगतान करें। धन्यवाद।",
-  "@reminderDueHi": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "company": {"type": "String"},
-      "number": {"type": "String"},
-      "amount": {"type": "String"},
-      "date": {"type": "String"}
-    }
-  },
+  "@reminderDueHi": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
   "reminderOverdueHi": "नमस्ते {name} जी, आपकी {company} पॉलिसी {number} का {amount} प्रीमियम {date} को देय था। पॉलिसी चालू रखने के लिए कृपया {graceEnd} (ग्रेस अवधि का अंतिम दिन) तक भुगतान करें। धन्यवाद।",
-  "@reminderOverdueHi": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "company": {"type": "String"},
-      "number": {"type": "String"},
-      "amount": {"type": "String"},
-      "date": {"type": "String"},
-      "graceEnd": {"type": "String"}
-    }
-  },
+  "@reminderOverdueHi": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}, "graceEnd": {"type": "String"}}},
   "reminderLapsedHi": "नमस्ते {name} जी, {date} को देय {amount} प्रीमियम न भरने के कारण आपकी {company} पॉलिसी {number} लैप्स हो गई है। इसे फिर से चालू करने के लिए कृपया मुझसे संपर्क करें। धन्यवाद।",
-  "@reminderLapsedHi": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "company": {"type": "String"},
-      "number": {"type": "String"},
-      "amount": {"type": "String"},
-      "date": {"type": "String"}
-    }
-  },
-
-
+  "@reminderLapsedHi": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
   "moreMyCodes": "My codes",
   "moreMyCodesSubtitle": "Agency, partner and POSP codes you sell under",
   "demoTitle": "Demo data (testing only)",
   "demoHelp": "Fill the app with {clients} made-up clients and {policies} policies (LIC, HDFC Life, Niva Bupa, HDFC Ergo, Star Health, Acko, Tata AIG) to try every screen. They are marked DEMO.",
-  "@demoHelp": {
-    "placeholders": {"clients": {"type": "int"}, "policies": {"type": "int"}}
-  },
+  "@demoHelp": {"placeholders": {"clients": {"type": "int"}, "policies": {"type": "int"}}},
   "demoLoad": "Load demo data",
   "demoReload": "Load demo data again",
   "demoLoadTitle": "Load demo data?",
@@ -1035,11 +723,9 @@
   "demoRemove": "Remove demo data",
   "demoRemoveMessage": "Delete every DEMO code, client and policy (and their payments)? Your own records stay.",
   "demoRemoved": "Demo data removed",
-
   "codesEmptyTitle": "No codes yet",
   "codesEmptyMessage": "Add the agency, partner or POSP codes you sell policies under.",
   "codesAdd": "Add code",
-
   "codeTypeAgent": "Agent",
   "codeTypePartner": "Partner",
   "codeTypePosp": "POSP",
@@ -1047,20 +733,9 @@
   "codeHolderSelf": "Me",
   "codeHolderFamily": "Family member",
   "codeTitle": "{type} · {number}",
-  "@codeTitle": {
-    "placeholders": {
-      "type": {"type": "String"},
-      "number": {"type": "String"}
-    }
-  },
+  "@codeTitle": {"placeholders": {"type": {"type": "String"}, "number": {"type": "String"}}},
   "codeHolderFamilyLabel": "{name} ({relation})",
-  "@codeHolderFamilyLabel": {
-    "placeholders": {
-      "name": {"type": "String"},
-      "relation": {"type": "String"}
-    }
-  },
-
+  "@codeHolderFamilyLabel": {"placeholders": {"name": {"type": "String"}, "relation": {"type": "String"}}},
   "codeFormAddTitle": "Add code",
   "codeFormEditTitle": "Edit code",
   "codeFormCompany": "Company",
@@ -1071,44 +746,404 @@
   "codeFormHolder": "Whose code is this?",
   "codeFormHolderName": "Family member's name",
   "codeFormHolderRelation": "Relation (e.g. Wife, Son)",
+  "codeFormShortName": "Short name (optional)",
+  "codeFormShortNameHint": "e.g. LIC main, Wife's HDFC — shown first everywhere",
   "codeFormNote": "Note (optional)",
   "codeFormNoteHint": "e.g. Under XYZ broker",
   "codeFormDuplicate": "You already have this code for {company}.",
-  "@codeFormDuplicate": {
-    "placeholders": {
-      "company": {"type": "String"}
-    }
-  },
+  "@codeFormDuplicate": {"placeholders": {"company": {"type": "String"}}},
   "codeFormDelete": "Delete code",
   "codeFormDeleteTitle": "Delete this code?",
   "codeFormDeleteMessage": "{company} · {number} will be removed.",
-  "@codeFormDeleteMessage": {
-    "placeholders": {
-      "company": {"type": "String"},
-      "number": {"type": "String"}
-    }
-  },
+  "@codeFormDeleteMessage": {"placeholders": {"company": {"type": "String"}, "number": {"type": "String"}}},
   "codeFormDeleteBlocked": "{count, plural, =1{1 policy is} other{{count} policies are}} sold under this code, so it can't be deleted.",
-  "@codeFormDeleteBlocked": {
-    "placeholders": {
-      "count": {"type": "int"}
-    }
-  },
+  "@codeFormDeleteBlocked": {"placeholders": {"count": {"type": "int"}}},
   "codeNotFound": "This code no longer exists.",
-  "codeShortLabel": "{company} · {number}",
-  "@codeShortLabel": {
-    "placeholders": {
-      "company": {"type": "String"},
-      "number": {"type": "String"}
-    }
-  },
-
+  "codeLabelWithWhose": "{whose} · {company} · {number}",
+  "@codeLabelWithWhose": {"placeholders": {"whose": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}}},
+  "codeDetails": "{company} · {type} · {number}",
+  "@codeDetails": {"placeholders": {"company": {"type": "String"}, "type": {"type": "String"}, "number": {"type": "String"}}},
+  "codeTitleNamed": "{name} — {title}",
+  "@codeTitleNamed": {"placeholders": {"name": {"type": "String"}, "title": {"type": "String"}}},
   "companyPickerSearch": "Search company",
   "companyPickerUseTyped": "Use \"{name}\"",
-  "@companyPickerUseTyped": {
-    "placeholders": {
-      "name": {"type": "String"}
-    }
-  },
-  "companyPickerNoResults": "No matching company. Type the full name to add it."
+  "@companyPickerUseTyped": {"placeholders": {"name": {"type": "String"}}},
+  "companyPickerNoResults": "No matching company. Type the full name to add it.",
+  "scanTitle": "Scan policy document",
+  "scanIntro": "Take a photo of each page of the policy, or choose the PDF the company sent. The details are read for you and the policy form opens filled in. You check everything before saving.",
+  "scanDocumentTitle": "Document",
+  "scanTakePhoto": "Take photo",
+  "scanAddPage": "Add page",
+  "scanFromGallery": "From gallery",
+  "scanChoosePdf": "Choose PDF",
+  "scanPdfChosen": "PDF chosen",
+  "scanPages": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@scanPages": {"placeholders": {"count": {"type": "int"}}},
+  "scanOnlyPolicyDocs": "Scan only policy papers (schedule, illustration, renewal notice). Don't scan Aadhaar, PAN, bank or medical papers.",
+  "scanConsent":"The client agrees to this document being read by Claude, an AI service by Anthropic. BInOne deletes the copy there right after reading.",
+  "scanRead": "Read document",
+  "scanReading": "Reading the document… this usually takes 20 to 60 seconds.",
+  "scanFoundTitle": "What was read",
+  "scanFactCompany": "Company",
+  "scanFactPlan": "Plan",
+  "scanFactNumber": "Policy no.",
+  "scanFactProposer": "Proposer",
+  "scanReaderNotes": "Please double-check:",
+  "scanWhoseTitle": "Whose policy is this?",
+  "scanAddAsClient": "Add {name} as a new client",
+  "@scanAddAsClient": {"placeholders": {"name": {"type": "String"}}},
+  "scanOtherClient": "Choose another client",
+  "scanAgain": "Scan another document",
+  "scanNothingTitle": "Nothing could be read",
+  "scanNothingHelp": "This doesn't look like an insurance document, or the pages weren't clear. Try the PDF from the company, or photos taken flat in good light.",
+  "scanProblemNotSetUp": "Scanning isn't switched on in this version of the app yet.",
+  "scanProblemSignIn": "Please sign out and sign in again, then try once more.",
+  "scanProblemTooLarge": "This file is too big (over 30 MB). Try photos of the main pages instead.",
+  "scanProblemDailyLimit": "Today's scan limit is used up. It starts again after midnight.",
+  "scanProblemNotReadable": "The document couldn't be read. Try a clearer photo in good light, or the PDF.",
+  "scanProblemNoConnection": "No internet connection, or the reply took too long. Please try again.",
+  "scanProblemFailed": "Something went wrong while reading. Please try again in a minute.",
+  "scanBannerTitle": "{count, plural, =1{Filled from the scan: 1 detail read} other{Filled from the scan: {count} details read}}",
+  "@scanBannerTitle": {"placeholders": {"count": {"type": "int"}}},
+  "scanBannerCheck": "Check every field against the document before saving — the reader can make mistakes.",
+  "scanBannerMissing": "Not found, please fill in: {fields}",
+  "@scanBannerMissing": {"placeholders": {"fields": {"type": "String"}}},
+  "scanGapCompany": "company",
+  "scanGapNumber": "policy number",
+  "scanGapStart": "start date",
+  "scanGapPremium": "premium",
+  "scanNoteInsuredSkipped": "{name}'s date of birth wasn't on the document, so they weren't added as the insured person.",
+  "@scanNoteInsuredSkipped": {"placeholders": {"name": {"type": "String"}}},
+  "scanNoteMemberSkipped": "{name} wasn't added as a member: no date of birth on the document.",
+  "@scanNoteMemberSkipped": {"placeholders": {"name": {"type": "String"}}},
+  "scanNoteSharesSplit": "Nominee shares weren't printed, so they were split equally.",
+  "homeLists": "Your lists",
+  "listsHelp": "Tap a list to see only those policies.",
+  "duesSummary": "{count, plural, =1{1 needs attention} other{{count} need attention}} · {amount} to collect",
+  "@duesSummary": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}}},
+  "duesSummaryNone": "Nothing due or in grace right now",
+  "policiesHeaderCount": "{count, plural, =1{1 policy} other{{count} policies}}",
+  "@policiesHeaderCount": {"placeholders": {"count": {"type": "int"}}},
+  "listInGrace": "In grace",
+  "listInGraceHelp": "Due date passed — can still be paid without a break",
+  "listInGraceEmpty": "Nobody is in grace",
+  "listDueSoon": "Due in 30 days",
+  "listDueSoonHelp": "Premiums and renewals coming up",
+  "listDueSoonEmpty": "Nothing due in the next 30 days",
+  "listLapsed": "Lapsed",
+  "listLapsedHelp": "Life policies not paid after grace — can usually be revived",
+  "listLapsedEmpty": "No lapsed policies",
+  "listExpired": "Expired",
+  "listExpiredHelp": "Motor and health policies not renewed in time",
+  "listExpiredEmpty": "No expired policies",
+  "listExpiredOn": "Expired on {date}",
+  "@listExpiredOn": {"placeholders": {"date": {"type": "String"}}},
+  "listNcbUntil": "renew by {date} to keep {percent}% NCB",
+  "@listNcbUntil": {"placeholders": {"date": {"type": "String"}, "percent": {"type": "int"}}},
+  "listFollowUpsHelp": "People to call back",
+  "followUpsOverdueCount": "{count} overdue",
+  "@followUpsOverdueCount": {"placeholders": {"count": {"type": "int"}}},
+  "followUpsOverdue": "Overdue",
+  "followUpsLater": "Coming up",
+  "followUpsEmptyTitle": "No follow-ups",
+  "duesShareAll": "Share all lists on WhatsApp",
+  "todayLapsesTonight": "Lapses tonight if not paid",
+  "todayExpiresTonight": "Expires tonight if not renewed",
+  "todayMaturity": "Matures today",
+  "todaySurvivalBenefit": "Money-back payout due today",
+  "todayFamilyBirthday": "Birthday · turns {age} · {holder}'s family",
+  "@todayFamilyBirthday": {"placeholders": {"age": {"type": "int"}, "holder": {"type": "String"}}},
+  "todayWedding": "Wedding anniversary · {years, plural, =1{1 year} other{{years} years}}",
+  "@todayWedding": {"placeholders": {"years": {"type": "int"}}},
+  "statusExpired": "Expired",
+  "bannerExpired": "Not renewed in time (was due {date}). Renew to restore cover.",
+  "@bannerExpired": {"placeholders": {"date": {"type": "String"}}},
+  "reminderExpiredEn": "Namaste {name} ji, your {company} policy {number} was not renewed and has expired ({date}). Please renew it as soon as possible so you stay covered — I can help. Thank you.",
+  "@reminderExpiredEn": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "date": {"type": "String"}}},
+  "reminderExpiredHi": "नमस्ते {name} जी, आपकी {company} पॉलिसी {number} रिन्यू नहीं हुई और समाप्त हो गई है ({date})। कृपया जल्द से जल्द रिन्यू करवाएँ ताकि आपका कवर बना रहे — मैं मदद कर दूँगा। धन्यवाद।",
+  "@reminderExpiredHi": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "date": {"type": "String"}}},
+  "greetFamilyBirthdayEn": "Dear {holder} ji, wishing {name} a very happy birthday! 🎂 May the year ahead bring good health and happiness to your family.",
+  "@greetFamilyBirthdayEn": {"placeholders": {"holder": {"type": "String"}, "name": {"type": "String"}}},
+  "greetFamilyBirthdayHi": "प्रिय {holder} जी, {name} को जन्मदिन की हार्दिक शुभकामनाएँ! 🎂 आपके परिवार के लिए आने वाला साल स्वस्थ और खुशहाल हो।",
+  "@greetFamilyBirthdayHi": {"placeholders": {"holder": {"type": "String"}, "name": {"type": "String"}}},
+  "greetWeddingEn": "Happy wedding anniversary, {name} ji! 💐 Wishing you both many more years of love and happiness together.",
+  "@greetWeddingEn": {"placeholders": {"name": {"type": "String"}}},
+  "greetWeddingHi": "शादी की सालगिरह की हार्दिक शुभकामनाएँ, {name} जी! 💐 आप दोनों का साथ यूँ ही खुशियों से भरा रहे।",
+  "@greetWeddingHi": {"placeholders": {"name": {"type": "String"}}},
+  "morningPayouts": "{count, plural, =1{1 maturity or payout} other{{count} maturities or payouts}}",
+  "@morningPayouts": {"placeholders": {"count": {"type": "int"}}},
+  "weddingAnniversary": "Wedding anniversary",
+  "clientFormWedding": "Wedding anniversary (optional)",
+  "clientFormWeddingPick": "Pick the wedding date",
+  "clientFormWeddingInvalid": "Enter a real date, not in the future (DD-MM-YYYY)",
+  "clientDetailsMarried": "Married {date} · {years, plural, =1{1 year} other{{years} years}}",
+  "@clientDetailsMarried": {"placeholders": {"date": {"type": "String"}, "years": {"type": "int"}}},
+  "statusAutoHelp": "Auto: the app works out In force, In grace, Lapsed or Expired from the payments you record. Paid-up, Surrendered and Claimed are decided by the company, so you set them here.",
+  "paidUpDialogTitle": "Mark as paid-up",
+  "paidUpDialogHelp": "Premiums have stopped and the cover continues at a reduced sum assured. The company's statement shows these dates.",
+  "paidUpLastPaid": "Last premium paid (its due date)",
+  "paidUpFup": "First unpaid premium (FUP) — optional",
+  "paidUpFupIfUnknown": "If not known, leave empty: the app uses {date}.",
+  "@paidUpFupIfUnknown": {"placeholders": {"date": {"type": "String"}}},
+  "paidUpDateInvalid": "Enter a real date (DD-MM-YYYY), not in the future",
+  "paidUpFupBeforeLastPaid": "The FUP comes after the last paid premium",
+  "paidUpConfirm": "Mark paid-up",
+  "paidUpChangeDates": "Change dates",
+  "paidUpFupLabel": "First unpaid premium (FUP): {date}",
+  "@paidUpFupLabel": {"placeholders": {"date": {"type": "String"}}},
+  "paidUpPremiumsPaid": "Premiums paid: {paid} of {payable}",
+  "@paidUpPremiumsPaid": {"placeholders": {"paid": {"type": "int"}, "payable": {"type": "int"}}},
+  "paidUpPremiumsPaidCount": "Premiums paid: {paid}",
+  "@paidUpPremiumsPaidCount": {"placeholders": {"paid": {"type": "int"}}},
+  "paidUpEstimate": "Paid-up sum assured ≈ {amount} plus bonus already earned (estimate — the company's statement decides)",
+  "@paidUpEstimate": {"placeholders": {"amount": {"type": "String"}}},
+  "paidUpMayHaveNoValue": "{years, plural, =0{Not even 1 full year} =1{Only 1 full year} other{Only {years} full years}} of premiums paid — many plans need 2–3 years before any paid-up value. Check with the company.",
+  "@paidUpMayHaveNoValue": {"placeholders": {"years": {"type": "int"}}},
+  "paidUpRevivable": "Can usually be revived (back to full cover) until {date}",
+  "@paidUpRevivable": {"placeholders": {"date": {"type": "String"}}},
+  "paidUpRevivalOver": "The usual revival period ended on {date}",
+  "@paidUpRevivalOver": {"placeholders": {"date": {"type": "String"}}},
+  "bannerPaidUp": "Premiums have stopped; the cover continues at a reduced sum assured.",
+  "moneyTitle": "Money",
+  "moneyPaid": "Paid so far",
+  "moneyToPay": "Still to pay",
+  "moneyAbout": "about {amount}",
+  "@moneyAbout": {"placeholders": {"amount": {"type": "String"}}},
+  "moneyPremiumsOf": "{paid} of {total} premiums",
+  "@moneyPremiumsOf": {"placeholders": {"paid": {"type": "int"}, "total": {"type": "int"}}},
+  "moneyPremiumsCount": "{count, plural, =1{1 premium} other{{count} premiums}}",
+  "@moneyPremiumsCount": {"placeholders": {"count": {"type": "int"}}},
+  "moneyAllPaid": "All paid ✓",
+  "moneyComingBack": "Money coming back",
+  "moneyMaturity": "Maturity",
+  "moneyMoneyBack": "Money-back",
+  "moneyNext": "next",
+  "moneyReceived": "received",
+  "moneyTotal": "Total coming back",
+  "moneyTotalAtLeast": "Total coming back (at least)",
+  "moneyPensionFrom": "from {date}",
+  "@moneyPensionFrom": {"placeholders": {"date": {"type": "String"}}},
+  "payoutsClientTitle": "Payouts coming",
+  "payoutsFamilyTitle": "Family payouts coming",
+  "payoutsTotal": "{amount} still to come",
+  "@payoutsTotal": {"placeholders": {"amount": {"type": "String"}}},
+  "listPayouts": "Money-backs & maturities",
+  "listPayoutsHelp": "Payouts to clients in the next 30 days",
+  "payoutsSoon": "Next 30 days",
+  "payoutsThisYear": "Later in the next 12 months",
+  "payoutsHelp": "Money-backs and maturities coming to your clients. Call them before the money arrives.",
+  "payoutsEmptyTitle": "No payouts in the next 12 months",
+  "payoutsTellClient": "Tell the client on WhatsApp",
+  "payoutMoneyBackEn": "Namaste {name} ji, good news! Your {company} policy {number} has a money-back of {amount} due on {date}. Please keep your bank details updated with the company. Call me for any help.",
+  "@payoutMoneyBackEn": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "payoutMoneyBackHi": "नमस्ते {name} जी, खुशखबरी! आपकी {company} पॉलिसी {number} का {amount} का मनी-बैक {date} को मिलने वाला है। कृपया कंपनी के पास अपने बैंक विवरण अपडेट रखें। किसी भी मदद के लिए मुझे कॉल करें।",
+  "@payoutMoneyBackHi": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "payoutMaturityEn": "Namaste {name} ji, good news! Your {company} policy {number} matures on {date} — about {amount}. Please keep your bank details updated with the company. Let's also talk about where to invest it.",
+  "@payoutMaturityEn": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "payoutMaturityHi": "नमस्ते {name} जी, खुशखबरी! आपकी {company} पॉलिसी {number} {date} को मैच्योर हो रही है — लगभग {amount}। कृपया कंपनी के पास अपने बैंक विवरण अपडेट रखें। इसे कहाँ निवेश करें, इस पर भी बात कर लेते हैं।",
+  "@payoutMaturityHi": {"placeholders": {"name": {"type": "String"}, "company": {"type": "String"}, "number": {"type": "String"}, "amount": {"type": "String"}, "date": {"type": "String"}}},
+  "scanUpdateTitle": "Update from document",
+  "scanUpdateIntro": "Scan the benefit illustration or policy schedule of this policy. The app shows what it would add or change — you tick what to keep.",
+  "scanUpdateDocsHelp": "Got the benefit illustration or schedule? Scan it to add the money-backs, maturity and plan details to this policy.",
+  "scanUpdateHelp": "Tick what to save. Empty fields are ticked for you; changes to saved values are up to you.",
+  "scanUpdateNow": "Now",
+  "scanUpdateDocument": "Document",
+  "scanUpdateNothingSaved": "— (not saved yet)",
+  "scanUpdateGuaranteed": "guaranteed",
+  "scanUpdateSumAssured": "Sum assured",
+  "scanUpdatePremium": "Premium",
+  "scanUpdatePpt": "Premium paying term",
+  "scanUpdateApply": "{count, plural, =1{Save 1 change} other{Save {count} changes}}",
+  "@scanUpdateApply": {"placeholders": {"count": {"type": "int"}}},
+  "scanUpdateSaved": "Policy updated from the document",
+  "scanUpdateNothingTitle": "Nothing new",
+  "scanUpdateNothingHelp": "This document has nothing that isn't already saved on this policy.",
+  "scanNotePayoutsNoStart": "Money-backs were listed by policy year, but the start date wasn't found — add them after filling in the start date.",
+  "reportsTitle": "Reports (PDF)",
+  "reportsMoreSubtitle": "Any client, family or list as a PDF to share or print",
+  "reportsHelp": "Each report is made on this phone as a PDF. Share it on WhatsApp, save it, or print it from a PDF app.",
+  "reportsNameOnReports": "Name on reports",
+  "reportsNameNotSet": "Not set — reports show \"BInOne\" and your phone number",
+  "reportsNameHelp": "Shown at the top of every report page, with your phone number.",
+  "reportsYourName": "Your name",
+  "reportsFirm": "Firm / agency name (optional)",
+  "reportsNameSaved": "Saved",
+  "reportsForClient": "For a client (to give them)",
+  "reportsOneClient": "One client's policies",
+  "reportsOneClientHelp": "Policies, cover, premiums, money-backs and nominees",
+  "reportsFamily": "A whole family",
+  "reportsFamilyHelp": "Every member's policies and the family's payouts",
+  "reportsNext12Months": "Next 12 months",
+  "reportsNext5Years": "Next 5 years",
+  "reportsAllComing": "All still to come",
+  "reportsLists": "Lists (for you)",
+  "reportsPolicyCount": "{count, plural, =0{No policies} =1{1 policy} other{{count} policies}}",
+  "@reportsPolicyCount": {"placeholders": {"count": {"type": "int"}}},
+  "reportsChoosePolicies": "Policies by company, type or code",
+  "reportsChooseHelp": "Tick what you want; nothing ticked means all.",
+  "reportsCompany": "Company",
+  "reportsCode": "Sold under code",
+  "reportsMakePdf": "{count, plural, =0{No policies match} =1{Make PDF of 1 policy} other{Make PDF of {count} policies}}",
+  "@reportsMakePdf": {"placeholders": {"count": {"type": "int"}}},
+  "reportsAllPolicies": "All policies",
+  "reportsClientPdf": "Report (PDF)",
+  "reportsJustClient": "Only {name}",
+  "@reportsJustClient": {"placeholders": {"name": {"type": "String"}}},
+  "reportsWholeFamily": "Whole family ({count} people)",
+  "@reportsWholeFamily": {"placeholders": {"count": {"type": "int"}}},
+  "reportMaking": "Making the PDF…",
+  "reportFailed": "The PDF couldn't be made. Please try again.",
+  "reportSend": "Send",
+  "reportSave": "Save to phone",
+  "reportSaved": "PDF saved",
+  "reportSaveFailed": "The PDF couldn't be saved. Please try again.",
+  "reportGeneratedOn": "Made with BInOne on",
+  "reportPageOf": "Page {page} of {total}",
+  "@reportPageOf": {"placeholders": {"page": {"type": "int"}, "total": {"type": "int"}}},
+  "reportCustomerNote": "Prepared by your insurance advisor from the details on record. The insurance company's documents are final.",
+  "reportClientSubtitle": "Your insurance policies",
+  "reportFamilyTitle": "{name} family",
+  "@reportFamilyTitle": {"placeholders": {"name": {"type": "String"}}},
+  "reportFamilySubtitle": "{count} people · insurance policies",
+  "@reportFamilySubtitle": {"placeholders": {"count": {"type": "int"}}},
+  "reportPolicies": "Policies",
+  "reportClients": "Clients",
+  "reportLifeCover": "Life cover",
+  "reportHealthCover": "Health cover",
+  "reportVehicles": "Vehicles insured",
+  "reportYearlyPremium": "Premium per year",
+  "reportPaidSoFar": "Premiums paid so far (about)",
+  "reportMoneyToCome": "Money still to come",
+  "reportPoliciesTitle": "Policies",
+  "reportPayoutsTitle": "Money-backs & maturity",
+  "reportNomineesTitle": "Nominees",
+  "reportMember": "Name",
+  "reportClient": "Client",
+  "reportPhone": "Phone",
+  "reportPolicy": "Policy",
+  "reportType": "Type",
+  "reportStart": "Start",
+  "reportPremium": "Premium",
+  "reportCover": "Cover",
+  "reportStatus": "Status",
+  "reportDate": "Date",
+  "reportWhat": "What",
+  "reportAmount": "Amount",
+  "reportNominee": "Nominee",
+  "reportRelation": "Relation",
+  "reportShare": "Share",
+  "reportStillToCome": "Still to come",
+  "reportNextDue": "next due {date}",
+  "@reportNextDue": {"placeholders": {"date": {"type": "String"}}},
+  "reportNoPolicies": "No policies.",
+  "reportPeriod": "{from} to {to}",
+  "@reportPeriod": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "reportPayoutsCount": "Payouts",
+  "reportTotal": "Total",
+  "reportByYear": "By year",
+  "reportYear": "Year",
+  "reportAsOn": "As on {date}",
+  "@reportAsOn": {"placeholders": {"date": {"type": "String"}}},
+  "reportPremiumTotal": "Premiums",
+  "reportDueDate": "Due date",
+  "reportNothingInList": "Nothing in this list right now.",
+  "reportPaidUpTitle": "Paid-up policies",
+  "reportFup": "FUP",
+  "reportPaidUpCover": "Paid-up cover",
+  "reportRevivableUntil": "Revive by",
+  "loginGoogle": "Continue with Google",
+  "loginOrPhone": "or use your mobile number",
+  "loginGoogleNotSetUp": "Google sign-in isn't switched on for this app yet. Please try the mobile number, or ask for help.",
+  "accountGoogle": "Signed in with Google",
+  "accountSignedInPhone": "Signed in with your mobile number",
+  "lockTitle": "BInOne is locked",
+  "lockHelp": "Use your fingerprint or your phone's screen lock to open it.",
+  "lockUnlock": "Unlock",
+  "lockReason": "Unlock BInOne",
+  "lockConfirmReason": "Confirm it's you",
+  "lockSetting": "App lock",
+  "lockSettingHelp": "Fingerprint or phone PIN when BInOne opens",
+  "lockNotAvailable": "Set a screen lock or fingerprint in your phone's settings first.",
+  "lockTurnedOn": "App lock is on",
+  "lockTurnedOff": "App lock is off",
+  "privacyTitle": "Privacy",
+  "privacyPolicy": "Privacy policy",
+  "privacyUpdated": "Last updated {date}",
+  "@privacyUpdated": {"placeholders": {"date": {"type": "String"}}},
+  "privacyWhoTitle": "Who this is for",
+  "privacyWho": "BInOne helps insurance agents keep their clients' policies in one place. You, the agent, decide what to record about your clients; BInOne stores it for you and shows it only to you.",
+  "privacyWhatTitle": "What is stored",
+  "privacyWhat": "Your sign-in (Google account email or mobile number); the clients, families, policies, payments, claims and follow-ups you add; your name for reports. PAN and Aadhaar are optional, saved only with the client's consent, and shown masked. Health details you note are visible only to you.",
+  "privacyWhereTitle": "Where it is kept",
+  "privacyWhere": "In Google Firebase (Cloud Firestore, Mumbai region), protected in transit and at rest. Security rules let only your account read or change your records — no other agent can see them. App lock (fingerprint or phone PIN) protects the app on your phone.",
+  "privacyScanTitle": "Scanned documents",
+  "privacyScan": "When you scan a policy document, it is sent securely to Anthropic's Claude AI to read the details, only after you confirm the client agrees. BInOne deletes the copy there right after reading and keeps none itself. Anthropic may keep request data for a limited time for safety checks under its own terms.",
+  "privacyCrashTitle": "Crash reports",
+  "privacyCrash": "If the app breaks, a crash report (the error and where in the app it happened) goes to Firebase Crashlytics so it can be fixed. It contains no client data.",
+  "privacyNeverTitle": "What we never do",
+  "privacyNever": "No ads. Your data is not sold or shared with insurance companies, other agents or anyone else. BInOne never asks for or stores your passwords for insurer portals.",
+  "privacyConsentTitle": "Your clients' consent",
+  "privacyConsent": "Add a client only with their consent (the app records when). Under India's Digital Personal Data Protection Act 2023, they can ask you to correct or delete their details, and you can do so in the app.",
+  "privacyRightsTitle": "Your rights",
+  "privacyRights": "Get a copy of everything: More → Export my data. Correct anything by editing it. Delete everything, including your account: More → Delete my account and data.",
+  "privacyContactTitle": "Contact",
+  "privacyContact": "Questions or data requests: {email}",
+  "@privacyContact": {"placeholders": {"email": {"type": "String"}}},
+  "deleteAccount": "Delete my account and data",
+  "deleteAccountHelp": "Removes everything you saved, for good",
+  "deleteAccountTitle": "Delete everything?",
+  "deleteAccountMessage": "This permanently deletes your account and every client, policy, payment, claim and follow-up you saved. It cannot be undone.\n\nTip: first save a copy with More → Export my data.",
+  "deleteWord": "DELETE",
+  "deleteTypeWord": "Type {word} to confirm",
+  "@deleteTypeWord": {"placeholders": {"word": {"type": "String"}}},
+  "deleteForever": "Delete forever",
+  "deleteSignInAgainTitle": "Please sign in again first",
+  "deleteSignInAgain": "For your safety, deleting needs a fresh sign-in. Sign out, sign in again, and then delete within a few minutes.",
+  "deleteFailed": "Couldn't delete everything. Check the internet connection and try again.",
+  "privacyAccessTitle": "Who can see your data",
+  "privacyAccess": "Other agents never can — the database's security rules stop them. The people who run BInOne can technically reach the database to keep it working, as with any app; they look at your records only when you ask for help, and their accounts are protected with 2-step verification.",
+  "scanProblemNotAllowed": "Scanning isn't switched on for your account yet. Ask BInOne support to add you.",
+  "privacyPurposeTitle": "Why it is used",
+  "privacyPurpose": "Only to run BInOne for you: show your clients and policies, work out dues and reminders, make your reports, and read documents you choose to scan. Never for advertising, profiling or selling.",
+  "privacySharingTitle": "Service providers we use",
+  "privacySharing": "Google (Firebase): sign-in, the database (Mumbai, India) and crash reports. Cloudflare: runs the small server that passes scanned documents on; it stores nothing. Anthropic (USA): its Claude AI reads documents you scan. Each is bound by its own terms to protect the data. Some of this happens outside India, which India's data protection law allows unless the Government restricts a country.",
+  "privacyRetentionTitle": "How long it is kept",
+  "privacyRetention": "Your records stay as long as your account exists. When you delete your account, they are removed from the database at once; Google clears its own copies within its standard deletion time. Scanned documents are deleted right after reading (at most one hour). Crash reports are kept for up to 90 days.",
+  "privacySecurityTitle": "How it is protected",
+  "privacySecurity": "Everything travels encrypted (HTTPS) and is stored encrypted by Google. Security rules let each agent reach only their own records. App lock adds your fingerprint or phone PIN. No system is perfectly secure; if a breach ever affected your data, we would tell you and the authorities as the law requires.",
+  "privacyChildrenTitle": "Children",
+  "privacyChildren": "BInOne is for insurance professionals aged 18 or over. Agents may record a client's children (for example as insured persons or nominees) only with a parent's or guardian's consent.",
+  "privacyGrievanceTitle": "Questions and complaints",
+  "privacyGrievance": "To ask a question, correct something, or complain about how your data is handled, write to {email}. We reply as soon as possible and within the time the law sets. If you are not satisfied, you can approach the Data Protection Board of India.",
+  "@privacyGrievance": {"placeholders": {"email": {"type": "String"}}},
+  "privacyGrievanceNoEmail": "To ask a question, correct something, or complain about how your data is handled, contact the person who gave you BInOne. If you are not satisfied, you can approach the Data Protection Board of India.",
+  "privacyChangesTitle": "Changes to this policy",
+  "privacyChanges": "If this policy changes, the new version appears here with a new date. Big changes will also be shown when you open the app.",
+  "waitingTitle": "Almost there",
+  "waitingHelp": "BInOne is invite-only for now. Ask to join and you'll get in as soon as you're approved — this screen opens the app by itself.",
+  "waitingSentTitle": "Request sent",
+  "waitingSentHelp": "You'll get in as soon as you're approved. Keep this screen open or come back later.",
+  "waitingSignedInAs": "Signed in as {who}",
+  "@waitingSignedInAs": {"placeholders": {"who": {"type": "String"}}},
+  "waitingName": "Your name (so they know who you are)",
+  "waitingRequest": "Ask to join",
+  "approveTitle": "Approve agents",
+  "approveMoreSubtitle": "Who may use BInOne",
+  "approveHelp": "BInOne is invite-only. Approve people who asked to join, or add someone by the Gmail address or mobile number they sign in with. Approved people can also scan documents.",
+  "approveWaiting": "{count, plural, =0{Waiting} other{Waiting · {count}}}",
+  "@approveWaiting": {"placeholders": {"count": {"type": "int"}}},
+  "approveNobodyWaiting": "Nobody is waiting.",
+  "approveApprove": "Approve",
+  "approveDecline": "Decline",
+  "approveDone": "Approved",
+  "approveDeclined": "Declined",
+  "approveAddTitle": "Add someone",
+  "approveAddLabel": "Gmail address or mobile number",
+  "approveInvalid": "Enter a Gmail address or a 10-digit mobile number",
+  "approveApproved": "{count, plural, =0{Approved} other{Approved · {count}}}",
+  "@approveApproved": {"placeholders": {"count": {"type": "int"}}},
+  "approveRemoveTitle": "Remove access?",
+  "approveRemoveMessage": "{who} won't be able to open BInOne any more. Their saved data stays, and comes back if you approve them again.",
+  "@approveRemoveMessage": {"placeholders": {"who": {"type": "String"}}},
+  "approveRemoved": "Access removed"
 }

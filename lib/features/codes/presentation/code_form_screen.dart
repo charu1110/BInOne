@@ -13,6 +13,7 @@ import '../domain/agency_code.dart';
 import '../domain/code_rules.dart';
 import 'code_labels.dart';
 import 'company_picker.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Adds a new code, or edits the code with [codeId].
 class CodeFormScreen extends ConsumerWidget {
@@ -79,6 +80,9 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
   late final _holderRelationController = TextEditingController(
     text: widget.initial?.holderRelation,
   );
+  late final _shortNameController = TextEditingController(
+    text: widget.initial?.shortName,
+  );
   late final _noteController = TextEditingController(
     text: widget.initial?.note,
   );
@@ -97,6 +101,7 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
     _numberController.dispose();
     _holderNameController.dispose();
     _holderRelationController.dispose();
+    _shortNameController.dispose();
     _noteController.dispose();
     super.dispose();
   }
@@ -113,6 +118,7 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
       holder: _holder,
       holderName: cleanOptional(_holderNameController.text),
       holderRelation: cleanOptional(_holderRelationController.text),
+      shortName: cleanOptional(_shortNameController.text),
       note: cleanOptional(_noteController.text),
     );
 
@@ -230,7 +236,7 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
             IconButton(
               tooltip: l10n.codeFormDelete,
               onPressed: _saving ? null : _delete,
-              icon: const Icon(Icons.delete_outline),
+              icon: const Icon(AppIcons.deleteOutline),
             ),
         ],
       ),
@@ -256,7 +262,7 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
                     decoration: InputDecoration(
                       labelText: l10n.codeFormCompany,
                       errorText: field.errorText,
-                      suffixIcon: const Icon(Icons.arrow_drop_down),
+                      suffixIcon: const Icon(AppIcons.arrowDropDown),
                     ),
                     isEmpty: field.value == null,
                     child: Text(field.value?.name ?? ''),
@@ -332,6 +338,15 @@ class _CodeFormState extends ConsumerState<_CodeForm> {
                 ),
               ],
               const SizedBox(height: 16),
+              TextFormField(
+                controller: _shortNameController,
+                decoration: InputDecoration(
+                  labelText: l10n.codeFormShortName,
+                  hintText: l10n.codeFormShortNameHint,
+                ),
+                textCapitalization: TextCapitalization.sentences,
+                maxLength: 40,
+              ),
               TextFormField(
                 controller: _noteController,
                 decoration: InputDecoration(

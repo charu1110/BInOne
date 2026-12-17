@@ -7,6 +7,7 @@ import '../../codes/domain/agency_code.dart';
 import '../../codes/domain/code_rules.dart';
 import '../../codes/presentation/code_labels.dart';
 import '../domain/policy.dart';
+import '../../../core/theme/app_icons.dart';
 
 /// Asks "Who sold this policy?": one of the agent's [codes] (those in
 /// [preferredCodeIds] — the client's codes — listed first), online, or
@@ -39,20 +40,23 @@ Future<PolicySource?> showSourcePicker(
         ),
         for (final code in sorted)
           ListTile(
-            leading: const Icon(Icons.badge_outlined),
-            title: Text(code.shortLabel(l10n)),
-            subtitle: Text(code.title(l10n)),
+            leading: const Icon(AppIcons.badgeOutlined),
+            title: Text(
+              code.whose(l10n),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(code.details(l10n)),
             onTap: () => Navigator.pop(context, PolicySource.myCode(code.id!)),
           ),
         const Divider(),
         ListTile(
-          leading: const Icon(Icons.language),
+          leading: const Icon(AppIcons.language),
           title: Text(l10n.sourceOnline),
           subtitle: Text(l10n.sourceSheetOnlineHint),
           onTap: () => Navigator.pop(context, SourceKind.online),
         ),
         ListTile(
-          leading: const Icon(Icons.person_outline),
+          leading: const Icon(AppIcons.personOutline),
           title: Text(l10n.sourceOtherAgent),
           subtitle: Text(l10n.sourceSheetAgentHint),
           onTap: () => Navigator.pop(context, SourceKind.otherAgent),

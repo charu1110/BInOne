@@ -4,8 +4,15 @@ import 'package:flutter/material.dart';
 /// says (e.g. [danger] for "lapsed"), never by hex value, so the look can be
 /// tuned here in one place.
 abstract final class AppColors {
-  /// Seed for the whole Material 3 colour scheme.
-  static const brand = Color(0xFF1E4FA3);
+  /// Seed for the whole Material 3 colour scheme, and the Home header
+  /// ("Fresh blue", chosen by the owner 2026-11-14).
+  static const brand = Color(0xFF1E5FB4);
+
+  /// The "In grace" number on Home, as in the agreed demo.
+  static const graceAmber = Color(0xFFD97706);
+
+  /// Light-mode page background: a soft blue-grey, so white cards stand out.
+  static const pageLight = Color(0xFFF4F7FC);
 
   // Status
   static const success = Color(0xFF2E7D32);

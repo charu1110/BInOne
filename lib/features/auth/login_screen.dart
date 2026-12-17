@@ -7,9 +7,11 @@ import '../../core/theme/app_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../l10n/app_localizations.dart';
 import '../clients/domain/client_rules.dart';
+import '../../core/theme/app_icons.dart';
 
-/// Sign in with a mobile number and the 6-digit SMS code. The router opens
-/// the app once signed in.
+/// Sign in with Google (free, the account already on the phone) or with a
+/// mobile number and a 6-digit SMS code. The router opens the app once
+/// signed in.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -43,6 +45,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         AuthProblem.noConnection => l10n.errorNoConnection,
         AuthProblem.invalidNumber => l10n.clientFormMobileInvalid,
         AuthProblem.notEnabled => l10n.loginNotEnabled,
+        AuthProblem.googleNotSetUp => l10n.loginGoogleNotSetUp,
         AuthProblem.other => l10n.loginFailed,
       };
 
@@ -76,6 +79,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
   }
 
+  Future<void> _google() =>
+      _run(() => ref.read(authRepositoryProvider).signInWithGoogle());
+
   Future<void> _confirm() async {
     if (!_codeForm.currentState!.validate()) return;
     await _run(
@@ -104,7 +110,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   radius: 40,
                   backgroundColor: tone.container,
                   child: Icon(
-                    Icons.shield_outlined,
+                    AppIcons.shieldOutlined,
                     size: 40,
                     color: tone.onContainer,
                   ),
@@ -123,6 +129,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
+                if (_verificationId == null) ...[
+                  FilledButton.icon(
+                    onPressed: _busy ? null : _google,
+                    icon: const Icon(AppIcons.accountCircleOutlined),
+                    label: Text(l10n.loginGoogle),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          l10n.loginOrPhone,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                      const Expanded(child: Divider()),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 if (_verificationId == null)
                   Form(
                     key: _phoneForm,
@@ -146,7 +174,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               : null,
                         ),
                         const SizedBox(height: 16),
-                        FilledButton(
+                        OutlinedButton(
                           onPressed: _busy ? null : _sendCode,
                           child: Text(l10n.loginSendCode),
                         ),
